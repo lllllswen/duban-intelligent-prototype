@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>督办智能助手 Demo</title>
+  <style>
+    :root{--blue:#2563eb;--navy:#0f172a;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc;--green:#15803d;--amber:#b45309;--red:#b91c1c}
+    *{box-sizing:border-box} body{margin:0;font-family:Segoe UI,"Microsoft YaHei",sans-serif;color:var(--navy);background:var(--bg)}
+    .app{display:flex;min-height:100vh}.side{width:232px;background:#111827;color:#cbd5e1;padding:22px 14px}.brand{font-size:18px;font-weight:700;color:white;margin:0 10px 26px}.brand small{display:block;color:#94a3b8;font-size:11px;font-weight:400;margin-top:5px}.nav{padding:11px 12px;border-radius:8px;margin:4px 0;cursor:pointer}.nav.active{background:#1d4ed8;color:#fff}.nav span{margin-right:8px}.side-foot{position:fixed;bottom:18px;width:200px;font-size:12px;color:#64748b;padding:0 10px}.main{flex:1;padding:24px 30px;max-width:1500px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}.top h1{font-size:23px;margin:0}.top p{margin:6px 0;color:var(--muted);font-size:13px}.tag{font-size:12px;color:#1d4ed8;background:#dbeafe;border-radius:20px;padding:6px 10px}.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 2px 8px #0f172a08}.card h2{font-size:16px;margin:0 0 14px}.card h3{font-size:14px;margin:18px 0 8px}.meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin:8px 0 14px}.pill{padding:4px 8px;border-radius:5px;background:#f1f5f9}.status{padding:4px 8px;border-radius:5px;font-size:12px}.status.warn{color:var(--amber);background:#fef3c7}.status.ok{color:var(--green);background:#dcfce7}.status.danger{color:var(--red);background:#fee2e2}.item{border:1px solid var(--line);border-radius:9px;padding:13px;margin:10px 0;background:#fff}.item.selected{border:2px solid #93c5fd;background:#eff6ff}.item-head{display:flex;justify-content:space-between;gap:10px}.item-title{font-weight:600;font-size:14px}.item p{color:#475569;font-size:13px;line-height:1.65;margin:8px 0}.fields{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px}.field{background:#f8fafc;border-radius:6px;padding:8px}.field b{display:block;color:#64748b;font-weight:400;margin-bottom:3px}.btns{display:flex;gap:8px;margin-top:12px}.btn{border:1px solid #cbd5e1;background:white;color:#334155;border-radius:7px;padding:7px 11px;font-size:12px;cursor:pointer}.btn.primary{background:var(--blue);border-color:var(--blue);color:white}.btn.ghost{border-color:transparent;color:var(--blue)}.source{background:#f8fafc;border-left:3px solid #93c5fd;padding:10px 12px;font-size:13px;line-height:1.7;color:#475569}.chat{height:270px;display:flex;flex-direction:column}.chat-body{flex:1;background:#f8fafc;border-radius:8px;padding:10px;overflow:auto;font-size:13px}.bubble{padding:9px 11px;border-radius:9px;max-width:88%;margin:6px 0;line-height:1.5}.bubble.ai{background:#e0ecff}.bubble.user{background:#dbeafe;margin-left:auto}.chat-input{display:flex;gap:7px;margin-top:9px}.chat-input input{flex:1;border:1px solid var(--line);border-radius:7px;padding:8px}.hidden{display:none}.progress{height:7px;background:#e2e8f0;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;background:#2563eb}.legend{font-size:12px;color:var(--muted);margin:8px 0 0}.section-title{display:flex;align-items:center;justify-content:space-between}.toast{position:fixed;right:28px;bottom:25px;background:#0f172a;color:white;padding:12px 15px;border-radius:8px;display:none;font-size:13px}
+    @media(max-width:900px){.side{width:190px}.grid{grid-template-columns:1fr}.main{padding:18px}.side-foot{width:165px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">国家管网 OA<small>已嵌入智能化能力 · 业务演示版</small></div>
+    <div class="nav active" data-tab="split"><span>▣</span>纪要智能拆解</div>
+    <div class="nav" data-tab="review"><span>✓</span>反馈智能审查</div>
+    <div class="nav" data-tab="trace"><span>↗</span>智能体运行记录</div>
+    <div class="side-foot">演示数据仅用于业务讨论<br/>AI 输出需经业务人员确认</div>
+  </aside>
+  <main class="main">
+    <div class="top"><div><h1 id="pageTitle">会议纪要智能拆解</h1><p id="pageDesc">从党组会、党组扩大会议纪要中识别督办事项，辅助办公室人员确认。</p></div><div class="tag">演示版 · 2026/12/21</div></div>
+
+    <section id="split" class="tab grid">
+      <div class="card">
+        <div class="section-title"><h2>会议纪要智能拆解智能体</h2><span class="status ok">已嵌入 OA</span></div>
+        <div class="meta"><span class="pill">当前用户：办公室 · 王胜杰</span><span class="pill">触发节点：会议纪要审核</span><span class="pill">智能体：meeting-minutes-agent</span></div>
+        <div class="section-title"><h2 style="font-size:14px">待处理会议纪要</h2><span class="status warn">待确认 3 项</span></div>
+        <div class="meta"><span class="pill">党组扩大会议</span><span class="pill">文号：国管网党组扩〔2026〕18号</span><span class="pill">签发：刘忠言</span></div>
+        <div class="item selected">
+          <div class="item-head"><div class="item-title">关于加快数据中台建设并推动总部部门应用的事项</div><span class="status ok">高置信度</span></div>
+          <p>会议要求加快数据中台建设，完善数据治理机制，推动总部各部门使用数据中台支撑业务管理。</p>
+          <div class="fields"><div class="field"><b>牵头党组领导</b>骆某某（建议）</div><div class="field"><b>责任部门</b>数字化部（建议）</div><div class="field"><b>时间要求</b>2027年一季度前（原文提取）</div><div class="field"><b>完成标准</b>完成建设并推动部门使用</div></div>
+          <div class="btns"><button class="btn primary" data-toast="已接受该候选任务">接受</button><button class="btn" data-toast="已打开编辑面板">编辑</button><button class="btn" data-toast="已标记为待确认">标记待确认</button></div>
+        </div>
+        <div class="item">
+          <div class="item-head"><div class="item-title">加强重要会议决策事项跟踪督办</div><span class="status warn">需确认责任部门</span></div>
+          <p>要求办公室加强重要会议决策事项跟踪，定期汇总进展并报告。</p>
+          <div class="fields"><div class="field"><b>牵头党组领导</b>未明确</div><div class="field"><b>责任部门</b>集团办公室（候选）</div></div>
+          <div class="btns"><button class="btn primary" data-toast="已选中该事项">查看并确认</button><button class="btn" data-toast="已暂存">暂存</button></div>
+        </div>
+        <div class="item"><div class="item-head"><div class="item-title">关于持续加强学习贯彻的重要要求</div><span class="status danger">可能无需督办</span></div><p>模型判断该段更偏向学习传达，暂未生成正式督办任务。</p><div class="btns"><button class="btn" data-toast="已保留为候选事项">保留候选</button><button class="btn ghost" data-toast="已忽略该事项">忽略</button></div></div>
+        <div class="btns"><button class="btn primary" data-toast="已批量确认 1 项，2 项保留待处理">批量确认已选项</button><button class="btn" data-toast="已提交 OA 创建督办">确认并提交 OA</button></div>
+      </div>
+      <div>
+        <div class="card"><h2>原文依据</h2><div class="source">“加快数据中台建设，完善数据治理机制，推动总部各部门使用数据中台支撑业务管理，确保相关工作取得实效。”<br/><br/><span class="legend">来源：会议纪要正文 · 第 4 页 · 第三项议题</span></div><h3>职责匹配依据</h3><div class="source">数字化部职责包含数据基础设施、数据治理和数字化平台建设。骆某某分管数字化相关工作。</div></div>
+        <div class="card chat" style="margin-top:16px"><h2>和拆解智能体一起确认</h2><div class="chat-body"><div class="bubble ai">我识别出 3 个可能的督办事项。其中 1 项责任部门和完成时间比较明确，另外 2 项建议人工确认。</div><div class="bubble user">把第二项的牵头部门改为集团办公室，并保留为待确认。</div><div class="bubble ai">已记录修改建议。需要我生成一版确认后的督办清单吗？</div></div><div class="chat-input"><input placeholder="例如：合并第1和第2项"/><button class="btn primary" data-toast="已发送给拆解智能体">发送</button></div></div>
+      </div>
+    </section>
+
+    <section id="review" class="tab grid hidden">
+      <div class="card"><div class="section-title"><h2>督办反馈智能审查智能体</h2><span class="status ok">已嵌入 OA</span></div><div class="meta"><span class="pill">当前用户：数字化部 · 经办人</span><span class="pill">触发节点：反馈单保存</span><span class="pill">智能体：progress-review-agent</span></div><div class="section-title"><h2 style="font-size:14px">当前督办反馈</h2><span class="status danger">存在风险</span></div><div class="meta"><span class="pill">督办编号：DB-2026-0048</span><span class="pill">责任部门：数字化部</span><span class="pill">当前进度：80%</span></div><div class="item selected"><div class="item-head"><div class="item-title">本期反馈 · 2026年第四季度</div><span class="status warn">建议关注</span></div><p>已完成数据中台基础能力建设，正在推进总部部门接入与应用推广。</p><div class="fields"><div class="field"><b>与任务相关性</b>较高</div><div class="field"><b>相比上期</b>有新增进展</div><div class="field"><b>附件数量</b>3 个</div><div class="field"><b>模型建议</b>补充部门接入清单</div></div></div><h3>AI 审查结果</h3><div class="item"><div class="item-head"><div class="item-title">完成度与文字描述基本一致</div><span class="status ok">通过</span></div><p>本期进度由 60% 提升至 80%，反馈内容包含新增接入工作，未发现明显矛盾。</p></div><div class="item"><div class="item-head"><div class="item-title">建议补充可核验材料</div><span class="status warn">建议关注</span></div><p>当前附件包含建设方案和测试报告，但未发现总部部门实际接入清单，建议补充应用部门、接入时间和使用情况。</p></div><div class="item"><div class="item-head"><div class="item-title">发现历史附件高度相似</div><span class="status danger">需核实</span></div><p>附件“数据中台建设情况汇报.pdf”与上期附件相似度较高，建议确认是否为更新版本。</p></div><div class="btns"><button class="btn primary" data-toast="已标记为已处理，OA 可继续提交">确认并继续提交</button><button class="btn" data-toast="已要求补充材料">退回补充材料</button><button class="btn" data-toast="已重新触发审查智能体">重新审查</button></div></div>
+      <div><div class="card"><h2>历史进展</h2><div class="meta"><span class="pill">共 3 次反馈</span><span class="pill">首次反馈：2026 Q2</span></div><div class="item"><div class="item-head"><div class="item-title">2026年第二季度</div><span>40%</span></div><div class="progress"><i style="width:40%"></i></div><p>完成总体方案设计。</p></div><div class="item"><div class="item-head"><div class="item-title">2026年第三季度</div><span>60%</span></div><div class="progress"><i style="width:60%"></i></div><p>完成基础平台建设，启动试点。</p></div><div class="item"><div class="item-head"><div class="item-title">2026年第四季度</div><span>80%</span></div><div class="progress"><i style="width:80%"></i></div><p>推进总部部门接入与应用推广。</p></div></div><div class="card" style="margin-top:16px"><h2>审查范围</h2><div class="source">本次审查已包含当前反馈、同一督办的 2 条历史反馈、3 个附件，以及同一责任部门下的相关材料。</div><p class="legend">说明：AI 结果用于辅助判断，不自动改变督办状态。</p></div></div>
+    </section>
+
+    <section id="trace" class="tab hidden"><div class="card"><h2>两个独立智能体的运行记录</h2><div class="item"><div class="item-head"><div class="item-title">反馈审查智能体 · DB-2026-0048</div><span class="status ok">已生成建议</span></div><p>触发方式：OA 点击保存　处理耗时：18 秒　结果：2 条建议关注、1 条需核实</p></div><div class="item"><div class="item-head"><div class="item-title">纪要拆解智能体 · 国管网党组扩〔2026〕18号</div><span class="status warn">等待人工确认</span></div><p>触发方式：OA 审核节点事件　处理耗时：26 秒　结果：3 个候选事项</p></div><div class="source" style="margin-top:14px"><b>共享底座</b> 两个智能体共用模型、文件解析、组织机构、部门职责和 OA 连接能力，但业务提示词、接口和处理记录相互独立。</div></div></section>
+  </main>
+</div><div id="toast" class="toast"></div>
+<script>
+  const titles={split:['会议纪要智能拆解','从党组会、党组扩大会议纪要中识别督办事项，辅助办公室人员确认。'],review:['督办反馈智能审查','结合当前反馈、历史记录和附件，辅助判断进展质量与材料有效性。'],trace:['处理记录','查看 AI 任务运行、人工确认和结果回写记录。']};
+  document.querySelectorAll('.nav').forEach(n=>n.addEventListener('click',()=>{document.querySelectorAll('.nav').forEach(x=>x.classList.remove('active'));n.classList.add('active');const id=n.dataset.tab;document.querySelectorAll('.tab').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageDesc').textContent=titles[id][1]}));
+  document.querySelectorAll('[data-toast]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById('toast');t.textContent=b.dataset.toast;t.style.display='block';setTimeout(()=>t.style.display='none',1800)}));
+</script>
+</body></html>
