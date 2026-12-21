@@ -22,4 +22,6 @@ GitHub Pages 发布地址：<https://lllllswen.github.io/duban-intelligent-proto
 
 当前目录仅保留 v0.3 双场景独立 OA 嵌入式原型。
 
+历史版本差异和归档分支说明见 [`历史版本说明.md`](历史版本说明.md)。
+
 
