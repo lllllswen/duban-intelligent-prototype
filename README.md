@@ -1,6 +1,6 @@
 # 国家管网督办智能化双场景 OA 嵌入式原型
 
-当前版本为 **v0.3.0**，包含两个独立智能体和历史版本。
+当前版本为 **v0.3.2**，包含两个独立智能体和历史版本。
 
 ## 在线入口
 
@@ -25,3 +25,4 @@ GitHub Pages 发布地址：<https://lllllswen.github.io/duban-intelligent-proto
 - `v0.1-统一演示版.html`
 - `v0.2-OA嵌入壳版.html`
 - `v0.3` 双场景独立 OA 嵌入式原型
+
