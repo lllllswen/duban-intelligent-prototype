@@ -3,21 +3,259 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>督办智能化原型 | v0.5.0</title>
+  <title>督办智能化原型 | v0.6.0</title>
   <style>
     :root{font-family:Inter,"Microsoft YaHei",sans-serif;color:#10233f;background:#f5f8fc}body{margin:0}.hero{padding:56px max(24px,calc((100% - 1080px)/2));background:linear-gradient(135deg,#0b4da2,#1e7bd4);color:#fff}.hero h1{margin:0 0 12px;font-size:36px}.hero p{margin:0;opacity:.9}.wrap{max-width:1080px;margin:30px auto;padding:0 24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.card{background:#fff;border:1px solid #dbe5f2;border-radius:14px;padding:22px;box-shadow:0 8px 24px #1d4f8612}.card h2{margin:0 0 10px;font-size:20px}.card p{color:#5c6b7f;line-height:1.6}.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:#1769c2;color:#fff;text-decoration:none}.meta{margin-top:20px;color:#60748e;font-size:14px}.footer{max-width:1080px;margin:0 auto;padding:0 24px 40px;color:#60748e;font-size:14px}
   </style>
+
+<style id="display-shared">
+/* 跟随浏览器默认字号和页面缩放。 */
+:root{
+  font-size:100%;
+  --text:#18263c;--subtext:#445871;--meta:#50627a;--blue:#1557c9;--line:#dce4ef;
+  --tag:.875rem;--label:.9375rem;--body:1rem;--chat:1.0625rem;--heading:1.125rem;
+  --target:2.5rem;--panel:min(100vw,max(94vw,82rem),137rem);
+  --gutter:clamp(14px,1.15vw,1.5rem);--pad:clamp(12px,1.4vh,1rem);
+  --card-gap:.75rem;--gap:.375rem;--action-gap:.625rem;
+}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;
+  font-family:"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  font-size:var(--body);line-height:1.6;color:var(--text);font-variant-numeric:tabular-nums}
+button,input,textarea,select,.btn{font-family:inherit;font-size:inherit;line-height:1.45}
+button:focus-visible,summary:focus-visible,.agent-head .reparse-action:focus-visible,.modal .btn:focus-visible{
+  outline:3px solid #1856b8;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+button{touch-action:manipulation}
+:where(.btn,button,.badge,.agent-title,.logo,.send){white-space:nowrap}
+.btn{font-size:1rem;min-height:var(--target);padding:.4rem .8rem;border-radius:.5rem;border-color:#bdcbdb;
+  font-weight:500;line-height:1.4;letter-spacing:0}
+.btn.primary,.send:not(:disabled),.smart-entry{background:#185cce;border-color:#185cce;color:#fff;font-weight:600}
+.btn.primary:disabled,.send:disabled{background:#e4eaf3;border:1px solid #d7dfec;color:#54647a;opacity:1}
+.btn:disabled{cursor:not-allowed}
+.agent-head button,.top button{font-family:inherit}
+
+.top button:focus-visible{outline-color:white;box-shadow:0 0 0 2px #154785}
+.agent-head .reparse-action[hidden]+.close,.agent-head .close,.oa-back{margin-left:0}
+</style>
+<style id="display-home">
+
+/* 三个场景共用卡片布局。 */
+*{box-sizing:border-box}
+:root{--bounds:min(91vw,max(78rem,69vw),104rem);background:#f3f6fb}
+body{height:auto;min-height:100dvh;overflow:auto;background:#f3f6fb}
+.hero{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"heading" "description";
+  align-items:center;gap:.7rem 1.4rem;overflow:hidden;
+  padding:clamp(2.5rem,7vh,5.2rem) calc((100% - var(--bounds))/2) clamp(4.3rem,10vh,7.25rem);
+  background:linear-gradient(110deg,#07438a 0%,#095ba9 55%,#166ec3 100%);
+}
+.hero::after{position:absolute;inset:0;z-index:-1;content:"";pointer-events:none;
+ background:repeating-radial-gradient(ellipse 54% 182% at 82% -108%,transparent 0 1.75rem,#c1e0ff15 1.8rem,transparent 1.86rem 2.7rem)}
+.hero h1{grid-area:heading;font-size:clamp(1.9rem,2.4vw,2.55rem);font-weight:700;line-height:1.35;letter-spacing:.02em;margin:0}
+.hero p{grid-area:description;font-size:var(--chat);line-height:1.7;opacity:1;color:#e6f3ff}
+
+
+.wrap,.footer{position:relative;width:var(--bounds);max-width:none;padding:0;flex:none}
+.wrap{margin:-2.1rem auto 0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,1.5vw,2rem)}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;
+  grid-template-areas:"icon heading" "copy copy" "open open";align-items:center;
+  column-gap:.8rem;row-gap:1.15rem;padding:clamp(1.2rem,1.85vw,2.25rem);
+  border:1px solid #dfe5ef;border-radius:.75rem;box-shadow:0 2px 5px #172b4d05,0 1px 2px #172b4d04}
+.entry-icon{grid-area:icon;display:grid;place-items:center;width:3.2rem;height:3.2rem;
+  background:#eaf2ff;color:#215bd6;border-radius:.75rem}
+.card:nth-of-type(2) .entry-icon{color:#096b89;background:#e5f6fa}
+.card:nth-of-type(3) .entry-icon{color:#6148bc;background:#f0edff}
+.entry-icon svg{width:1.9rem;height:1.9rem}
+.card h2{grid-area:heading;margin:0;font-size:clamp(1.2rem,1.68vw,1.45rem);line-height:1.45;color:#172b4d;text-wrap:balance}
+.card p{grid-area:copy;text-wrap:balance;font-size:var(--chat);line-height:1.85;color:#344054;margin:0;align-self:start}
+.card a.btn{grid-area:open;justify-self:start;display:inline-flex;align-items:center;gap:1.1rem;
+  justify-content:center;padding:.6rem 1.2rem;min-height:2.8rem;margin-top:.25rem;
+  font-size:var(--body);border:1px solid #215bd6;background:#215bd6;border-radius:.5rem;
+  color:#fff;font-weight:600;text-decoration:none}
+.card a.btn::after{content:"";width:.52rem;height:.52rem;transform:rotate(-45deg);border:solid currentColor;border-width:0 2px 2px 0}
+.card a.btn:hover{background:#104ba9;border-color:#104ba9}
+a:focus-visible{outline:3px solid #1957c9;outline-offset:4px}
+.meta,.footer{font-size:var(--label);color:var(--meta);line-height:1.85}
+.meta{margin:1.5rem 0 1.1rem;overflow-wrap:anywhere}
+.meta a{color:#154fae;text-underline-offset:.22em}
+.footer{margin:0 auto;padding:1rem 0 2rem;border-top:1px solid #d3dfed}
+@media(min-width:1261px) and (max-width:1350px){
+ .card{column-gap:.55rem}
+}
+@media(max-width:1260px){
+ .card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;grid-template-areas:"icon" "heading" "copy" "open";row-gap:.86rem}
+ .card h2{font-size:1.2rem}
+}
+@media(max-width:1050px){
+ .hero{padding-block:1.6rem 3.8rem}
+
+ .card{column-gap:.72rem;padding:1.2rem}
+ .card h2{font-size:1.16rem}
+}
+@media(max-width:980px){
+ .grid{grid-template-columns:1fr}
+ .hero h1{font-size:1.55rem}
+ .card{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;
+   grid-template-areas:"icon heading open" "icon copy open";column-gap:1rem;row-gap:.4rem}
+ .card a.btn{margin-top:0}
+ .entry-icon{width:2.8rem;height:2.8rem}
+}
+@media(max-width:660px){
+ .card{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"icon heading" "copy copy" "open open";row-gap:.8rem}
+ .hero h1{font-size:1.45rem;text-wrap:balance}
+ .hero p{text-wrap:balance}
+}
+
+</style>
+<script>
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(location.protocol==='file:'){
+      document.querySelector('.hero p').textContent='OA 嵌入式智能体演示入口 · 业务原型 V3 · 本地预览';
+      document.querySelector('.footer').textContent='三个场景均使用模拟数据，提交操作仅在本地演示，不会发送至实际 OA。';
+    }
+  },{once:true});
+</script>
+<style id="demo-restart-style">
+
+/* 演示工具仅属于外层页面，和模拟单据操作分开。 */
+.demo-icon{display:block;flex:none;width:1.16em;height:1.16em}
+#resetDialog,#resetNotice,#resetAll,#demoControls,#demoToggle{font-family:inherit;box-sizing:border-box}
+#resetDialog{position:fixed;inset:0;margin:auto;padding:1.4rem 1.5rem 1.25rem;max-width:none;width:min(26.75rem,calc(100vw - 2rem));max-height:calc(100dvh - 2rem);overflow:auto;color:#192d4c;background:#fff;border:1px solid #dee6f2;box-shadow:0 18px 70px #0f294836;border-radius:1rem}
+#resetDialog::backdrop{background:#081e3a59}
+#resetDialog .reset-dialog-title{display:flex;align-items:center;gap:.68rem}
+#resetDialog .reset-dialog-title>span{width:2.25rem;height:2.25rem;display:grid;place-items:center;flex:none;background:#eaf2ff;color:#225fda;border-radius:.68rem;font-size:1.18rem}
+#resetDialog h2{font-size:1.16rem;line-height:1.42;letter-spacing:0;font-weight:650;margin:0}
+#resetDialog p{color:#445973;margin:1rem 0 1.42rem;line-height:1.72;font-size:1rem}
+#resetDialog button,#resetAll{display:inline-flex;align-items:center;justify-content:center;gap:.48rem;border-radius:.52rem;line-height:1.4;cursor:pointer;font-weight:500}
+#resetDialog button{background:white;color:#314862;border:1px solid #c8d6e7;font-size:.96rem;font-family:inherit;min-height:2.5rem;padding:.46rem 1rem}
+#resetDialog #closeReset{border:0;min-height:2rem;width:2rem;flex:none;margin-left:auto;padding:0;color:#62738c;font-size:1rem}
+#resetDialog button:hover,#resetDialog #closeReset:hover{background:#f1f6ff;color:#185cce}
+#resetDialog .reset-actions{display:flex;justify-content:flex-end;gap:.72rem;flex-wrap:wrap}
+#resetDialog #confirmReset{color:#fff;background:#215bd6;border-color:#215bd6;font-weight:600}
+#resetDialog #confirmReset:hover{background:#114fb9}
+#resetDialog button:focus-visible,#demoControls button:focus-visible{outline:2px solid #3571dc;outline-offset:2px}
+#resetNotice{position:fixed;bottom:1.6rem;left:50%;transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:.6rem;padding:.72rem 1.1rem;width:max-content;max-width:calc(100% - 2rem);background:#fff;color:#203855;border-radius:.65rem;border:1px solid #d4e3ee;box-shadow:0 .4rem 1.65rem #082e5021;line-height:1.5;font-size:.94rem;pointer-events:none}
+#resetNotice svg{color:#0f8264;flex:none}
+#resetNotice[hidden],#resetDialog:not([open]),#resetNotice[data-error] svg{display:none}
+#resetNotice[data-error]{color:#a82f26}
+@media(max-width:420px){#resetDialog{padding:1.08rem}#resetDialog .reset-dialog-title{gap:.5rem}#resetDialog h2{font-size:1.06rem}}
+@media print{#resetNotice,#resetDialog,#resetAll,#demoControls,#demoToggle{display:none!important}}
+
+.hero{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"heading tools" "description description"}
+#resetAll{grid-area:tools;justify-self:end;color:white;border:1px solid #ffffff86;background:#ffffff10;padding:.55rem .98rem;min-height:2.62rem;font-size:.97rem}
+#resetAll:hover{background:#ffffff26;border-color:white}
+#resetAll:focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:44rem){
+ .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "description" "tools"}
+ #resetAll{justify-self:start;min-height:2.35rem;font-size:.92rem;margin-top:.25rem}
+}
+</style>
 </head>
 <body>
-  <header class="hero"><h1>国家管网督办智能化双场景原型</h1><p>OA 嵌入式智能体演示入口 · 业务原型 V2 · 当前版本 v0.5.0</p></header>
+  <header class="hero"><h1>国家管网督办智能化三场景原型</h1><p>OA 嵌入式智能体演示入口 · 业务原型 V3 · 当前版本 v0.6.0</p>
+    <button type="button" id="resetAll" title="仅重置当前标签页的三个演示场景"><svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11a8.5 8.5 0 1 1 2 6.5M3.5 4.5V11H10"/></svg>重置全部演示</button>
+  </header>
   <main class="wrap">
     <div class="grid">
-      <section class="card"><h2>会议纪要智能拆解</h2><p>从党组会、党组扩大会议纪要中识别督办事项，支持拆分、编辑、删除、恢复及对话调整。</p><a class="btn" href="%E4%BC%9A%E8%AE%AE%E7%BA%AA%E8%A6%81%E6%99%BA%E8%83%BD%E6%8B%86%E8%A7%A3.html">打开原型</a></section>
-      <section class="card"><h2>督办反馈智能审查</h2><p>结合历史反馈和附件证据，展示内容合理性、重复附件和审查建议。</p><a class="btn" href="%E7%9D%A3%E5%8A%9E%E5%8F%8D%E9%A6%88%E6%99%BA%E8%83%BD%E5%AE%A1%E6%9F%A5.html">打开原型</a></section>
+      <section class="card"><span class="entry-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><rect x="4" y="4" width="15" height="24" rx="3"/><path d="M8 10h7M8 15h4M8 20h3M19 16h4m0-7v14m0-14h5m-5 14h5m-5-7h5"/></svg></span><h2>会议纪要智能拆解</h2><p>对照会议原文核对督办事项，在卡片上编辑、确认或移出，也可通过对话预览修改、拆分或合并。</p><a id="minutes" class="btn" aria-label="打开会议纪要智能拆解原型" href="%E4%BC%9A%E8%AE%AE%E7%BA%AA%E8%A6%81%E6%99%BA%E8%83%BD%E6%8B%86%E8%A7%A3.html">打开原型</a></section>
+      <section class="card">
+        <span class="entry-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M14 28H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v4M9 10h9M9 15h5M9 20h3"/><circle cx="21.5" cy="20.5" r="6.3"/><path d="m26 25 4 4"/></svg></span>
+        <h2>征询反馈查重对比提示</h2>
+        <p>填写征询反馈单时，查看本部门在办的相似任务，参考已有的成果形式和办理时限。</p>
+        <a id="consult" class="btn" aria-label="打开征询反馈查重对比提示原型" href="%E5%BE%81%E8%AF%A2%E8%87%AA%E5%8A%A8%E6%9F%A5%E9%87%8D%E5%AF%B9%E6%AF%94%E6%8F%90%E7%A4%BA.html">打开原型</a>
+      </section>
+      <section class="card"><span class="entry-icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="M15 28H7a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3h13a3 3 0 0 1 3 3v5M9 9h9M9 14h4M9 19h3"/><path d="M16 27v-4m5 4v-8m5 8V14"/></svg></span><h2>进度反馈查重对比提示</h2><p>填写进度反馈单时，按成果形式查看本部门相似事项，参考本期首次匹配时的办理进度和进展情况。</p><a id="feedback" class="btn" aria-label="打开进度反馈查重对比提示原型" href="%E7%9D%A3%E5%8A%9E%E5%8F%8D%E9%A6%88%E6%99%BA%E8%83%BD%E5%AE%A1%E6%9F%A5.html">打开原型</a></section>
     </div>
-    <p class="meta">版本规则见 <a href="VERSION.md">VERSION.md</a> · 变更记录见 <a href="CHANGELOG.md">CHANGELOG.md</a></p>
+    <p class="meta"><a href="VERSION.md">版本规则</a> · <a href="CHANGELOG.md">历史发布记录</a></p>
   </main>
-  <footer class="footer">本页面由 GitHub Actions 从 main 分支自动发布。</footer>
+  <footer class="footer">三个场景均使用模拟数据，不会向实际 OA 提交信息。</footer>
+<dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetSummary">
+  <div class="reset-dialog-title"><span><svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11a8.5 8.5 0 1 1 2 6.5M3.5 4.5V11H10"/></svg></span><h2 id="resetTitle">重置全部演示？</h2>
+    <button type="button" id="closeReset" aria-label="关闭确认窗口"><svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+  </div>
+  <p id="resetSummary">将清除当前标签页内会议纪要、征询反馈和进度反馈的演示记录，三个场景都将恢复初始状态。</p>
+  <div class="reset-actions">
+    <button type="button" id="cancelReset" autofocus>取消</button>
+    <button type="button" id="confirmReset">重置全部</button>
+  </div>
+</dialog>
+<div id="resetNotice" role="status" aria-live="polite" hidden><svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.7 2.7L16.5 9"/></svg><span></span></div>
+<script>
+(()=>{
+
+// 仅管理本次演示。普通刷新和返回首页仍使用原来的草稿恢复逻辑。
+function setupRestart({button,focusTarget,needsConfirm,apply,success}){
+  const dlg=document.getElementById('resetDialog'),tipBox=document.getElementById('resetNotice');
+  const confirm=document.getElementById('confirmReset'),cancel=document.getElementById('cancelReset');
+  let timer;
+  function notice(text,error=false){
+    clearTimeout(timer);tipBox.toggleAttribute('data-error',error);
+    tipBox.querySelector('span').textContent=text;tipBox.hidden=false;
+    timer=setTimeout(()=>{tipBox.hidden=true},error?5200:2700);
+  }
+  function close(){
+    if(dlg.open)dlg.close();
+    focusTarget.focus({preventScroll:true});
+  }
+  function run(){
+    close();
+    try{apply();notice(success)}
+    catch{notice('未能完成重置，请检查浏览器是否允许本地会话存储。',true)}
+  }
+  button.addEventListener('click',()=>{
+    const menu=document.getElementById('demoControls');
+    if(menu&&menu.matches(':popover-open'))menu.hidePopover();
+    tipBox.hidden=true;
+    let dirty=true;
+    try{dirty=needsConfirm()}catch{}
+    if(!dirty){run();return}
+    dlg.showModal();
+    cancel.focus({preventScroll:true});
+  });
+  confirm.onclick=run;
+  cancel.onclick=close;
+  document.getElementById('closeReset').onclick=close;
+  dlg.oncancel=e=>{e.preventDefault();close()};
+  dlg.addEventListener('keydown',e=>{if(e.key==='Escape')e.stopPropagation()});
+}
+
+// 只使当前标签页、当前原型目录下指定场景的旧历史页面失效。
+const demoStamp=path=>'oa.duban.restart.v1:'+path;
+function markRestart(path){
+  sessionStorage.setItem(demoStamp(path),Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+}
+
+function changedMinutes(receipt){
+  if(sessionStorage.getItem(receipt)!==null)return true;
+  const d=JSON.parse(sessionStorage.getItem(receipt+':draft'));
+  return !!d&&(!Array.isArray(d.tasks)||d.pending||d.kept?.length>0||
+    JSON.stringify(d.tasks)!==JSON.stringify(d.originals));
+}
+
+// 用入口的实际路径定位单据，其他标签页、原型副本和无关会话数据均不变。
+const minutesPath=new URL(document.getElementById('minutes').href).pathname;
+const consultPath=new URL(document.getElementById('consult').href).pathname;
+const feedbackPath=new URL(document.getElementById('feedback').href).pathname;
+const receipt='minutes.demo.v2.14:'+minutesPath+':党组扩〔2026〕24号';
+const consult='oa.consult.v2:'+consultPath+':DBFK-202612-00586:handler';
+const progress='oa.feedback.v2:'+feedbackPath+':ZBDFK-202612-01602:handler';
+function hasFormData(key,fields){
+  const data=JSON.parse(sessionStorage.getItem(key));
+  return !!data&&fields.some(k=>data[k]!=null&&data[k]!=='');
+}
+const allButton=document.getElementById('resetAll');
+setupRestart({
+  button:allButton,focusTarget:allButton,
+  needsConfirm:()=>changedMinutes(receipt)||hasFormData(consult,['output','date'])||hasFormData(progress,['progress','detail','remark']),
+  apply(){
+    for(const key of [receipt,receipt+':draft',consult,progress])sessionStorage.removeItem(key);
+    for(const path of [minutesPath,consultPath,feedbackPath])markRestart(path);
+    window.scrollTo(0,0);
+  },
+  success:'全部演示已重置，可以重新开始'
+});
+})();
+</script>
 </body>
 </html>
-
