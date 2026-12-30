@@ -532,7 +532,11 @@ h1{font-weight:650;text-wrap:pretty;overflow-wrap:anywhere}
 
 三、加快数据中台建设，完善数据治理机制，推动总部各部门使用数据中台支撑业务管理，确保相关工作取得实效。
 
-四、持续加强学习传达和宣传教育工作。</div></div></div>
+四、持续加强学习传达和宣传教育工作。
+
+五、会议要求集团办公室统筹年度制度修订工作。各部门报送的修订计划要逐项核对修订依据、责任分工和完成时限，由集团办公室汇总形成集团公司年度制度修订清单，提报党组会议审议。
+
+六、会议研究了冬季天然气保供工作。生产部、安环部要组织各单位复核重点管段、压气站及储气库运行情况，排查可能影响供气的设备隐患。对排查发现的问题，要逐项明确整改责任人、措施和完成时限。短期内无法消除的隐患要制定临时管控方案，持续跟踪整改进度，并将整改复查结果报告集团公司。</div></div></div>
       </section>
       <section id="textView" class="paper body-view" role="tabpanel" aria-labelledby="textTab" hidden>
         <div class="sheet-head"><h2>党组（扩大）会议纪要</h2><p class="serial">党组扩〔2026〕24号</p></div>
@@ -1128,6 +1132,18 @@ body{margin:0;background:var(--bg);font-family:"Microsoft YaHei UI","Microsoft Y
 #agent .reparse-icon{display:inline-block;width:1.06rem;height:1.06rem;background:currentColor;mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS45Ij48cGF0aCBkPSJNMjAgNXY2aC02TTIwIDExYTguMyA4LjMgMCAxIDAtLjggNS4zIi8+PC9zdmc+") center/contain no-repeat;font-size:0;transform:none}
 #agent .pane-head{border-color:var(--line);background:white;font-size:1.08rem;font-weight:650;color:var(--ink)}
 #agent .pane-head .note{color:var(--muted)}
+#agent .cards .pane-head{gap:.6rem}
+#cardNote{margin-left:0}
+#cardNote:empty{display:none}
+#ledgerMax{margin-left:auto;text-align:right;color:var(--muted);font-size:var(--tag);font-weight:400}
+#ledgerMax strong{color:var(--blue);font-weight:650;font-variant-numeric:tabular-nums}
+@media(max-width:380px){
+  #agent .cards .pane-head{gap:.35rem}
+  #ledgerMax .prefix{display:none}
+}
+@media(max-width:350px){
+  #agent .cards #cardNote,#ledgerMax{font-size:.8rem}
+}
 #agent .chat{background:#f8fafd;border-color:var(--line)}
 #agent .summary{background:#fff;border-color:var(--line)}
 #agent .summary .stat{color:var(--muted);font-size:.895rem}
@@ -1231,6 +1247,23 @@ body{margin:0;background:var(--bg);font-family:"Microsoft YaHei UI","Microsoft Y
 #agent .modal-foot{background:#fbfcfe}
 #agent .modal-body :is(input,textarea):not([data-needed=true]){border-color:#cdd9ec;border-radius:8px;color:var(--copy)}
 #agent .modal-body :is(input,textarea):focus{box-shadow:0 0 0 3px #225fda10}
+#agent .modal-body .rel select{
+  min-width:0;width:100%;font:inherit;font-size:var(--chat);border:1px solid #cdd9ec;border-radius:8px;
+  color:var(--copy);background:#fff;padding:.4rem .42rem;line-height:1.5;min-height:2.55rem
+}
+#agent .modal-body .rel select:focus{border-color:var(--blue);outline:2px solid #a2c5fe;outline-offset:1px}
+#agent .modal-body .rel select[data-needed=true]{border-color:#b86b02;background:#fffaf3}
+#agent .modal-body .rel input:read-only{background:#f3f7fc;color:var(--muted)}
+#agent .modal-body .rel input:read-only:not(:placeholder-shown){color:var(--copy)}
+#agent .modal-body .rel input:disabled{opacity:1}
+#agent .modal-body .rel select:has(option[value=""]:checked){color:#54677e}
+.rel-caption{font-size:.88rem;color:var(--muted);font-weight:400;margin-left:.6rem}
+@media(max-width:520px){
+  #rels .rel{grid-template-columns:minmax(0,1fr) 2.55rem;gap:.4rem}
+  #rels [data-rel=dept]{grid-area:2/1}
+  #rels .rel button{grid-area:1/2}
+  .rel-caption{display:block;margin:.2rem 0 0}
+}
 @media (max-height:810px){
  #agent .agent-head{padding-block:.46rem;min-height:3.36rem}
  #agent #cards{padding:.65rem}
@@ -1317,14 +1350,16 @@ body{margin:0;background:var(--bg);font-family:"Microsoft YaHei UI","Microsoft Y
 }
 #cards .number-edit input::placeholder{font-size:.95rem;font-weight:400;color:var(--muted);opacity:1}
 #cards .number-edit input:focus{border-color:var(--blue);outline:2px solid #225fda30;outline-offset:1px}
-#cards .number-edit input[aria-invalid=true]{border-color:#c6332a;outline-color:#c6332a29}
-#cards .number-error{color:#b42318;margin-top:.28rem;font-size:.9rem}
 #cards .number-value{display:block;align-content:center;min-height:2.56rem;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
 #cards .number-value.empty{font-size:.94rem;color:var(--muted);font-weight:400;text-align:left}
 #cards .task .number-row .badge{border-radius:1rem;align-self:center;justify-self:end;white-space:nowrap}
 #cards .number-row .badge:before{content:"";width:.42em;height:.42em;border-radius:50%;background:currentColor}
 #cards .task .topline{align-items:flex-start}
-#cards .task .tt{flex:1 1 8rem;min-width:0}
+#cards .task .tt{flex:1 1 8rem;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+/* 具体任务按全文换行，原文摘要沿用独立的收起和展开规则。 */
+#modal.edit-modal .form .wide textarea[data-k=title]{
+  height:auto;min-height:2.55rem;field-sizing:content;overflow-wrap:anywhere
+}
 #cards .task .manual{align-self:center}
 #cards .number-reference{color:var(--muted);font-size:.88rem;margin:-.28rem 0 .68rem;overflow-wrap:anywhere;user-select:text}
 #cards .number-reference span{white-space:pre-wrap;color:var(--copy)}
@@ -1750,8 +1785,13 @@ body{color:var(--copy)}
   height:2.26rem;line-height:1.4;padding:.32rem .65rem;font-size:1rem;color:var(--ink);
   font-weight:550;border-radius:var(--control-radius)
 }
-#cards .number-edit input:not(:focus,[aria-invalid=true]){border-color:#bacbe2}
+#cards .number-edit input:not(:focus){border-color:#bacbe2}
 #cards .task .number-edit input::placeholder{font-size:.9rem}
+#cards .number-edit input[aria-invalid=true],#agent #modal input[data-k=itemNo][aria-invalid=true]{
+  border-color:#c6332a;outline-color:#c6332a29
+}
+.number-error{display:block;margin-top:.25rem;font-size:.88rem;font-weight:400;line-height:1.45;color:#b42318;overflow-wrap:anywhere}
+.number-error:empty{display:none}
 #cards .task .number-reference{margin-top:.25rem}
 #cards .task .number-row .badge{margin-left:0}
 #cards .task .topline{align-items:center}
@@ -1841,6 +1881,100 @@ body{color:var(--copy)}
   #agent #modal.send-review .modal-foot .btn{padding-inline:8px;min-width:0}
 }
 </style>
+<style id="task-card-layout">
+/* 事项卡片的间距和字号。 */
+#agent #cards .task{
+  --inset-y:.875rem;--inset-x:1.25rem;
+  padding-bottom:.95rem
+}
+#agent #cards .task+.task{margin-top:1rem}
+#agent #cards .task .number-row{
+  border-bottom:0;padding-bottom:0;margin-bottom:.75rem;column-gap:.75rem
+}
+#agent #cards .task .number-edit{max-width:13.5rem}
+#agent #cards .task .number-edit input{height:2.25rem;padding-inline:.75rem}
+#agent #cards .task .number-edit input:not(:focus,[aria-invalid=true]){border-color:#c8d6e9}
+#agent #cards .task .tt{line-height:1.68;font-weight:500;letter-spacing:.01em}
+#agent #cards .task .source{margin-top:.4rem}
+#agent #cards .task .source .summary-text{color:var(--muted);font-size:.9rem}
+#agent #cards .task .pair-line{--department-start:15rem;margin-top:.7rem}
+#agent #cards .task .pair-line th span{font-weight:500;color:#485f80}
+#agent #cards .task .actions{margin-top:.88rem;gap:.62rem .75rem}
+#agent #cards .task .actions :is(.primary-actions,.secondary-actions){gap:.75rem}
+#agent #cards .task .actions .btn{min-height:2.25rem;box-sizing:border-box;line-height:1.45;padding-block:.36rem}
+@container(max-width:39rem){
+  #agent #cards .task .pair-line{--department-start:12rem}
+}
+@container(max-width:34rem){
+  #agent #cards .task{--inset-x:.9rem;--inset-y:.75rem;padding-bottom:.8rem}
+  #agent #cards .task .number-row{column-gap:.45rem}
+  #agent #cards .task .actions :is(.primary-actions,.secondary-actions){gap:.5rem}
+}
+@container(max-width:28rem){
+  #agent #cards .task .number-edit{max-width:none}
+}
+@media(pointer:coarse){
+  #agent #cards .task .actions .btn,#agent #cards .task .number-edit input{min-height:44px}
+}
+
+/* 宽屏同行展示责任关系，窄屏保留双列表头。 */
+#agent #cards .task .pair-line.by-owner[data-field=relations]{
+  padding:.40rem 1rem;background:#f3f7fc
+}
+#agent #cards .task .pair-line.by-owner[data-field=relations] .pair td{
+  padding:.23rem 0;line-height:1.55
+}
+#agent #cards .task .pair-line.by-owner[data-field=relations] .pair td:first-child{padding-right:.65rem}
+@container(min-width:31rem){
+  #agent #cards .task .pair-line.by-owner[data-field=relations] table{
+    display:grid;grid-template-columns:4rem calc(var(--department-start) - 7.5rem) max-content minmax(0,1fr);
+    column-gap:1rem;row-gap:.45rem;align-items:start
+  }
+  #agent #cards .task .pair-line.by-owner[data-field=relations] table :is(thead,tbody,tr){display:contents}
+  #agent #cards .task .pair-line.by-owner[data-field=relations] table :is(th,td){
+    padding:0;width:auto;min-width:0;border:0;overflow-wrap:anywhere;text-align:left
+  }
+  #agent #cards .task .pair-line.by-owner[data-field=relations] table th:first-child{grid-area:1/1}
+  #agent #cards .task .pair-line.by-owner[data-field=relations] table th:nth-child(2){grid-area:1/3}
+  #agent #cards .task .pair-line.by-owner[data-field=relations] table th:nth-child(2) span{
+    border-left:1px solid #d5e1ef;padding-left:calc(1.5rem - 1px)
+  }
+  #agent #cards .task .pair-line.by-owner[data-field=relations] .pair td:first-child{grid-area:auto/2}
+  #agent #cards .task .pair-line.by-owner[data-field=relations] .pair td:nth-child(2){grid-area:auto/4}
+  #agent #cards .task .pair-line.by-owner[data-field=relations] .pair td{padding:0;font-size:1rem;font-weight:550;color:var(--ink)}
+  #agent #cards .task .pair-line.by-owner[data-field=relations] th span{min-height:1.55rem}
+}
+@container(max-width:30.999rem){
+  #agent #cards .task .pair-line.by-owner[data-field=relations]{padding:.5rem .8rem .25rem}
+}
+
+/* 多人分工按组换行。行首的分隔线落在列表左边界外，换行后不会悬空。 */
+#agent #cards .task .pair-line.assignments{
+  display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:start;gap:.42rem 1.3rem;
+  padding:.42rem 1rem;background:#f3f7fc;color:var(--ink);line-height:1.55
+}
+#cards .assignments .person-label{
+  display:inline-flex;align-items:center;gap:.4rem;min-height:1.55rem;
+  font-size:.875rem;color:#485f80;white-space:nowrap
+}
+#cards .assignments ul{
+  display:flex;flex-wrap:wrap;align-items:flex-start;gap:.42rem calc(2.65rem + 1px);
+  margin:0;padding:0;list-style:none;overflow:clip
+}
+#cards .assignments li{
+  display:flex;position:relative;align-items:baseline;gap:.65rem;
+  flex:none;max-width:100%;min-width:0;overflow-wrap:anywhere
+}
+#cards .assignments li+li::before{
+  content:"";position:absolute;left:calc(-1.35rem - 1px);top:0;height:1.55rem;border-left:1px solid #cfddec
+}
+#cards .assignments li strong{flex:none;max-width:45%;font-weight:600}
+#cards .assignments li i{flex:none;align-self:flex-start;margin-top:calc(.775rem - .5px);width:1rem;height:1px;background:#94a8c4}
+#cards .assignments li>span{min-width:0;color:#2b4569}
+@container(max-width:31rem){
+  #agent #cards .task .pair-line.assignments{grid-template-columns:minmax(0,1fr);gap:.22rem;padding:.5rem .8rem}
+}
+</style>
 <aside class="agent open" id="agent"><div class="agent-head"><span class="agent-symbol" aria-hidden="true"><svg fill="currentColor" viewBox="0 0 28 28"><path d="M11.6 3.1c1.5 7 3.1 8.9 10.1 10.4.8.2.8 1.1 0 1.3-7 1.4-8.6 3.4-10.1 10.4-.2.8-1.1.8-1.3 0C8.9 18.2 7 16.2.7 14.8c-.8-.2-.8-1.1 0-1.3 6.3-1.5 8.2-3.4 9.6-10.4.2-.8 1.1-.8 1.3 0Z"/><path d="M22.2.7c.8 3.6 1.6 4.4 5 5.2-3.4.8-4.2 1.7-5 5.3-.8-3.6-1.6-4.5-5.1-5.3C20.6 5.1 21.4 4.3 22.2.7Zm.2 17.4c.65 2.9 1.35 3.6 4.2 4.3-2.85.6-3.55 1.3-4.2 4.2-.7-2.9-1.4-3.6-4.25-4.2 2.85-.7 3.55-1.4 4.25-4.3Z"/></svg></span><span class="agent-title">会议纪要智能拆解</span><button class="reparse-action" id="reparse" hidden type="button"><span class="reparse-icon" aria-hidden="true">↻</span>重新解析</button><button class="close" id="close" aria-label="关闭会议纪要智能拆解"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m5.6 5.6 12.8 12.8M18.4 5.6 5.6 18.4"/></svg></button></div><div class="phase"><span id="p1" class="active"><b>1 解析会议纪要</b><small>系统识别事项</small></span><span id="p2"><b>2 人工确认</b><small>编辑、确认或移出</small></span><span id="p3"><b>3 模拟提交 OA</b><small>一次性发送并接收结果</small></span></div>
 <div class="status" id="status">
   <svg class="hint-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8.4"/><path id="hintSymbol" d="M10 9v5M10 6h.01"/></svg>
@@ -1854,7 +1988,7 @@ body{color:var(--copy)}
   <p>你好，我会从当前会议纪要中识别潜在督办事项。解析完成后，你可以在<span class="side">右侧</span><span class="stacked">下方</span>逐项编辑、确认或移出，也可以让我先<span class="intro-preview">生成修改预览。</span></p>
   <small><span class="side">解析生成的</span>事项默认为「待确认」，不会自动发送到 OA。</small>
 </aside>
-</div><div class="composer"><div class="shortcut-bar" id="shortcutBar" hidden><div class="shortcut-context" id="shortcutContext" aria-live="polite" hidden></div><div class="shortcut-list" id="shortcutList" hidden></div></div><div class="composer-box"><textarea id="input" aria-label="输入操作指令" placeholder="可按清单序号或事项编号定位任务" disabled></textarea><button class="send" id="send" type="button" disabled>发送指令</button></div></div></section><section class="cards"><div class="pane-head">任务卡片<span class="note" id="cardNote">解析进行中</span></div><div class="summary" id="summary" role="group" aria-label="按事项状态筛选" aria-controls="cards"></div><div class="cards-scroll" id="cards"><div class="empty"><strong>等待开始解析</strong>点击“智能拆解纪要”后开始接收 OA 解析任务</div></div><div class="sendbar"><div class="sendrow"><div class="sendtext" id="sendText" role="status" aria-atomic="true">等待解析完成</div><div id="pendingTools" hidden><button type="button" id="locatePending" aria-controls="conversation">查看预览</button><button type="button" id="discardPending" hidden>取消选择</button></div><button class="btn primary" id="sendOA" disabled>模拟发送到 OA</button></div></div></section></div><div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle"></h2><button class="modal-close" id="modalClose" aria-label="关闭对话框">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"></div></div></div></aside><script>
+</div><div class="composer"><div class="shortcut-bar" id="shortcutBar" hidden><div class="shortcut-context" id="shortcutContext" aria-live="polite" hidden></div><div class="shortcut-list" id="shortcutList" hidden></div></div><div class="composer-box"><textarea id="input" aria-label="输入操作指令" placeholder="可按清单序号或事项编号定位任务" disabled></textarea><button class="send" id="send" type="button" disabled>发送指令</button></div></div></section><section class="cards"><div class="pane-head">任务卡片<span class="note" id="cardNote">解析进行中</span><span id="ledgerMax"><span class="prefix">当前</span>台账最大编号：<strong></strong></span></div><div class="summary" id="summary" role="group" aria-label="按事项状态筛选" aria-controls="cards"></div><div class="cards-scroll" id="cards"><div class="empty"><strong>等待开始解析</strong>点击“智能拆解纪要”后开始接收 OA 解析任务</div></div><div class="sendbar"><div class="sendrow"><div class="sendtext" id="sendText" role="status" aria-atomic="true">等待解析完成</div><div id="pendingTools" hidden><button type="button" id="locatePending" aria-controls="conversation">查看预览</button><button type="button" id="discardPending" hidden>取消选择</button></div><button class="btn primary" id="sendOA" disabled>模拟发送到 OA</button></div></div></section></div><div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle"></h2><button class="modal-close" id="modalClose" aria-label="关闭对话框">×</button></div><div class="modal-body" id="modalBody"></div><div class="modal-foot" id="modalFoot"></div></div></div></aside><script>
 
 const channel='oa.duban.demo.v2';
 const localDocument=location.protocol==='file:' || (location.protocol==='about:' && window.origin==='null');
@@ -1876,29 +2010,16 @@ const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,m=>
 
 let parsed=false,parsing=false,submitted=false,timer,currentId=null,conversationRounds=0,sendingChat=false,composingChat=false;
 
-// 按“去补齐”的业务规则计数。一张卡有多个缺项也只计一次，事项编号仍单独校验。
+// 只统计缺少必填业务信息的事项，多个缺项也只计一次。
 const locateMissing=$('#locateMissing');
-let lastRepairId=null,lastNumberId=null,highlightTimer;
+let lastRepairId=null,highlightTimer;
 function repairItems(){
   return tasks.filter(t=>isPending(t)&&missingFields(t).length);
-}
-function numberItems(){
-  return tasks.filter(t=>isPending(t)&&!hasItemNo(t));
-}
-function fieldsHint(missing,unnumbered){
-  const overlap=missing.filter(t=>!hasItemNo(t)).length,onlyFields=missing.length-overlap;
-  const count=n=>'<b>'+n+'</b> 项';
-  if(!unnumbered)return count(missing.length)+'需补齐业务信息。';
-  if(!overlap)return count(unnumbered)+'待录编号，另有 '+count(onlyFields)+'需补齐业务信息。';
-  const start=overlap===unnumbered?count(unnumbered)+'需录编号并补齐业务信息':
-    count(unnumbered)+'待录编号，其中 '+count(overlap)+'还缺业务信息';
-  return start+(onlyFields?'，另有 '+count(onlyFields)+'仅缺业务信息':'')+'。';
 }
 function renderHint(c,differences){
   const panel=$('#status'),text=$('#hintText');
   const extra=s=>'<span class="hint-extra">'+s+'</span>';
   const missing=writable()&&!differences?repairItems():[];
-  const unnumbered=writable()&&!differences?numberItems().length:0;
   let label='智能提示',detail,tone='';
   if(parsing||!parsed){
     detail=parsed?'正在重新解析会议纪要…'+extra('已保存的修改会保留。'):'正在拆解会议纪要，请稍候…';
@@ -1918,13 +2039,13 @@ function renderHint(c,differences){
     detail='有 <b>'+differences+'</b> 组解析差异，请在对话中逐组处理。';
   }else if(pendingAction||choiceToken){
     tone='warn';label=choiceToken?'待选择':'待执行';
-    detail=choiceToken?'请先选择事项或取消选择。':'请先确认或取消待执行的操作。';
+    detail=choiceToken?'请先选择'+choiceToken.kind+'或取消选择。':'请先确认或取消待执行的操作。';
   }else if(missing.length){
     label='核对提示';
-    detail=fieldsHint(missing,unnumbered);
+    detail='<b>'+missing.length+'</b> 项需补齐业务信息。';
   }else if(c.p){
     label='核对提示';
-    detail=unnumbered?'还有 <b>'+unnumbered+'</b> 项待录编号，填写后请逐项确认。':'请对照原文核对并确认剩余事项。';
+    detail='请对照原文核对并确认剩余事项。';
   }else if(c.s){
     label='提交提示';
     detail='模拟提交后仅可查看，请核对最终清单。';
@@ -1940,32 +2061,16 @@ function renderHint(c,differences){
     text.innerHTML=content;
     $('#hintSymbol').setAttribute('d',tone==='success'?'M6 10l2.6 2.6 5.5-5.5':tone?'M10 6v5m0 3h.01':'M10 9v5M10 6h.01');
   }
-  locateMissing.hidden=(!missing.length&&!unnumbered)||!!pendingAction||!!choiceToken;
-  const labelText=missing.length?'定位待补齐项':'定位待录编号';
-  if(locateMissing.firstChild.nodeValue!==labelText)locateMissing.firstChild.nodeValue=labelText;
+  locateMissing.hidden=!missing.length||!!pendingAction||!!choiceToken;
   locateMissing.disabled=sendingChat;
   if(!missing.length)lastRepairId=null;
-  if(!unnumbered)lastNumberId=null;
 }
 
-// 优先定位业务缺项，补齐后沿用同一入口定位空编号。预览与候选选择期间不切换目标。
+// 仅定位缺少必填业务信息的事项。预览与候选选择期间不切换目标。
 locateMissing.onclick=()=>{
   if(!writable()||sendingChat||composingChat||pendingAction||choiceToken||diffCount()||!$('#modal').hidden)return;
   const missing=repairItems();
-  if(!missing.length){
-    const list=numberItems();
-    if(!list.length)return;
-    const previous=tasks.findIndex(t=>t.id===lastNumberId);
-    const target=list.find(t=>tasks.indexOf(t)>previous)||list[0];
-    lastNumberId=target.id;
-    const input=$('#input'),draft=!selected()?input.value:'';
-    focusTask(target,'itemNo');
-    if(draft){input.value=draft;syncSendButton()}
-    const field=$('.task.current input[data-k=itemNo]');
-    field?.scrollIntoView({block:'center'});
-    field?.focus({preventScroll:true});
-    return;
-  }
+  if(!missing.length)return;
   const previous=tasks.findIndex(t=>t.id===lastRepairId);
   const next=missing.find(t=>tasks.indexOf(t)>previous)||missing[0];
   lastRepairId=next.id;
@@ -2055,11 +2160,11 @@ function renderShortcutBar(){
   const ready=parsed&&!parsing&&!submitted;
   const task=ready&&currentId&&tasks.find(t=>t.id===currentId);
   const showActions=ready&&conversationRounds>=1&&!pendingAction&&!choiceToken;
-  const resolving=!!choiceToken?.reference;
+  const resolving=!!choiceToken&&(choiceToken.reference||choiceToken.kind!=='事项');
   bar.hidden=resolving||(!task&&!showActions);
   context.hidden=!task;
   const label=task?currentTaskLabel(task):'';
-  if(ready)$('#input').placeholder=pendingAction?'可输入“确认执行”或“取消”':resolving?'请选择匹配事项，或回复清单序号，如“第2项”':'例如，查看第1项原文，或把第2项编号改为DB2026-001';
+  if(ready)$('#input').placeholder=pendingAction?.view.regeneration?'可输入“确认替换”或“保留原内容”':pendingAction?'可输入“确认执行”或“取消”':choiceToken?.kind==='责任部门'?'点选或回复部门名称，也可输入“取消”':choiceToken?.kind==='责任关系'?'请选择要修改的组，或回复“第1组”':resolving?'请选择匹配事项，或回复清单序号，如“第2项”':'例如，查看第1项原文，或重新生成第2项，突出工作要求';
   if(context.textContent!==label)context.textContent=context.title=label;
   list.hidden=!showActions;
   if(!showActions){list.replaceChildren();return}
@@ -2069,6 +2174,10 @@ function renderShortcutBar(){
 
 // 本地样例模拟 OA 流程通知和语义提取结果，不连接外部接口。
 const oaNotice=info.notice;
+// 仅展示 OA 提供的参考编号，保留前导零，不参与草稿计算和校验。
+const ledgerMax=$('#ledgerMax'),maxItemNo=String(info.maxItemNo??'').trim();
+if(maxItemNo)ledgerMax.querySelector('strong').textContent=maxItemNo;
+else ledgerMax.textContent='暂未获取到台账编号';
 function canReceive(n) {
   return ['党组会议','党组（扩大）会议','党组理论学习中心组学习'].includes(n.type)
     && n.node==='发起者〔分送〕' && n.proofread.length===2 && n.proofread.every(Boolean);
@@ -2081,16 +2190,34 @@ const editableFields=Object.keys(editableFieldLabels);
 const parsedFields=editableFields.filter(k=>k!=='itemNo');
 function snapshotEditable(t,keys=editableFields){return Object.fromEntries(keys.map(k=>[k,cloneValue(t[k])]))}
 const hasItemNo=t=>typeof t.itemNo==='string'&&!!t.itemNo.trim();
-const numberErrors=new WeakSet();
-const optional=k=>k==='outcome'||k==='deadline';
-const displayValue=(k,v)=>v||(optional(k)?'原文未明确':'未填写');
+const optionalFromSource=k=>k==='outcome'||k==='deadline';
+const optional=k=>k==='itemNo'||optionalFromSource(k);
+const displayValue=(k,v)=>v||(optionalFromSource(k)?'原文未明确':'未填写');
 const requiredKeys=['title','speech','research','basis'];
 const detailKeys=['speech','research','basis','outcome','deadline'];
+// 原型的责任关系示例。实际接入时由知识库提供同一份人员及关联部门数据。
+const departmentsByLeader=new Map([
+  ['领导A',['集团办公室','数字化部']],
+  ['领导B',['各责任部门']],
+  ['领导C',['组宣部']],
+  ['领导D',['生产部','安环部']]
+]);
+const departmentsFor=leader=>departmentsByLeader.get(leader)||[];
+function matchedRelation({leader='',dept=''}={}){
+  const options=departmentsFor(leader);
+  if(!dept&&options.length===1)dept=options[0];
+  return options.includes(dept)?{leader,dept}:{leader:'',dept:''};
+}
+// 两条长文本演示与模拟纪要第 5、6 段一一对应，拆分示例复用同一标题。
+const policyTask='梳理各部门报送的制度修订计划，逐项核对修订依据、责任分工和完成时限，汇总形成集团公司年度制度修订清单，提报党组会议审议。';
+const supplyTask='围绕冬季天然气保供，组织各单位复核重点管段、压气站和储气库的运行情况，逐项排查可能影响供气的设备隐患。对发现的问题逐项明确整改责任人、整改措施和完成时限。对短期内无法消除的隐患制定临时管控方案，持续跟踪整改进度，向集团公司报告整改复查结果。';
 const exampleRequirements=[
   [{title:'形成第一议题学习落实任务',speech:'深入学习贯彻总书记重要指示精神',research:'结合集团实际研究制定贯彻落实措施',relations:[{leader:'领导A',dept:'集团办公室'}]}],
   [{title:'持续跟踪党组决策事项落实情况',speech:'加强重要会议决策事项跟踪督办',research:'定期汇总各部门进展并向党组报告',relations:[{leader:'领导A',dept:'集团办公室'},{leader:'领导B',dept:'各责任部门'}]}],
   [{title:'推进数据中台建设和数据治理',speech:'加快数据中台建设',research:'完善数据治理机制，推动总部各部门使用数据中台支撑业务管理',relations:[{leader:'领导A',dept:'数字化部'}]}],
-  [{title:'加强学习传达和宣传教育',speech:'持续加强学习传达和宣传教育工作',research:'',relations:[{leader:'',dept:'集团办公室'}]}]
+  [{title:'加强学习传达和宣传教育',speech:'持续加强学习传达和宣传教育工作',research:'',relations:[]}],
+  [{title:policyTask,speech:'统筹年度制度修订工作',research:'逐项核对各部门报送的修订计划，汇总后提报党组会议审议',outcome:'集团公司年度制度修订清单',relations:[{leader:'领导A',dept:'集团办公室'}]}],
+  [{title:supplyTask,speech:'做好冬季天然气保供工作',research:'复核运行情况，排查设备隐患，落实整改和临时管控措施并报告复查结果',outcome:'设备隐患整改复查结果',relations:[{leader:'领导D',dept:'生产部'},{leader:'领导D',dept:'安环部'}]}],
 ];
 // 每段可有多项独立工作，每项可有多组责任关系。只按工作要求排列。
 function tasksFromRequirements(notice,segments) {
@@ -2100,7 +2227,7 @@ function tasksFromRequirements(notice,segments) {
     const id='DB-C'+String(++seq).padStart(2,'0');
     return {
       id,origins:[id],title:item.title,speech:item.speech||'',research:item.research||'',
-      basis:item.basis||info.subject,relations:cloneValue(item.relations?.length?item.relations:[{leader:'',dept:''}]),
+      basis:item.basis||info.subject,relations:item.relations?.length?item.relations.map(matchedRelation):[matchedRelation()],
       outcome:item.outcome||'',deadline:item.deadline||'',status:'pending',edited:false,
       source:notice.body[i],loc:`会议纪要正文 · 第${i+1}项`,itemNo:''
     };
@@ -2170,7 +2297,7 @@ function renderSummary(c){
 }
 function canSend(c=counts()){
   return writable()&&!sendingChat&&!pendingAction&&!choiceToken&&!c.p&&c.s>0&&!diffCount()&&
-    tasks.every(t=>t.status==='removed'||(t.status==='confirmed'&&hasItemNo(t)&&!missingFields(t).length));
+    tasks.every(t=>t.status==='removed'||(t.status==='confirmed'&&!missingFields(t).length));
 }
 function updateSendState(c=counts(),n=diffCount()){
   const pending=!!(pendingAction||choiceToken)&&writable();
@@ -2222,11 +2349,47 @@ function update(){
 const expanded=new Set(),evidenceOpen=new Set(),invalid=new Set();
 let removedOpen=false;
 function sourceText(t){return sources(t).map(o=>`${o.loc}\n${o.source}`).join('\n\n')}
-// 待确认或待补齐的空编号可首次填写。已有编号通过编辑弹窗或对话预览修改。
+// 空编号和有冲突的编号可直接编辑。其他编号沿用编辑弹窗和对话预览。
 const numberNotices=new WeakMap();
 function clearNumberNotice(t){
   clearTimeout(numberNotices.get(t));
   numberNotices.delete(t);
+}
+// 模拟 OA 批量查重，只比较去掉首尾空白后的完整编号，保留前导零、大小写和内部空格。
+const occupiedItemNos=new Set(info.occupiedItemNos||[]);
+function checkItemNumbers(list,editing,value){
+  const groups=new Map(),issues=new Map();
+  for(const t of list){
+    if(t.status==='removed')continue;
+    const key=(t===editing?value:t.itemNo).trim();
+    if(!key)continue;
+    if(occupiedItemNos.has(key)){
+      issues.set(t,'该编号已被 OA 台账占用');
+      continue;
+    }
+    if(!groups.has(key))groups.set(key,[]);
+    groups.get(key).push(t);
+  }
+  for(const group of groups.values()){
+    if(group.length<2)continue;
+    const confirmed=group.filter(t=>t.status==='confirmed');
+    // 新填的重复值不影响已确认的事项。旧草稿中相互冲突的已确认项也要提示。
+    for(const t of group){
+      const other=(confirmed.length?confirmed:group).find(item=>item!==t);
+      if(other)issues.set(t,'与清单第 '+taskNumber(other)+' 项的编号重复');
+    }
+  }
+  return issues;
+}
+function numberWarning(t,issue){
+  if(!issue)return '';
+  return issue+(t.status==='confirmed'?'，请先取消确认再修改或清空。':'，请修改或留空。');
+}
+function markNumberField(field,message){
+  const error=document.getElementById(field.getAttribute('aria-describedby'));
+  error.textContent=message;
+  if(message)field.setAttribute('aria-invalid','true');
+  else field.removeAttribute('aria-invalid');
 }
 function numberReadout(t){
   if(!hasItemNo(t))return '<span class="number-value empty">未填写</span>';
@@ -2236,16 +2399,19 @@ function numberReadout(t){
     <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 10 4 4 8-9"/></svg>已暂存</span>`:'';
   return `<div class="number-readout"><strong class="number-value"${help}>${esc(t.itemNo)}</strong>${saved}</div>`;
 }
-function numberHeader(t,status){
-  const pending=isPending(t),edit=pending&&!hasItemNo(t),id='item-no-'+num(t),error=edit&&numberErrors.has(t);
-  const label=edit?`<label class="number-caption" for="${id}">事项编号<span class="req" aria-hidden="true"> *</span></label>`:'<span class="number-caption">事项编号</span>';
+function numberHeader(t,status,issue){
+  const pending=isPending(t),edit=pending&&(!hasItemNo(t)||!!issue),id='item-no-'+num(t);
+  const label=edit?`<label class="number-caption" for="${id}">事项编号</label>`:'<span class="number-caption">事项编号</span>';
   const field=edit?`<div class="number-edit">
-    <input id="${id}" type="text" data-k="itemNo" aria-label="第${taskNumber(t)}项事项编号" aria-required="true" aria-invalid="${error}"
-      ${error?'aria-describedby="'+id+'-error"':''} placeholder="请输入事项编号" autocomplete="off" spellcheck="false" value="${esc(t.itemNo)}">
-    </div><div class="number-error" role="alert" id="${id}-error" ${error?'':'hidden'}>请先填写事项编号</div>`:numberReadout(t);
-  const refs=pending&&t.referenceNos?.length?`<div class="number-reference">原事项编号（供参考）　${t.referenceNos.map(n=>'<span>'+esc(n)+'</span>').join('、')}</div>`:'';
-  return `<div class="number-row" data-field="itemNo"><div class="identity-label"><span class="id" aria-label="清单第${taskNumber(t)}项" title="清单序号，可在对话中用“第${taskNumber(t)}项”定位">${num(t)}</span>${label}</div><div class="number-body">${field}</div>
-    <span class="badge s-${t.status}">${status}</span></div>${refs}`;
+    <input id="${id}" type="text" data-k="itemNo" aria-label="第${taskNumber(t)}项事项编号"
+      aria-describedby="${id}-error" ${issue?'aria-invalid="true"':''} placeholder="选填" autocomplete="off" spellcheck="false" value="${esc(t.itemNo)}">
+    </div>`:numberReadout(t);
+  const warning=`<span class="number-error" id="${id}-error" role="alert">${esc(numberWarning(t,issue))}</span>`;
+  return `<div class="number-row" data-field="itemNo"><div class="identity-label"><span class="id" aria-label="清单第${taskNumber(t)}项" title="清单序号，可在对话中用“第${taskNumber(t)}项”定位">${num(t)}</span>${label}</div><div class="number-body">${field}${warning}</div>
+    <span class="badge s-${t.status}">${status}</span></div>`;
+}
+function numberReferences(t){
+  return isPending(t)&&t.referenceNos?.length?`<div class="number-reference">原事项编号（供参考）　${t.referenceNos.map(n=>'<span>'+esc(n)+'</span>').join('、')}</div>`:'';
 }
 function sourceSection(t,open,button){
   const refs=sources(t),id='original-'+num(t);
@@ -2260,12 +2426,44 @@ function sourceSection(t,open,button){
     <div id="${id}" class="evidence${open?' open':''}" ${open?'':'hidden'}>${text}</div>
   </div>`;
 }
+// 仅合并演示目录能确认的责任关系。缺项、未匹配项和原始编辑组各自保留。
+function responsibilityRows(relations){
+  const rows=[],byLeader=new Map();
+  for(const {leader,dept} of relations){
+    if(!leader||!dept||!departmentsFor(leader).includes(dept)){
+      rows.push({leader,dept});
+      continue;
+    }
+    if(!byLeader.has(leader)){
+      const row={leader,dept};
+      rows.push(row);
+      byLeader.set(leader,{row,depts:new Set([dept])});
+    }else{
+      const {row,depts}=byLeader.get(leader);
+      depts.add(dept);
+      row.dept=[...depts].join('、');
+    }
+  }
+  return rows;
+}
 function responsibilityTable(t){
-  const rows=t.relations.map(r=>`<tr class="pair">
-    <td>${esc(r.leader)||'<span class="bad">责任人待补充</span>'}</td>
-    <td>${esc(r.dept)||'<span class="bad">部门待补充</span>'}</td>
+  const people=responsibilityRows(t.relations);
+  const owner=r=>esc(r.leader)||'<span class="bad">责任人待补充</span>';
+  const department=r=>esc(r.dept)||'<span class="bad">部门待补充</span>';
+  if(people.length>1){
+    const groups=people.map(r=>`<li>
+      <strong>${owner(r)}</strong><i aria-hidden="true"></i><span>${department(r)}</span>
+    </li>`).join('');
+    return `<div class="pair-line assignments" data-field="relations">
+      <span class="person-label">责任分工</span>
+      <ul aria-label="责任人及对应责任部门">${groups}</ul>
+    </div>`;
+  }
+  const rows=people.map(r=>`<tr class="pair">
+    <td>${owner(r)}</td>
+    <td>${department(r)}</td>
   </tr>`).join('');
-  return `<div class="pair-line" data-field="relations">
+  return `<div class="pair-line by-owner" data-field="relations">
     <table aria-label="责任人及责任部门">
       <thead><tr>
         <th scope="col"><span class="person-label">责任人</span></th>
@@ -2275,7 +2473,7 @@ function responsibilityTable(t){
     </table>
   </div>`;
 }
-function card(t){
+function card(t,issue){
   const open=expanded.has(t.id),evidence=evidenceOpen.has(t.id),errors=missingFields(t);
   const button=(a,text,cls='',extra='')=>`<button type="button" data-a="${a}" class="btn ${cls}" ${extra}>${text}</button>`;
   const details=detailKeys.map(k=>`<div data-field="${k}" class="field ${optional(k)?'':'wide'} ${!optional(k)&&!t[k]?'missing':''}">
@@ -2296,9 +2494,9 @@ function card(t){
   const detailId='task-details-'+num(t);
   const toggle=button('toggle',open?'收起详情':'展开详情','fold',`aria-expanded="${open}" aria-controls="${detailId}"`);
   return `<article tabindex="-1" class="task ${t.status}${currentId===t.id?' current':''}" data-id="${esc(t.id)}">
-    ${numberHeader(t,needsRepair?'待补齐':sl(t.status))}
+    ${numberHeader(t,needsRepair?'待补齐':sl(t.status),issue)}${numberReferences(t)}
     <div class="topline"><span class="tt" data-field="title">${esc(t.title)||'<span class="bad">具体任务待补充</span>'}</span>
-      ${t.edited&&t.status==='pending'?'<small class="manual">已人工修改</small>':''}</div>
+      ${t.edited&&t.status==='pending'?'<small class="manual">'+(t.regenerated?'已重新生成':'已人工修改')+'</small>':''}</div>
     ${sourceSection(t,evidence,button)}
     ${responsibilityTable(t)}
     ${note}${missing}
@@ -2311,10 +2509,12 @@ function card(t){
 function render(){
   if(parsed){
     const list=tasks.filter(matchesFilter);
+    const issues=writable()?checkItemNumbers(tasks):new Map();
+    const draw=t=>card(t,issues.get(t));
     const active=list.filter(t=>t.status!=='removed'),removed=list.filter(t=>t.status==='removed');
-    const group=removed.length?'<details class="removed-wrap" '+(removedOpen?'open':'')+'><summary>已移出事项 · '+removed.length+' 项</summary>'+removed.map(card).join('')+'</details>':'';
+    const group=removed.length?'<details class="removed-wrap" '+(removedOpen?'open':'')+'><summary>已移出事项 · '+removed.length+' 项</summary>'+removed.map(draw).join('')+'</details>':'';
     $('#cards').innerHTML=list.length?
-      (taskFilter==='all'?active.map(card).join('')+group:list.map(card).join('')):
+      (taskFilter==='all'?active.map(draw).join('')+group:list.map(draw).join('')):
       '<div class="filter-empty" role="status"><strong>暂无'+filterLabels[taskFilter]+'事项</strong><button type="button" class="btn" id="showAllTasks">查看全部 '+tasks.length+' 项</button></div>';
     const fold=$('.removed-wrap');
     if(fold)fold.ontoggle=()=>{if(fold.isConnected)removedOpen=fold.open};
@@ -2341,26 +2541,25 @@ function afterStatusChange(t){
   const next=$('#cards .task:not(.removed)')||$('#showAllTasks');
   if(next&&!sendingChat&&$('#modal').hidden)next.focus({preventScroll:true});
 }
-function changed(t,keys){
+function changed(t,keys,{regenerated=false}={}){
   clearNumberNotice(t);
   invalidatePreviews();
-  if(keys.some(k=>k!=='itemNo'))t.edited=true;
-  if(hasItemNo(t))numberErrors.delete(t);
+  if(keys.some(k=>k!=='itemNo')){
+    t.edited=true;
+    if(regenerated)t.regenerated=true;else delete t.regenerated;
+  }
   focusTask(t,keys[0]);
   all('.task.current [data-field]').filter(node=>keys.includes(node.dataset.field)).forEach(node=>node.classList.add('changed'));
   showEditFeedback(t);
 }
-function requestItemNo(t,fromChat=false){
-  clearFeedback();
-  numberErrors.add(t);
-  if(fromChat)add('ai',`第${taskNumber(t)}项尚未填写事项编号，请在右侧卡片填写，或回复“第${taskNumber(t)}项编号改为…”后再确认。`);
-  focusTask(t,'itemNo');
-  $('.task.current input[data-k=itemNo]')?.focus({preventScroll:true});
-  return false;
-}
 function confirmTask(t,fromChat=false){
   if(!isPending(t))return;
-  if(!hasItemNo(t))return requestItemNo(t);
+  if(checkItemNumbers(tasks).has(t)){
+    clearFeedback();
+    focusTask(t,'itemNo');
+    $('.task.current input[data-k=itemNo]')?.focus({preventScroll:true});
+    return false;
+  }
   const missing=missingFields(t);
   if(missing.length){
     invalid.add(t.id);
@@ -2392,7 +2591,6 @@ function changeStatus(t,action,fromChat=false){
   afterStatusChange(t);
 }
 function statusPreview(t,action){
-  if(action==='confirm'&&!hasItemNo(t))return requestItemNo(t,true);
   const [title,impact]={
     confirm:['确认列为督办项','核验必填项后，将此项加入发送清单。'],
     undo:['取消确认','此项将回到待确认，发送前需重新确认。'],
@@ -2444,27 +2642,73 @@ function editTask(t){
   if(!isPending(t))return;
   if(currentId!==t.id)focusTask(t);
   const fields=['itemNo','title',...detailKeys].map(k=>{
-    const help=k==='itemNo'?'placeholder="请输入事项编号" aria-required="true" autocomplete="off" spellcheck="false"':optional(k)?'placeholder="原文未明确"':'';
-    const control=['speech','research'].includes(k)?`<textarea data-k="${k}">${esc(t[k])}</textarea>`:`<input data-k="${k}" value="${esc(t[k])}" ${help}>`;
-    return `<label class="${optional(k)?'':'wide'}">${editableFieldLabels[k]} ${optional(k)?'':'<span class="req">*</span>'}${control}</label>`;
+    const help=k==='itemNo'?'aria-describedby="edit-number-error" placeholder="选填" autocomplete="off" spellcheck="false"':optional(k)?'placeholder="原文未明确"':'';
+    const control=['title','speech','research'].includes(k)?`<textarea rows="1" data-k="${k}">${esc(t[k])}</textarea>`:`<input data-k="${k}" value="${esc(t[k])}" ${help}>`;
+    return `<label class="${optionalFromSource(k)?'':'wide'}">${editableFieldLabels[k]} ${optional(k)?'':'<span class="req">*</span>'}${control}${k==='itemNo'?'<span class="number-error" id="edit-number-error" role="alert"></span>':''}</label>`;
   }).join('');
-  const people=['领导A','领导B','领导C','领导D'],depts=['集团办公室','各责任部门','数字化部','生产部','安环部','组宣部'];
-  const options=(id,values)=>`<datalist id="${id}">${values.map(s=>`<option value="${esc(s)}"></option>`).join('')}</datalist>`;
-  const row=r=>`<div class="rel"><input data-rel="leader" aria-label="责任人" list="people" value="${esc(r.leader)}" placeholder="选择或输入责任人"><input data-rel="dept" aria-label="责任部门" list="depts" value="${esc(r.dept)}" placeholder="选择或输入责任部门"><button type="button" title="删除本组" aria-label="删除责任关系">×</button></div>`;
-  dialog(`编辑事项 · 第 ${taskNumber(t)} 项`,`<div class="form">${fields}</div><div class="modal-section">责任人及责任部门 <span class="req">*</span></div>
-    ${options('people',people)}${options('depts',depts)}<div id="rels">${t.relations.map(row).join('')}</div>
-    <button class="btn" id="addRel">＋ 新增责任关系</button><p class="save-hint">可先保存草稿，确认前请填写事项编号并补齐其他必填项。</p>`,'保存修改',()=>{
+  const people=[...departmentsByLeader.keys()].map(s=>'<option value="'+esc(s)+'"></option>').join('');
+  function departmentControl(leader,dept=''){
+    const options=departmentsFor(leader);
+    const attrs='data-rel="dept" aria-label="责任部门"';
+    if(!leader&&!dept)return '<input '+attrs+' placeholder="请先选择责任人" disabled>';
+    // 保留旧草稿已手工填写的部门，切换责任人时再重新匹配。
+    if(!options.length||(dept&&!options.includes(dept))){
+      return '<input '+attrs+' value="'+esc(dept)+'" placeholder="手动填写责任部门">';
+    }
+    if(options.length===1){
+      return '<input '+attrs+' value="'+esc(options[0])+'" readonly title="已根据责任人自动带出">';
+    }
+    return '<select '+attrs+' data-needed="'+!dept+'"><option value="">请选择责任部门</option>'+
+      options.map(name=>'<option'+(name===dept?' selected':'')+'>'+esc(name)+'</option>').join('')+'</select>';
+  }
+  const row=r=>'<div class="rel"><input data-rel="leader" aria-label="责任人" list="people" autocomplete="off" value="'+esc(r.leader)+'" placeholder="选择或输入责任人">'+
+    departmentControl(r.leader,r.dept)+'<button type="button" title="删除本组" aria-label="删除责任关系">×</button></div>';
+  dialog(`编辑事项 · 第 ${taskNumber(t)} 项`,`<div class="form">${fields}</div><div class="modal-section">责任人及责任部门 <span class="req">*</span><span class="rel-caption">只关联一个部门时自动填入，关联多个时请选择。</span></div>
+    <datalist id="people">${people}</datalist><div id="rels">${t.relations.map(row).join('')}</div>
+    <button class="btn" id="addRel">＋ 新增责任关系</button><p class="save-hint">可先保存草稿，确认前请补齐必填项。</p>`,'保存修改',()=>{
     if(!isPending(t))return;
+    if(!validateNumber()){
+      editNumber.focus();
+      return false;
+    }
     const before=snapshotEditable(t);
     all('#modal [data-k]').forEach(x=>{
       const k=x.dataset.k,value=k==='itemNo'?x.value:x.value.trim();
-      t[k]=optional(k)&&value==='原文未明确'?'':value;
+      t[k]=optionalFromSource(k)&&value==='原文未明确'?'':value;
     });
     t.relations=all('#rels .rel').map(x=>({leader:x.querySelector('[data-rel=leader]').value.trim(),dept:x.querySelector('[data-rel=dept]').value.trim()}));
     const keys=editableFields.filter(k=>!sameValue(before[k],t[k]));
     if(keys.length)changed(t,keys);else{invalidatePreviews();focusTask(t);showEditFeedback(t)}
     add('ai',`${chatLabel(t)}${draftSaved?'已保存在当前标签页':'仅在当前页面保留'}${keys.length?'，已更新'+keys.map(k=>editableFieldLabels[k]).join('、'):''}。请核对后确认。`);
   },'取消',true);
+  if(!CSS.supports('field-sizing','content')){
+    const title=$('#modal [data-k=title]');
+    const fit=()=>{title.style.height='auto';title.style.height=(title.scrollHeight+2)+'px'};
+    title.addEventListener('input',fit);
+    fit();
+  }
+  const editNumber=$('#modal [data-k=itemNo]');
+  function validateNumber(){
+    const issue=checkItemNumbers(tasks,t,editNumber.value).get(t);
+    markNumberField(editNumber,numberWarning(t,issue));
+    return !issue;
+  }
+  editNumber.addEventListener('blur',validateNumber);
+  editNumber.addEventListener('input',()=>markNumberField(editNumber,''));
+  validateNumber();
+  // 每组独立联动。切换责任人时丢弃上一人的部门，避免误用。
+  function syncRelation(e){
+    const field=e.target;
+    if(!field.matches('[data-rel]')||e.isComposing)return;
+    field.dataset.needed=String(!field.value.trim());
+    if(field.dataset.rel==='leader'&&field.value.trim()!==(field.dataset.matched??field.defaultValue)){
+      field.dataset.matched=field.value.trim();
+      const dept=field.closest('.rel').querySelector('[data-rel=dept]');
+      dept.outerHTML=departmentControl(field.value.trim());
+    }
+  }
+  $('#rels').addEventListener('input',syncRelation);
+  $('#rels').addEventListener('compositionend',syncRelation);
   function toggleRowDelete(){const buttons=all('#rels button');buttons.forEach(b=>b.disabled=buttons.length<2)}
   $('#addRel').onclick=()=>{
     $('#rels').insertAdjacentHTML('beforeend',row({leader:'',dept:''}));toggleRowDelete();
@@ -2473,7 +2717,7 @@ function editTask(t){
   $('#rels').onclick=e=>{if(e.target.closest('button')&&$('#rels').children.length>1){e.target.closest('.rel').remove();toggleRowDelete()}};
   toggleRowDelete();
   if(missingFields(t).length){
-    const blanks=all('#modal [data-k], #modal [data-rel]').filter(x=>x.dataset.k!=='itemNo'&&!optional(x.dataset.k)&&!x.value.trim());
+    const blanks=all('#modal [data-k], #modal [data-rel]').filter(x=>!x.disabled&&!optional(x.dataset.k)&&!x.value.trim());
     blanks.forEach(x=>{
       x.dataset.needed='true';
       x.addEventListener('input',()=>x.dataset.needed=String(!x.value.trim()));
@@ -2502,22 +2746,26 @@ $('#cards').addEventListener('focusout',e=>{
   const field=e.target;
   if(!field.matches('.number-edit input'))return;
   const node=field.closest('.task'),t=byId(node.dataset.id);
-  if(!isPending(t)||!hasItemNo(t))return;
-  // 数据已在 input 时写入草稿。短时标记仅用于显示，不带入草稿、解析比对或 OA 数据。
+  if(!isPending(t))return;
   clearNumberNotice(t);
-  if(draftSaved){
-    const timer=setTimeout(()=>{
-      numberNotices.delete(t);
-      const card=all('#cards .task').find(el=>el.dataset.id===t.id);
-      card?.querySelector('.number-saved')?.remove();
-    },2500);
-    numberNotices.set(t,timer);
-  }
   const paint=()=>{
-    if(!field.isConnected||!isPending(t)||!hasItemNo(t))return;
-    const row=field.closest('.number-row');
-    row.querySelector('.number-caption').outerHTML='<span class="number-caption">事项编号</span>';
-    row.querySelector('.number-body').innerHTML=numberReadout(t);
+    if(!field.isConnected||!isPending(t))return;
+    const issues=checkItemNumbers(tasks);
+    if(hasItemNo(t)&&!issues.has(t)&&draftSaved){
+      const timer=setTimeout(()=>{
+        numberNotices.delete(t);
+        const card=all('#cards .task').find(el=>el.dataset.id===t.id);
+        card?.querySelector('.number-saved')?.remove();
+      },2500);
+      numberNotices.set(t,timer);
+    }
+    // 只刷新受影响的编号行，不打断下一项的输入和光标位置。
+    for(const row of all('#cards .number-row')){
+      if(row.contains(document.activeElement))continue;
+      const item=byId(row.closest('.task').dataset.id),issue=issues.get(item);
+      if(item!==t&&!issue&&!row.querySelector('.number-error')?.textContent)continue;
+      row.outerHTML=numberHeader(item,row.querySelector('.badge').textContent,issue);
+    }
     if(currentId===t.id){const context=$("#shortcutContext");context.textContent=context.title=currentTaskLabel(t)}
   };
   if(numberPress?.field===field)numberPress.paint=paint;
@@ -2529,7 +2777,6 @@ $('#cards').addEventListener('keydown',e=>{
   e.preventDefault();
   const node=field.closest('.task'),t=byId(node.dataset.id);
   if(!isPending(t))return;
-  if(!hasItemNo(t)){requestItemNo(t);return}
   // 回车只完成首次填写。焦点留在原卡片，Tab 可继续访问卡片操作。
   node.focus({preventScroll:true});
 });
@@ -2550,13 +2797,7 @@ $('#cards').addEventListener('input',e=>{
   if(!isPending(t)||field.readOnly||t.itemNo===field.value)return;
   invalidatePreviews();
   t.itemNo=field.value;
-  if(hasItemNo(t)){
-    numberErrors.delete(t);
-    field.setAttribute('aria-invalid','false');
-    field.removeAttribute('aria-describedby');
-    field.closest('.number-body').querySelector('.number-error').hidden=true;
-  }
-  // 编号和待补齐业务信息分别统计。仅改提示，保留输入焦点与选区。
+  markNumberField(field,'');
   rememberDraft();
   if(!draftSaved)clearFeedback();
   renderHint(counts(),diffCount());
@@ -2565,7 +2806,7 @@ $('#cards').onclick=e=>{
   const node=e.target.closest('.task'),t=node&&byId(node.dataset.id);
   if(!t||parsing||sendingChat||!$('#modal').hidden)return;
   if(e.target.closest('.number-edit,.number-caption[for],.number-reference'))return;
-  if(e.target.closest('.number-value,.evidence,.summary-text,.pair')&&getSelection()?.type==='Range')return;
+  if(e.target.closest('.tt,.number-value,.evidence,.summary-text,.pair-line')&&getSelection()?.type==='Range')return;
   const a=e.target.closest('[data-a]')?.dataset.a;
   if(a==='toggle'||a==='evidence'){
     const set=a==='toggle'?expanded:evidenceOpen;
@@ -2638,7 +2879,7 @@ function refreshRecommendations(){
   const section=(label,content)=>'<div class="operation-group"><b>'+label+'</b>'+content+'</div>';
   box.querySelector('.operation-list').innerHTML=
     section('选择与查询',select+chip('当前事项','当前事项')+source+chip('待确认项','查看待确认事项')+chip('已确认项','查看已确认事项')+chip('已移出项','查看已移出事项'))+
-    section('处理事项',confirm+undo+chip('移出督办清单','移出@',!canUse('active'),'active')+restore+split+merge)+
+    section('处理事项',confirm+undo+chip('重新生成事项','重新生成@',!canUse('active'),'active')+chip('移出督办清单','移出@',!canUse('active'),'active')+restore+split+merge)+
     section('修改字段',Object.values(fields).map(label=>chip(label,'把@的'+label+'改为 ',!canUse('pending'),'pending')).join(''));
   box.querySelector('.all-operations').disabled=!writable()||sendingChat;
   all('[data-command]',box).forEach(button=>button.onclick=()=>{
@@ -2695,7 +2936,7 @@ function decisionPanel(rows){
 function decisionForm(view){
   return decisionHeading(view.title,'pending',view.target)+decisionPanel(view.rows)+decisionNote(view.tip)+
     '<div class="actions"><button type="button" class="btn primary" data-preview="ok">'+esc(view.ok)+'</button>'+
-    '<button type="button" class="btn" data-preview="cancel">取消</button></div>';
+    '<button type="button" class="btn" data-preview="cancel">'+esc(view.cancel||'取消')+'</button></div>';
 }
 // 只保存纯文本快照，避免任务重排后历史记录关联到另一事项。
 function renderDecisionRecord(el,record){
@@ -2714,12 +2955,11 @@ function finishPreview(token,state){
   const {el,view,items}=token;
   const {title,target,change,rows}=view;
   const record={state,title,target:view.historyTarget||target,change};
-  if(state==='cancelled')record.reason=view.structure?'保留原有 '+change[0]+'。':rows[0][0]+'　'+change[0];
+  if(state==='cancelled')record.reason=view.cancelled||(view.structure?'保留原有 '+change[0]+'。':rows[0][0]+'　'+change[0]);
   if(state==='expired')record.reason=submitted?'清单已提交，本次操作未执行。':'本次预览已失效，如需操作请重新发起。';
   if(state==='invalid'){
     const missing=missingFields(items[0]);
-    if(!hasItemNo(items[0]))missing.unshift('事项编号');
-    record.reason=missing.length?'待补齐　'+missing.join('、'):'请核对右侧事项后重新发起。';
+    record.reason=numberWarning(items[0],checkItemNumbers(tasks).get(items[0]))||(missing.length?'待补齐　'+missing.join('、'):'请核对右侧事项后重新发起。');
   }
   if(view.structure||change.some(v=>v.length>36)||state!=='applied')record.rows=rows;
   renderDecisionRecord(el,record);
@@ -2761,10 +3001,10 @@ function actionPreview(items,view,apply){
   };
   bottom();
 }
-function pickOne(prompt,options,continuation){
+function pickOne(prompt,options,continuation,kind='事项'){
   invalidatePreviews();
   if(!options.length){add('ai','当前没有符合条件的事项。');return}
-  const {el}=add('ai',prompt),token={el};
+  const {el}=add('ai',prompt),token={el,kind};
   choiceToken=token;clearFeedback();updateSendState();
   const body=document.createElement('div');body.className='choice-card choice-list';
   options.forEach(([caption,value,state],i)=>{
@@ -2778,6 +3018,13 @@ function pickOne(prompt,options,continuation){
     };
     body.append(b);
   });
+  if(kind!=='事项')token.reply=text=>{
+    const answer=text.replace(/^(?:就选|选择|选)\s*/,'').replace(/[。！!]+$/,'');
+    const index=options.findIndex(([caption,,state])=>answer===(kind==='责任部门'?caption:state));
+    if(index<0)return false;
+    body.children[index].click();
+    return true;
+  };
   el.append(body);bottom();
 }
 function chooseTask(prompt,run,list=tasks,reference=null){
@@ -2811,10 +3058,10 @@ function listTasks(status){
 }
 // 序号按当前清单计算，事项编号按手填文本匹配，保留前导零、大小写和内部空格。
 // 在识别操作之前，只读取指令中的来源事项。不扫描新字段值、拆分数量或合并后的名称与时限。
-function readReferences(text){
+function readReferences(text,regenerating=false){
   const refs=[];
   const numbers=[...new Set(tasks.filter(hasItemNo).map(t=>t.itemNo.trim()))].sort((a,b)=>b.length-a.length);
-  const boundary=/^(?:$|[，、,。；;?!！？]|和|与|及|的|事项|任务|第|为|成|拆|合并|合为|合成|改|调整|设|确|取|移出|恢复|列为|办理|完成时限|时限|责任|原文|具体任务|成果|研究|举措|重要讲话|标题|截止|名称|命名|这项|进行|是|有|在哪|查询|查看|定位|查找|请)/u;
+  const boundary=/^(?:$|[，、,。；;?!！？]|和|与|及|的|事项|任务|第|为|成|拆|合并|合为|合成|改|调整|设|确|取|移出|恢复|列为|办理|完成时限|时限|责任|原文|具体任务|成果|研究|举措|重要讲话|标题|截止|名称|命名|这项|进行|是|有|在哪|查询|查看|定位|查找|重新|再生成|重写|请)/u;
   const knownAt=s=>numbers.find(n=>s.startsWith(n)&&boundary.test(s.slice(n.length).trimStart()));
   function readNumber(s){
     // 带分隔符、空格或特殊词语的编号也可用引号明确边界。
@@ -2834,7 +3081,10 @@ function readReferences(text){
     }
     const prev=refs.at(-1);
     if(prev&&/^(?:为|成|出)/.test(tail)&&/拆分|拆开|合并/.test(text.slice(0,i)))break;
-    const joined=prev&&/^\s*[、,，和与及]\s*$/u.test(text.slice(prev.end,i))&&
+    // 重生成指令中，编号后用逗号补充的写作要求不是另一个业务编号。
+    const instruction=regenerating&&prev&&/^\s*[,，]\s*$/.test(text.slice(prev.end,i))&&
+      !/^(?:第|编号|事项编号|[\d“「"'])/.test(tail)&&!knownAt(tail);
+    const joined=prev&&!instruction&&/^\s*[、,，和与及]\s*$/u.test(text.slice(prev.end,i))&&
       !/^(?:\s|请|修改|查看|查询|恢复|移出|取消确认|确认|合并|拆分|命名|办理时限|责任部门|责任人)/u.test(tail);
     // “事项二 / 任务02”显式指定清单顺序，即使有同名业务编号也优先按序号。
     const named=tail.match(/^(?:事项|任务)\s*([\d零一二两三四五六七八九十]+)(?![\dA-Za-z_-])/u);
@@ -2847,9 +3097,9 @@ function readReferences(text){
     let kind=head?(head[0].includes('序号')?'order':'item'):(joined?prev.kind:'either');
     const start=i+(head?.[0].length||0);
     const s=text.slice(start);
-    const ordinal=s.match(/^(第\s*)?([\d零一二两三四五六七八九十]+)\s*(个事项|条事项|个任务|条任务|项)?/u);
+    const ordinal=s.match(/^(第\s*)?([\d零一二两三四五六七八九十]+)\s*(个事项|条事项|个任务|条任务|项|条)?/u);
     const before=text.slice(0,i).trimEnd();
-    const bareStart=!before||/(?:把|将|确认|查看|查询|定位|选择|选|选中|对|找出|查找|看看|检索|修改|更改|调整|清空|移出|恢复|拆分|拆开|合并|撤销|找|到|是|为|原文|任务|事项|一下|下)$/u.test(before);
+    const bareStart=!before||/(?:把|将|确认|查看|查询|定位|选择|选|选中|对|找出|查找|看看|检索|修改|更改|调整|清空|移出|恢复|拆分|拆开|合并|撤销|找|到|是|为|原文|任务|事项|重新生成|再生成|重新提炼|重写|一下|下)$/u.test(before);
     const bare=/^DB-C\d+/i.test(s)||bareStart&&(/^[\dA-Za-z“「"']/.test(s)||
       (before&&!/^(?:这项|原文|当前|待确认|已确认|已移出|待处理|全部事项|所有事项|事项|任务|办理时限|责任人|责任部门|成果形式|具体任务|举措依据|研究部署|重要讲话|重新解析)/.test(s)&&knownAt(s)));
     // “查看第 1 项的事项编号”中的编号是所查字段。
@@ -2888,8 +3138,13 @@ function readReferences(text){
 function locateRequest(text){
   // 先划出修改字段和值，仅用前面的文字定位来源事项。
   const edit=parseField(text);
-  const source=edit?.editing?text.slice(0,edit.index):text;
-  const refs=readReferences(source);
+  const intent=/(?:重新|再)(?:帮我)?(?:生成|提炼|拟写|撰写|写一版|梳理|拆解)|重写|重生成|重新解析/.exec(text);
+  const regenerate=!!intent&&(!edit?.editing||intent.index<edit.index)&&
+    (intent[0]!=='重新解析'||/第\s*[\d一二两三四五六七八九十]+|这项|这一项|当前事项|事项编号|编号为/.test(text));
+  const source=regenerate?text.replace(/(?:保留|不改|不要修改|不变更|别改动)(?:原有?|手填|已有)?(?:的)?(?:事项)?编号(?!为)|(?:事项)?编号(?:保持)?不变/g,''):
+    edit?.editing?text.slice(0,edit.index):text;
+  const refs=readReferences(source,regenerate);
+  if(regenerate&&choiceToken)invalidatePreviews();
   const missing=refs.find(r=>!r.matches.length);
   if(missing){
     invalidatePreviews();
@@ -2917,6 +3172,7 @@ function locateRequest(text){
       chooseTask(prompt,t=>{chosen.push(t);next(index+1)},ref.matches,ref);
       return;
     }
+    if(regenerate){requestRegeneration(text,[...new Set(chosen)]);return}
     // 用已选中的任务对象继续原流程。序号仅用于兼容拆分、合并等指令的语法。
     let normalized=source;
     for(let i=refs.length-1;i>=0;i--){
@@ -2955,6 +3211,45 @@ function parseField(v){
   const group=v.slice(0,m.index).match(/第\s*([\d一二两三四五六七八九十]+)\s*组/);
   return {index:m.index,editing:!!value||clear,key,label,value:clear?'':value?.[1]?.trim(),clear,group:group?parseChineseNumber(group[1])-1:null};
 }
+function previewRelation(t,row,field){
+  const old=t.relations[row];
+  if(!old){add('ai','找不到指定的责任关系，请核对组号。');return}
+  const changingLeader=field.key==='leader';
+  const value=field.value.replace(/[。！!]+$/,'').trim();
+  const pair=changingLeader&&value.match(/^(.+?)[，,、\s]+(?:责任)?部门\s*(?:改为|调整为|改成|设为|为|[：:=])\s*(.+)$/);
+  const leader=changingLeader?(pair?pair[1].trim():value):old.leader;
+  const options=departmentsFor(leader);
+  const group='第 '+(row+1)+' 组';
+  const describe=r=>(r.leader||'责任人待补充')+' / '+(r.dept||'部门待补充');
+  function preview(dept){
+    if(!isPending(t))return;
+    const next={leader,dept};
+    focusTask(t,'relations');
+    const change=[describe(old),describe(next)];
+    actionPreview([t],{
+      title:'修改'+group+'责任关系',target:decisionTarget(t),ok:'确认修改',change,
+      rows:[['当前值',change[0]],['修改为',change[1]]],
+      tip:leader&&dept?'本次只修改该组责任关系。':'确认督办事项前，请补齐责任人和责任部门。'
+    },()=>{
+      t.relations[row]=next;
+      changed(t,['relations']);
+    });
+  }
+  if(!leader){
+    if(changingLeader)return preview('');
+    add('ai',group+'还没有责任人，请先指定责任人。');return;
+  }
+  if(!changingLeader||pair){
+    const dept=pair?pair[2].trim():value;
+    if(!dept||!options.length||options.includes(dept))return preview(dept);
+    add('ai','该部门未关联'+leader+'，可选部门为'+options.join('、')+'。');
+    if(options.length===1)return;
+  }else{
+    if(leader===old.leader&&old.dept)return preview(old.dept);
+    if(options.length<2)return preview(options[0]||'');
+  }
+  pickOne('请选择'+group+'责任人“'+leader+'”对应的责任部门。',options.map(name=>[name,name,leader]),preview,'责任部门');
+}
 function previewEdit(t,field){
   if(!isPending(t))return;
   const {key,label,value,group,clear}=field;
@@ -2969,26 +3264,108 @@ function previewEdit(t,field){
   }
   const relation=key==='dept'||key==='leader';
   if(relation&&group===null&&t.relations.length>1){
-    pickOne(`请选择要修改${label}的责任关系。`,t.relations.map((r,i)=>[`${r.leader||'待补责任人'} / ${r.dept||'待补部门'}`,i,`第${i+1}组`]),i=>previewEdit(t,{...field,group:i}));
+    pickOne(`请选择要修改${label}的责任关系。`,t.relations.map((r,i)=>[`${r.leader||'待补责任人'} / ${r.dept||'待补部门'}`,i,`第${i+1}组`]),i=>previewEdit(t,{...field,group:i}),'责任关系');
     return;
   }
-  const row=group??0;
-  if(relation&&!t.relations[row]){add('ai','找不到指定的责任关系，请核对组号。');return}
-  const old=relation?t.relations[row][key]:t[key],target=relation?`第${row+1}组${label}`:label;
-  const fieldKey=relation?'relations':key;
-  focusTask(t,fieldKey);
+  if(relation)return previewRelation(t,group??0,field);
+  const old=t[key],target=label;
+  focusTask(t,key);
+  if(key==='itemNo'){
+    const issue=checkItemNumbers(tasks,t,value).get(t);
+    if(issue){
+      add('ai','第 '+taskNumber(t)+' 项未修改。'+numberWarning(t,issue));
+      return;
+    }
+  }
   const change=[displayValue(key,old),value||'留空'];
   actionPreview([t],{
     title:'修改'+target,target:decisionTarget(t),ok:'确认修改',change,
     rows:[['当前值',change[0]],['修改为',change[1]]],
     tip:'修改后仍需单独确认该督办事项。'
   },()=>{
-    if(relation)t.relations[row][key]=value;else t[key]=value;
-    changed(t,[fieldKey]);
+    t[key]=value;
+    changed(t,[key]);
   });
+}
+// 延用单文件原型的本地演示方式。按来源段落匹配示例，不按当前卡片序号取文。
+const regenerationExamples=[
+  ['研究制定贯彻落实措施','结合集团实际研究制定贯彻落实措施，明确责任分工与时限安排，推动重要指示精神落实。','明确落实措施、分工及时限。','明确责任分工和时限安排，结合集团实际研究制定贯彻落实措施。'],
+  ['重要会议决策事项跟踪督办','加强党组重要会议决策事项跟踪督办，定期汇总各部门落实进展，并及时向党组报告。','跟踪决策落实，定期报送进展。','定期汇总各部门对重要会议决策事项的落实进展，向党组报告并持续跟踪督办。'],
+  ['加快数据中台建设','加快建设数据中台，完善数据治理机制，推动总部各部门用好中台数据，支撑业务管理。','建设数据中台，完善治理。','推动总部各部门使用数据中台支撑业务管理，配套完善数据治理机制，加快中台建设。'],
+  ['学习传达和宣传教育','持续做好学习传达工作，加强宣传教育。','抓好学习传达和宣教。','加强宣传教育，持续做好学习传达。'],
+  ['统筹年度制度修订工作','集团办公室逐项核对各部门制度修订计划中的修订依据、责任分工和完成时限，汇总形成集团公司年度制度修订清单，提报党组会议审议。','核对各部门制度修订计划，汇总年度修订清单并报党组会议审议。','形成集团公司年度制度修订清单，提报党组会议审议。由集团办公室汇总各部门计划，逐项核对修订依据、责任分工和完成时限。'],
+  ['冬季天然气保供工作','组织各单位复核重点管段、压气站和储气库的运行情况，排查供气隐患，逐项明确整改责任人、措施和时限。对短期内无法消除的隐患制定临时管控方案，跟踪整改进度并向集团公司报告复查结果。','排查冬季供气隐患，落实整改和临时管控措施，向集团公司报告复查结果。','向集团公司报告供气隐患整改复查结果。生产部、安环部组织各单位复核运行情况，逐项明确整改责任人、措施和时限，对短期内无法消除的隐患落实临时管控并跟踪进度。']
+];
+function regenerationSuggestion(t,request){
+  const brief=/精简|简洁|简短|简练|简明|简化|短一?点|缩短|压缩|一句话/.test(request);
+  const detail=/详细|具体一?些|具体一?点|展开|补充细节|贴近原文|完整保留/.test(request);
+  const outcome=/突出|强调|侧重|聚焦|重点|着重/.test(request)&&/汇总|报告|进展|成果|结果|产出|应用|成效|分工/.test(request);
+  const direction=brief?'精简表述':outcome?'突出成果与落实要求':detail?'保留原文细节':'突出工作要求';
+  const documents=sources(t);
+  if(!documents.length||documents.some(o=>!o.source?.trim()))return null;
+  const norm=s=>s.replace(/[\s，、；。！？]/g,'');
+  // 拆分后的兄弟项共用同一原文。只保留当前子项的工作范围。
+  const shared=documents.some(o=>tasks.some(x=>x!==t&&x.origins.includes(o.id)));
+  if(shared){
+    const topic=t.title.trim().replace(/[。；]+$/,'');
+    if(!topic)return null;
+    const clauses=documents.flatMap(o=>o.source.replace(/^[一二三四五六七八九十]+、/,'').split(/[。，；]/))
+      .filter(s=>s.length>=4&&norm(s).includes(norm(topic)));
+    const focused=clauses.sort((a,b)=>a.length-b.length)[0]||topic;
+    const value=brief?focused.replace(/^(?:持续|进一步|认真|切实)/,''):focused;
+    const title=(norm(value)===norm(topic)?'按会议要求，'+value:value)+'。';
+    return norm(title)===norm(t.title)?null:{title,direction:'仅调整当前子项'};
+  }
+  const variants=documents.map(o=>{
+    const original=o.source.trim().replace(/^[一二三四五六七八九十]+、/,'').replace(/^会议要求/,'');
+    const sample=regenerationExamples.find(([anchor])=>original.includes(anchor));
+    const steps=[o.speech,o.research].filter(Boolean).join('，');
+    const action=sample?.[1]||steps||original;
+    const compact=sample?.[2]||steps||original;
+    const result=sample?.[3]||action;
+    return brief?[compact]:[outcome?result:detail?original:action,original,action,result];
+  });
+  const versions=variants[0].map((_,i)=>variants.map(row=>row[i].replace(/[。；]+$/,'')).filter(Boolean).join('；')+'。');
+  const title=versions.find(x=>norm(x)&&norm(x)!==norm(t.title));
+  return title?{title,direction}:null;
+}
+function previewRegeneration(t,request){
+  invalidatePreviews();
+  focusTask(t);
+  if(inDiff(t)){revealDiff(t);return}
+  if(t.status==='removed'){add('ai',labelOf(t)+'已移出，请先恢复再重新生成。');return}
+  if(!available(t))return;
+  const suggestion=regenerationSuggestion(t,request);
+  if(!suggestion){add('ai','未能从对应原文提炼出新的内容，请核对原文或补充具体要求。原事项未改变。');return}
+  const change=[t.title||'具体任务待补充',suggestion.title];
+  actionPreview([t],{
+    regeneration:true,title:'重新生成第 '+taskNumber(t)+' 项',target:'依据原文 · '+suggestion.direction+itemHint(t),
+    change,rows:[['原内容',change[0]],['新建议',change[1]]],
+    ok:'确认替换',cancel:'保留原内容',cancelled:'已保留原内容，事项状态不变。',
+    tip:'仅替换具体任务，保留编号。替换后需重新确认。'
+  },()=>{
+    t.title=suggestion.title;
+    t.status='pending';
+    changed(t,['title'],{regenerated:true});
+  });
+}
+function requestRegeneration(text,targets){
+  invalidatePreviews();
+  if(targets.length>1||/批量|(?:全部|所有|每一?|[前后]\s*[\d一二两三四五六七八九十]+)\s*(?:个|条)?(?:事项|任务|项)|(?:全部|所有|一起|同时)重新生成|重新生成(?:全部|所有)|第\s*[\d一二两三四五六七八九十]+项?\s*(?:到|至|~|～|-)\s*第?[\d一二两三四五六七八九十]+项/.test(text)){
+    add('ai','每次只能重新生成一项，请指定具体事项，例如“重新生成第2项”。');return;
+  }
+  const target=targets[0]||selected();
+  if(target)previewRegeneration(target,text);
+  else chooseTask('请选择要重新生成的事项。',t=>previewRegeneration(t,text),tasks.filter(t=>t.status!=='removed'));
 }
 function command(raw){
   if(!writable())return;
+  const reply=raw.trim().replace(/^请(?:帮我)?/,'').replace(/[。！!]+$/,'');
+  if(reply==='确认替换'||reply==='保留原内容'){
+    if(pendingAction?.view.regeneration)pendingAction.el.querySelector(reply==='确认替换'?'[data-preview=ok]':'[data-preview=cancel]').click();
+    else add('ai','当前没有待确认的重新生成建议。');
+    return;
+  }
   const v=raw.trim().replace(/^(请(?:帮我)?)?(取消(?:操作)?|确认执行|执行修改|确认应用|好的|可以了|采用新建议|保留当前结果)[。！!]*$/,'$2');
   if(/^(?:请)?(?:确认执行|执行修改|确认应用|好的|可以了|取消|取消操作)$/.test(v)){
     if(choiceToken&&/取消/.test(v)){invalidatePreviews();add('ai','已取消选择，清单未改变。');return}
@@ -3004,6 +3381,7 @@ function command(raw){
   if(/^(请)?(?:不要|别|暂不|先不|取消本次)/.test(v)){
     invalidatePreviews();add('ai','没有执行新的操作，清单未改变。');return;
   }
+  if(choiceToken?.reply?.(v))return;
   locateRequest(v);
 }
 function runRequest(v,targets,fromChoice,edit){
@@ -3116,7 +3494,7 @@ const {previewSplit,previewMerge,showDiffs,diffHistory,diffCount,inDiff,revealDi
     for(const t of before) tasks.splice(tasks.indexOf(t),1);
     tasks.splice(index,0,...inserted);
     focusTask(inserted[0]);
-    showFeedback('已'+verb+'为 '+after.length+' 项','，请填写编号后逐项确认');
+    showFeedback('已'+verb+'为 '+after.length+' 项','，请逐项确认');
   }
 
   function splitTitles(t,text){
@@ -3141,12 +3519,16 @@ const {previewSplit,previewMerge,showDiffs,diffHistory,diffCount,inDiff,revealDi
       '形成第一议题学习落实任务':['研究制定第一议题贯彻落实措施','明确第一议题任务分工与办理时限'],
       '持续跟踪党组决策事项落实情况':['跟踪党组决策事项落实情况','汇总各部门进展并向党组报告'],
       '推进数据中台建设和数据治理':['加快数据中台建设','完善数据治理机制并推动数据中台应用'],
-      '加强学习传达和宣传教育':['加强学习传达','开展宣传教育']
+      '加强学习传达和宣传教育':['加强学习传达','开展宣传教育'],
+      [policyTask]:['梳理各部门制度修订计划并逐项核对修订依据、责任分工和完成时限','汇总形成集团公司年度制度修订清单，提报党组会议审议'],
+      [supplyTask]:['复核重点管段、压气站和储气库运行情况，排查影响供气的设备隐患','落实整改责任、措施、时限和临时管控方案，跟踪进度并向集团公司报告复查结果']
     };
     const triples={
       '形成第一议题学习落实任务':['研究制定第一议题贯彻落实措施','明确第一议题任务分工','明确第一议题办理时限'],
       '持续跟踪党组决策事项落实情况':['跟踪党组决策事项落实情况','定期汇总各部门进展','向党组报告落实情况'],
-      '推进数据中台建设和数据治理':['加快数据中台建设','完善数据治理机制','推动总部各部门使用数据中台']
+      '推进数据中台建设和数据治理':['加快数据中台建设','完善数据治理机制','推动总部各部门使用数据中台'],
+      [policyTask]:['梳理各部门报送的制度修订计划','逐项核对修订依据、责任分工和完成时限','汇总形成集团公司年度制度修订清单，提报党组会议审议'],
+      [supplyTask]:['复核重点管段、压气站和储气库运行情况，排查设备隐患','明确整改责任人、措施和时限，制定临时管控方案','跟踪整改进度，向集团公司报告整改复查结果']
     };
     const defaults=(total===3?triples:examples)[t.title];
     if(Array.isArray(defaults)&&(!total||total===defaults.length))return defaults;
@@ -3166,7 +3548,7 @@ const {previewSplit,previewMerge,showDiffs,diffHistory,diffCount,inDiff,revealDi
     actionPreview([t],{
       title:'拆分事项',target:change.join(' → '),historyTarget:decisionTarget(t),ok:'确认拆分',change,structure:true,
       rows:[['原事项',[sourceLine(t)]],['拆分后',after.map((x,i)=>[(i+1)+'. '+x.title,info(x)])]],
-      tip:'清单合计 '+tasks.length+' → '+(tasks.length-1+after.length)+' 项。新任务保留原文依据，请分别填写事项编号后重新确认。'
+      tip:'清单合计 '+tasks.length+' → '+(tasks.length-1+after.length)+' 项。新任务保留原文依据，请逐项重新确认。'
     },()=>replaceItems([t],after,'拆分'));
   }
 
@@ -3207,7 +3589,7 @@ const {previewSplit,previewMerge,showDiffs,diffHistory,diffCount,inDiff,revealDi
     actionPreview(before,{
       title:'合并事项',target:before.length+' 项 → 1 项',historyTarget:names(before),ok:'确认合并',structure:true,
       change:[before.length+' 项','1 项'],rows:[['来源事项',before.map(sourceLine)],['合并后',[[merged.title,mergedInfo]]]],
-      tip:'清单合计 '+tasks.length+' → '+(tasks.length-before.length+1)+' 项。保留各项原文依据，合并后请填写事项编号并重新确认。'
+      tip:'清单合计 '+tasks.length+' → '+(tasks.length-before.length+1)+' 项。保留各项原文依据，合并后请重新确认。'
     },()=>replaceItems(before,[merged],'合并'));
   }
 
@@ -3351,7 +3733,7 @@ const {previewSplit,previewMerge,showDiffs,diffHistory,diffCount,inDiff,revealDi
       };
       card.classList.add('decision-card');
       card.innerHTML=decisionHeading(view.title,'pending',view.target)+diffBody(view)+
-        decisionNote(g.simple?'采用新建议后，该事项将回到待确认。':'采用新建议后，请重新填写事项编号。原编号保留供参考。')+
+        decisionNote(g.simple?'采用新建议后，该事项将回到待确认。':'采用新建议后，请重新确认事项。原编号保留供参考。')+
         '<div class="actions"><button type="button" class="btn" data-diff="keep">保留当前结果</button>'+
         '<button type="button" class="btn primary" data-diff="accept">采用新建议</button></div>';
       card.querySelector('[data-diff="keep"]').onclick=()=>resolveGroup(g,false);
@@ -3386,7 +3768,7 @@ function parse(re=false){
     $('#input').disabled=false;
     if(re)showDiffs();
     else{
-      const msg=add('ai',`已识别 ${tasks.length} 项督办事项。请填写事项编号，对照原文逐项确认。`,'done',{scroll:false});
+      const msg=add('ai',`已识别 ${tasks.length} 项督办事项。请对照原文逐项确认。`,'done',{scroll:false});
       msg.el.classList.add('parse-result-msg');
       addRecommendationActions(msg);
     }
@@ -3418,7 +3800,7 @@ function sendChat(){
       all('#cards input[data-k=itemNo]').forEach(field=>field.readOnly=false);
       $('#input').disabled=!writable();update();
       if(writable()&&$('#modal').hidden&&$('#agent').classList.contains('open')){
-        if(!document.activeElement?.matches('#cards input[data-k=itemNo][aria-invalid=true]'))input.focus({preventScroll:true});
+        input.focus({preventScroll:true});
         if(!diffCount())bottom();
       }
     }
@@ -3449,14 +3831,26 @@ function restoreDraft(){
     if(!Object.hasOwn(t,'itemNo'))t.itemNo='';
     if(t.referenceNos!==undefined&&(!Array.isArray(t.referenceNos)||!t.referenceNos.every(n=>typeof n==='string')))return;
   }
-  if(!sameValue(state.originals,originals))return;
+  // 旧模板第 4 项只带出了部门。只清除未配对的默认示例，保留手填关系和其他草稿更改。
+  const legacy=state.originals[3];
+  if(legacy&&legacy.id===originals[3]?.id&&sameValue(legacy.relations,[{leader:'',dept:'集团办公室'}])){
+    legacy.relations=[matchedRelation()];
+    for(const t of state.tasks){
+      if(!Array.isArray(t.origins)||!t.origins.includes(legacy.id)||!Array.isArray(t.relations))continue;
+      for(const rel of t.relations){
+        if(rel?.leader===''&&rel.dept==='集团办公室')rel.dept='';
+      }
+    }
+  }
+  // 仅迁移原始四项完全匹配的旧草稿，已提交的回执仍按原清单展示。
+  const appended=state.originals.length===4&&sameValue(state.originals,originals.slice(0,4));
+  if(appended)state.tasks.push(...cloneValue(originals.slice(4)));
+  if(!appended&&!sameValue(state.originals,originals))return;
   if(!state.tasks.every(t=>typeof t?.id==='string'&&['pending','confirmed','removed'].includes(t.status)&&
       Array.isArray(t.origins)&&t.origins.length&&t.origins.every(k=>originals.some(o=>o.id===k))&&
       Array.isArray(t.relations)&&t.relations.every(r=>typeof r?.leader==='string'&&typeof r?.dept==='string')&&
       editableFields.every(k=>k==='relations'||typeof t[k]==='string')))return;
   if(new Set(state.tasks.map(t=>t.id)).size!==state.tasks.length)return;
-  const renumber=state.tasks.filter(t=>t.status==='confirmed'&&!hasItemNo(t));
-  renumber.forEach(t=>t.status='pending');
   tasks.splice(0,tasks.length,...state.tasks);
   currentId=byId(state.currentId)?.id??null;
   removedOpen=!!state.removedOpen;
@@ -3465,7 +3859,7 @@ function restoreDraft(){
   if(Array.isArray(state.evidence))for(const id of state.evidence)if(byId(id))evidenceOpen.add(id);
   if(Array.isArray(state.kept))restoreKept(state.kept);
   parsed=true;phase(2);$('#input').disabled=false;
-  const msg=add('ai','已恢复 '+tasks.length+' 项。'+(renumber.length?renumber.length+' 项需补录编号并重新确认。':'')+'未执行的操作预览未保留。');
+  const msg=add('ai','已恢复 '+tasks.length+' 项。'+(appended?'其中有 2 项新增演示任务，待确认。':'')+'未执行的操作预览未保留。');
   msg.el.classList.add('parse-result-msg');addRecommendationActions(msg);
   if(state.pending)showDiffs();
   render();
@@ -3537,25 +3931,39 @@ function restoreSubmission(){
   if(!stored.complete)setTimeout(receiveDemoReceipts,600);
   else phase(4);
 }
+// 核对清单和最终发送都复核全部待发送事项，避免旧草稿或筛选隐藏冲突。
+function verifySendNumbers(list){
+  const issues=checkItemNumbers(list);
+  if(!issues.size)return true;
+  if(!$('#modal').hidden)closeModal();
+  const first=issues.keys().next().value;
+  focusTask(first,'itemNo');
+  showFeedback('有 '+issues.size+' 项编号冲突','，请取消确认后修改或清空编号');
+  return false;
+}
 function sendOA(){
   if(!canSend())return;
   const c=counts(),snapshot=JSON.stringify(tasks);
   const sendList=tasks.filter(t=>t.status==='confirmed'),removedList=tasks.filter(t=>t.status==='removed');
+  if(!verifySendNumbers(sendList))return;
+  const checked=sendList.filter(hasItemNo).length;
   const reviewRows=list=>'<ul class="review-list">'+list.map(t=>
     '<li><span aria-label="清单第'+taskNumber(t)+'项">'+num(t)+'</span><div><strong>'+
-    (hasItemNo(t)?esc(t.itemNo):'未填写编号')+'</strong><div>'+esc(t.title||'具体任务待补充')+'</div></div></li>'
+    (hasItemNo(t)?esc(t.itemNo):'编号留空（选填）')+'</strong><div>'+esc(t.title||'具体任务待补充')+'</div></div></li>'
   ).join('')+'</ul>';
   const excluded=c.r?'<details id="excludedReview"><summary>已移出 '+c.r+' 项，不发送</summary>'+reviewRows(removedList)+'</details>':'';
   dialog('核对发送清单',
-    '<div class="review-note">本次为模拟提交，不会发送到实际 OA。按整份清单发送，不受筛选影响。提交后只读，不能重复发送。</div>'+
+    '<div class="review-note">'+(checked?'已核对 '+checked+' 个事项编号，未发现重复。':'')+'本次为模拟提交，不会发送到实际 OA。按整份清单发送，不受筛选影响。提交后只读，不能重复发送。</div>'+
     '<h3>本次发送 '+c.s+' 项<span>共 '+c.total+' 项</span></h3>'+reviewRows(sendList)+excluded,
     '确认发送',()=>{
     if(submissionCount||!canSend()||snapshot!==JSON.stringify(tasks)){
       closeModal();update();showFeedback('清单或操作已变化，请重新核对');return false;
     }
+    if(!verifySendNumbers(sendList))return false;
     const sending=sendList;
     oaPayload=sending.map(t=>{
       const item=snapshotEditable(t);
+      item.itemNo=item.itemNo.trim();
       for(const k of ['outcome','deadline'])if(item[k]==='原文未明确')item[k]='';
       return item;
     });
@@ -3579,7 +3987,7 @@ $('#sendOA').onclick=sendOA;
 
 let initialEdit=null;
 function editSignature(){
-  return JSON.stringify([...document.querySelectorAll('#modalBody input,#modalBody textarea')].map(el=>el.value));
+  return JSON.stringify([...document.querySelectorAll('#modalBody input,#modalBody textarea,#modalBody select')].map(el=>el.value));
 }
 function cancelModal(){
   const foot=$('#modalFoot');
@@ -3601,7 +4009,7 @@ function cancelModal(){
 function dismiss(){
   if(!$('#modal').hidden){cancelModal();return}
   clearFeedback();
-  notifyHost('dismiss',{hasConversation:!!(conversationRounds||sendingChat||$('#input').value||(!draftSaved&&tasks.some(hasItemNo)))});
+  notifyHost('dismiss',{hasConversation:!!(conversationRounds||sendingChat||$('#input').value||(!draftSaved&&!sameValue(tasks,originals)))});
 }
 $('#close').onclick=dismiss;
 document.addEventListener('keydown',e=>{
@@ -3857,7 +4265,7 @@ setupRestart({
 
 initHost();
 const mountMinutes=attachApp({
-  setup:()=>({subject:$('subject').textContent,path:location.pathname,notice:{
+  setup:()=>({subject:$('subject').textContent,path:location.pathname,maxItemNo:'00062',occupiedItemNos:['00060','00062'],notice:{
     type:'党组（扩大）会议',documentId:'党组扩〔2026〕24号',node:'发起者〔分送〕',
     proofread:[true,true],body:$('oaBody').textContent.trim().split(/\n+/)
   }}),

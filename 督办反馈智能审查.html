@@ -126,7 +126,7 @@ textarea:focus{border-color:#407dea;box-shadow:0 0 0 3px #2e75f41a}
 #agent{position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;max-width:none;height:100%;max-height:none;background:transparent;overflow:hidden;overscroll-behavior:none}
 #agent[open]{display:flex;justify-content:flex-end}
 #agent::backdrop{background:rgba(15,23,42,.28)}
-#feedbackFrame{display:block;flex:none;border:0;width:min(100vw,clamp(34rem,32vw,42rem));height:100%;background:#fff;box-shadow:-8px 0 28px #152a4b21}
+#feedbackFrame{display:block;flex:none;border:0;width:min(100vw,clamp(680px,54vw,1080px));height:100%;background:#fff;box-shadow:-8px 0 28px #152a4b21}
 #openTop[aria-expanded=true]{visibility:hidden}
 .spin{animation:rotate 1.05s linear infinite}
 @keyframes rotate{to{transform:rotate(360deg)}}
@@ -560,6 +560,20 @@ h1{font-weight:650;text-wrap:pretty;overflow-wrap:anywhere}
 #page :is(input,textarea,.row.editable){scroll-margin-block:1.25rem}
 @media print{.sheet .cell,.sheet .field,.sheet .notice{color:#111}}
 </style>
+<style id="taskDetailStyle">
+.task-detail .logo{display:block}
+.task-detail .view-mode{margin-left:auto;font-size:.88rem;color:#f4f9ff;white-space:nowrap}
+.task-detail .paper{margin-top:clamp(0rem,1vw,1rem);padding-block:clamp(1.2rem,2.5vw,2.25rem)}
+.task-detail h1{text-align:center;font-size:clamp(1.2rem,4.8cqi,1.6rem);line-height:1.5;letter-spacing:.04em;margin:0 0 1.3rem}
+.task-detail .cell{padding-block:.82rem;line-height:1.75}
+.task-detail .record-id{font-family:"Segoe UI",Arial,sans-serif;font-weight:650;letter-spacing:.012em}
+.task-detail .status{display:inline-flex;align-items:center;gap:.42rem;color:#116246;font-weight:600}
+.task-detail .status::before{content:"";width:.5em;height:.5em;background:#169366;border-radius:50%}
+.task-detail .missing,.task-detail .view-note{color:var(--muted);font-size:.92rem}
+.task-detail .view-note{margin-top:1.1rem}
+.task-detail .unavailable{text-align:center;color:var(--muted)}
+@media print{.task-detail .view-note{display:none}}
+</style>
 <style id="oa-print">
 @media print{#agent[open]{display:none}}
 </style>
@@ -628,7 +642,7 @@ h1{font-weight:650;text-wrap:pretty;overflow-wrap:anywhere}
   <div class="entry-wrap">
     <button class="btn primary" id="openTop" aria-controls="agent" aria-haspopup="dialog" aria-expanded="false" aria-live="polite"></button>
     <div id="tip" role="region" aria-label="相似成果提醒" hidden>
-      <span class="tip-title" role="status">可参考其他事项的办理进度和进展情况</span>
+      <span class="tip-title" role="status">其他事项进度仅供参考，请按本事项进展填报。</span>
       <button type="button" id="tipClose" class="icon-btn" title="关闭提醒" aria-label="关闭提醒"><svg class="ico" aria-hidden="true"><use href="#i-close"/></svg></button>
     </div>
   </div>
@@ -663,7 +677,7 @@ h1{font-weight:650;text-wrap:pretty;overflow-wrap:anywhere}
             <div class="row"><div class="field">重要讲话及指示批示</div><div class="cell">关于高质量编制集团公司“十五五”发展规划的工作要求</div></div>
             <div class="row"><div class="field">具体任务</div><div class="cell" id="taskText">加快推进集团公司“十五五”发展规划编制工作，进一步明确未来五年发展目标、重点任务、重大工程及实施路径，加强集团总体规划与各专项规划的有效衔接，确保高质量完成集团公司“十五五”发展规划编制工作。</div></div>
             <div class="row"><div class="field">责任部门</div><div class="cell">战略与执行部（企管部）</div></div>
-            <div class="row"><div class="field">举措依据</div><div class="cell">2026 年党组会议纪要第 32 期</div></div>
+            <div class="row"><div class="field">举措依据</div><div class="cell">2026年党组会议纪要第32期</div></div>
             <div class="row"><div class="field">成果形式</div><div class="cell" id="result">编制完成《集团公司“十五五”发展规划》，履行相关审议程序后正式印发实施。</div></div>
             <div class="row"><div class="field">办理时限</div><div class="cell">2027-03-31</div></div>
             <div class="row"><div class="field">反馈部门</div><div class="cell" id="dept">战略与执行部（企管部）</div></div>
@@ -775,6 +789,38 @@ h1{font-weight:650;text-wrap:pretty;overflow-wrap:anywhere}
 </div>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
+<template id="taskDetailTemplate">
+  <header class="top">
+    <div class="logo">国家管网 OA</div>
+    <div class="crumb">协同办公<i>/</i>督办管理<i>/</i>督办事项详情</div>
+    <span class="view-mode">模拟详情 · 只读</span>
+  </header>
+  <main id="page" class="scroll" tabindex="0">
+    <article class="paper" aria-labelledby="detailTitle">
+      <h1 id="detailTitle">督办事项详情</h1>
+      <dl class="sheet">
+        <div class="row contact">
+          <dt class="field">督办事项编号</dt><dd class="cell record-id" data-value="id"></dd>
+          <dt class="field">办理状态</dt><dd class="cell"><span class="status">进行中</span></dd>
+        </div>
+        <div class="row contact">
+          <dt class="field">承办部门</dt><dd class="cell" data-value="department"></dd>
+          <dt class="field">办理时限</dt><dd class="cell" data-value="due"></dd>
+        </div>
+        <div class="row"><dt class="field">具体任务</dt><dd class="cell" data-value="task"></dd></div>
+        <div class="row"><dt class="field">成果形式</dt><dd class="cell" data-value="result"></dd></div>
+        <div class="row contact">
+          <dt class="field">最近反馈时间</dt><dd class="cell" data-value="time"></dd>
+          <dt class="field">办理进度</dt><dd class="cell" data-value="progress"></dd>
+        </div>
+        <div class="row"><dt class="field">总体进展情况</dt><dd class="cell" data-value="detail"></dd></div>
+      </dl>
+      <p class="unavailable" hidden>未找到该督办事项或无权查看，请返回相似成果参考列表核对编号。</p>
+      <p class="view-note">关闭此标签页即可返回原进度反馈单。</p>
+    </article>
+  </main>
+</template>
+
 <template id="referenceTemplate">
 <style id="agent-base">
 /* 沿用浏览器默认字号，布局根据可用宽度调整。 */
@@ -832,23 +878,15 @@ body{margin:0;background:var(--bg);font-family:"Microsoft YaHei UI","Microsoft Y
 #cards{background:var(--bg);color:var(--ink);font-size:1rem;line-height:1.5;padding:.86rem 1rem .96rem;scrollbar-color:#c5d2e5 transparent;scrollbar-width:thin;min-width:0;container-type:inline-size}
 #cards .task{position:relative;min-width:0;background:#fff;box-shadow:var(--paper-shadow);border-radius:14px;border:1px solid var(--line);padding:.94rem 18px .44rem;scroll-margin-block:.84rem;color:var(--ink)}
 #cards .task+.task{margin-top:.83rem}
-#cards .task.current,#cards .task:has(.fold[aria-expanded=true]){border-color:#a2bff1;box-shadow:0 2px 8px #225fda10}
+#cards .task.current{border-color:#a2bff1;box-shadow:0 2px 8px #225fda10}
 #cards .task .topline{display:flex;gap:.35rem .6rem;align-items:center;flex-wrap:wrap;line-height:1.5}
 #cards .task .id{display:inline-grid;place-items:center;flex:none;width:2.08em;min-width:2.08em;height:1.75em;padding:0;border-radius:.44em;color:var(--accent);background:var(--soft);font-size:.835rem;font-weight:650;line-height:1;user-select:none}
 #cards .task .tt{min-width:0;font-weight:650;line-height:1.5;font-size:1.04rem;color:var(--ink);overflow-wrap:anywhere}
 #cards .task .badge{display:inline-flex;align-items:center;gap:.32em;margin-left:auto;border-radius:.42em;line-height:1.45;padding:.23em .64em;font-weight:500;font-size:.82rem;white-space:nowrap}
 #cards .task .source{display:block;color:var(--copy);font-size:1rem;line-height:1.6;margin:.72rem 0 0;padding:0;border:0;background:transparent}
-#cards .task .source b,#cards .task .pair-line :is(b,dt),#cards .task .field :is(label,dt){display:block;color:var(--muted);font-size:.9rem;line-height:1.45;font-weight:500}
+#cards .task .source b,#cards .task .pair-line :is(b,dt){display:block;color:var(--muted);font-size:.9rem;line-height:1.45;font-weight:500}
 #cards .task .source>:last-child{display:block;margin-top:.16rem}
 #cards .task .pair-line{display:block;margin:.8rem 0 0;padding:.76rem .96rem .82rem;border-radius:.65rem;background:var(--band);font-size:1rem;color:var(--copy);line-height:1.6}
-#cards .task .fields{display:grid;gap:1.05rem;margin:.75rem 0 0;padding:.9rem .34rem 0;border-top:1px solid var(--line);color:var(--copy)}
-#cards .task .field{min-width:0;border:0;border-radius:0;background:transparent;padding:0;line-height:1.65;overflow-wrap:anywhere}
-#cards .task .field :is(label,dt){margin-bottom:.3em}
-#cards .task .actions{display:flex;align-items:center;flex-wrap:wrap;margin-top:.24rem}
-#cards .task .btn.fold{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;gap:.42em;min-height:2.4em;padding:.26em .22em;font-size:.925rem;line-height:1.4;font-weight:500;background:transparent;color:var(--blue);border:0;border-radius:6px;box-shadow:none}
-#cards .task .btn.fold:hover{background:var(--band)}
-#cards .task .btn.fold::after{content:"";display:block;width:1em;height:1em;border:0;margin:0;transform:none;background:currentColor;mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNiIgaGVpZ2h0PSIxNiIgYXJpYS1oaWRkZW49InRydWUiIHN0cm9rZT0iIzAwMCIgZmlsbD0ibm9uZSIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBkPSJtNSA5IDcgNyA3LTciLz48L3N2Zz4=") center/contain no-repeat}
-#cards .task .btn.fold[aria-expanded=true]::after{transform:rotate(180deg)}
 @container (max-width:25rem){
  #cards .task{padding-inline:.8rem}
  #cards .task .pair-line{padding:.72rem}
@@ -875,13 +913,7 @@ body{container-type:inline-size}
 #cards .issued{color:#516982;background:#f0f4fa;--badge-icon:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgYXJpYS1oaWRkZW49InRydWUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjciIHN0cm9rZS1saW5lY2FwPSJyb3VuZCI+PHJlY3QgeD0iMyIgeT0iNSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE2IiByeD0iMyIvPjxwYXRoIGQ9Ik03IDN2NG0xMC00djRNMyAxMGgxOCIvPjwvc3ZnPg==")}
 #cards .ref-value,#cards .text-block,#cards .basis-text{min-width:0;overflow-wrap:anywhere}
 .excerpt{overflow-wrap:anywhere;white-space:pre-wrap;line-height:1.6;margin:0}
-.excerpt.folded{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:var(--lines)}
 #cards .mute{color:var(--muted);font-size:.94rem}
-#cards .task .fields{grid-template-columns:minmax(0,1fr)}
-#cards .task .actions{justify-content:flex-end}
-@container (min-width:28rem){
- #cards .task .fields.supporting{grid-template-columns:minmax(0,1fr) max-content}
-}
 @container (max-width:32rem){
  .panel-heading .panel-title{padding-inline:.84rem;gap:.5rem}
  .panel-heading #panelTitle{font-size:1.18rem}
@@ -904,11 +936,11 @@ body{container-type:inline-size}
 #cards .relation[data-match="相同"]{color:#117561;background:#e5f6f2;--badge-icon:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgYXJpYS1oaWRkZW49InRydWUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwMCIgc3Ryb2tlLXdpZHRoPSIxLjkiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0ibTEwIDEzLjUgNC00bS02LjUgMEw1IDEyYTQuOSA0LjkgMCAwIDAgNyA3bDMtM20xLjUtMkwxOSAxMWE0LjkgNC45IDAgMCAwLTctN0w5IDciLz48L3N2Zz4=")}
 
 /* 重点信息区：图标与标题同排，正文占满可用宽度。 */
-#cards .task .pair-line>dt:nth-of-type(2){
+#cards .task .latest>dt:nth-of-type(2){
  display:flex;align-items:center;gap:.35em;min-width:0;
  font-size:.9rem;line-height:1.45;font-weight:600;color:#274974
 }
-#cards .task .pair-line>dt:nth-of-type(2)::before{
+#cards .task .latest>dt:nth-of-type(2)::before{
  content:"";display:block;flex:none;width:1.12em;height:1.12em;background:var(--blue);
  mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M3%203v16a2%202%200%200%200%202%202h16M8%2016v-5m5%205V5m5%2011V8%22/%3E%3C/svg%3E") center/contain no-repeat
 }
@@ -951,8 +983,7 @@ body{container-type:inline-size}
 
 /* 嵌入区使用自身视口尺寸，保留浏览器缩放，操作随空间换行。 */
 #cards .task .badge,#cards .task .id{font-size:.875rem}
-#cards .task .btn,#cards .task .btn.fold{font-size:.9375rem}
-#cards .task .source,#cards .task .pair-line,#cards .task .fields{font-size:1rem}
+#cards .task .source,#cards .task .pair-line{font-size:1rem}
 #cards .task .source,#cards .task .excerpt{line-height:1.6}
 @media(max-height:810px){
  #cards{padding:.7rem .84rem}
@@ -1044,12 +1075,6 @@ body{container-type:inline-size}
   .panel-heading .panel-title{flex-wrap:wrap}
   .panel-heading #panelTitle{font-size:1rem}
 }
-#cards .task .matched-result{
-  display:grid;align-items:baseline;grid-template-columns:max-content minmax(0,1fr);
-  gap:8px;margin-top:8px;color:#344054;font-size:.9375rem
-}
-#cards .task .matched-result dt{color:var(--muted);font-size:.9rem;font-weight:500}
-#cards .task .matched-result .excerpt:not(.folded){color:#172b4d}
 #cards .task .latest dt:nth-of-type(2){color:#172b4d}
 #cards .task .latest .bar-line>b{color:#215bd6}
 @media(max-width:36rem){
@@ -1064,6 +1089,49 @@ body{container-type:inline-size}
   }
   #cards .task .latest .bar-line>b{font-size:1.2rem;margin-left:4px}
 }
+</style>
+<style id="reference-layout">
+/* 重点信息区：图标与标题同排，正文占满可用宽度。 */
+#cards .task .pair-line>dt:first-of-type{
+ display:flex;align-items:center;gap:.35em;min-width:0;
+ font-size:.9rem;line-height:1.45;font-weight:600;color:#274974
+}
+#cards .task .pair-line>dt:first-of-type::before{
+ content:"";display:block;flex:none;width:1.12em;height:1.12em;background:var(--blue);
+ mask:url("data:image/svg+xml,%3Csvg%20xmlns=%22http%3A//www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%20fill=%22none%22%20stroke=%22black%22%20stroke-width=%221.7%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22%3E%3Cpath%20d=%22M14%203H6a2%202%200%200%200-2%202v14a2%202%200%200%200%202%202h12a2%202%200%200%200%202-2V9z%22/%3E%3Cpath%20d=%22M14%203v6h6M8%2012h8m-8%204h6%22/%3E%3C/svg%3E") center/contain no-repeat
+}
+#cards .task .pair-line time:not(.mute){
+ color:var(--ink);white-space:nowrap;font:600 .97rem/1.5 "Segoe UI",Arial,sans-serif;
+ font-variant-numeric:tabular-nums
+}
+
+/* 时间与成果标题对齐，窄栏时将时间排在正文下方。 */
+#cards .task dl.reference.highlight{
+ display:grid;align-items:center;row-gap:.43rem;
+ grid-template-columns:minmax(0,1fr) max-content max-content;
+ grid-template-areas:"heading deadline date" "outcome outcome outcome"
+}
+.reference.highlight dt:first-of-type{grid-area:heading}
+.reference.highlight .text-block{grid-area:outcome}
+.reference.highlight dt:last-of-type{grid-area:deadline}
+.reference.highlight dd:last-of-type{grid-area:date;margin-left:.5rem;line-height:1.45}
+@container (max-width:23.5rem){
+ #cards .task dl.reference.highlight{
+  grid-template-columns:max-content minmax(0,1fr);
+  grid-template-areas:"heading heading" "outcome outcome" "deadline date";
+  align-items:baseline
+ }
+ .reference.highlight .text-block{padding-bottom:.4rem;border-bottom:1px solid var(--line)}
+}
+
+#cards .task .read-more{
+  display:inline;vertical-align:baseline;font-size:.91em;font-weight:500;color:var(--blue);
+  line-height:inherit;background:transparent;white-space:nowrap;padding:0 .1em;margin-left:.32em
+}
+#cards .read-more:hover,#cards .read-more:focus-visible{text-decoration:underline;text-underline-offset:.2em}
+#cards .task .read-more:focus-visible{outline-offset:1px}
+#cards .task .read-more[hidden],#cards .task .use[hidden]{display:none}
+#cards .task{padding-bottom:var(--inset-y,.9rem)}
 </style>
 <style id="agent-design">
 /* 三个智能体的共用显示规范。离线页面保留同一份内联样式。 */
@@ -1087,7 +1155,7 @@ body{color:var(--copy)}
 }
 #cards{padding:var(--space) var(--gutter) 1rem;scrollbar-color:#becbdf transparent;scrollbar-width:thin}
 #cards .task{
-  padding:var(--inset) var(--inset) .46rem;border-radius:var(--card-radius);
+  padding:var(--inset);border-radius:var(--card-radius);
   transition:border-color .14s,box-shadow .14s;scroll-margin-block:.7rem
 }
 #cards .task+.task{margin-top:var(--space)}
@@ -1103,27 +1171,24 @@ body{color:var(--copy)}
 #cards .task .number-value:not(.empty),#cards .task .tt.number{
   font-family:"Segoe UI",Arial,"Microsoft YaHei UI",sans-serif;font-size:1.0625rem;letter-spacing:.012em
 }
+#cards .task a.tt.number[href]{
+  color:var(--blue);text-decoration:none;text-underline-offset:.18em;
+  text-decoration-thickness:1px;border-radius:.15rem
+}
+#cards .task a.tt.number[href]:is(:hover,:focus-visible){color:#0b499f;text-decoration-line:underline}
 #cards .task .badge,#cards .task .number-row .badge{
   min-height:1.65rem;line-height:1.4;font-size:.875rem;font-weight:500;padding:.21em .57em;border-radius:.4rem
 }
 #cards .task .source,#cards .task .pair-line{margin-top:var(--space)}
-#cards .task .source b,#cards .task .pair-line :is(b,dt),#cards .task .field :is(label,dt){font-size:.875rem}
+#cards .task .source b,#cards .task .pair-line :is(b,dt){font-size:.875rem}
 #cards .task .source .excerpt,#cards .task .pair-line .excerpt{color:var(--copy);line-height:1.62}
 #cards .task .pair-line{border-radius:.55rem;padding:.65rem .86rem .7rem}
 #cards .task .pair-line :is(th span,dt:first-of-type){color:#31476a;font-weight:600}
-#cards .task .actions .btn.fold{
-  font-size:.9375rem;min-height:2.25rem;font-weight:500;gap:.32em;
-  padding:.23rem .25rem;color:var(--blue);border-radius:var(--control-radius)
-}
-#cards .task .actions .btn.fold:hover{background:var(--soft)}
-#cards .task .actions .btn.fold:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
-#cards .task:has(.fold[aria-expanded=true]){border-color:#a8c2ee;box-shadow:0 2px 6px #215bd60c}
 #cards .task.current:not(.removed,.failed){outline:1px solid #3a75e2;outline-offset:-1px;box-shadow:0 0 0 2px #215bd612}
 #cards .task.failed{border-color:#e5a39a}
 #cards .task :is(.s-synced,.s-confirmed){background:#e5f6f1;color:var(--success)}
 #cards .task .s-pending{color:var(--attention);background:#fff4df}
-#cards .task .fields{border-color:var(--line)}
-#cards .mute,#cards .task .field .placeholder{color:var(--muted)}
+#cards .mute{color:var(--muted)}
 #cards .task .bar-line>b{font-size:1.18rem;font-weight:650;margin-left:.5rem;color:var(--ink)}
 #cards .latest progress{height:.32rem;margin:.52rem 0 .65rem}
 #cards .latest progress::-webkit-progress-value{background:#4178db}
@@ -1131,14 +1196,12 @@ body{color:var(--copy)}
 @media(max-height:810px){
   :root{--gutter:.8rem;--space:.62rem;--inset:.84rem}
   #cards .task .pair-line{padding:.5rem .75rem .56rem}
-  #cards .task .actions{margin-top:.2rem}
-  #cards .task .actions .btn.fold{min-height:2.1rem}
 }
 @media(max-height:680px),(max-width:26rem){
   :root{--gutter:.65rem;--space:.55rem;--inset:.75rem}
 }
 @media(pointer:coarse){
-  #cards .task .actions .btn,#agent .agent-head #close,.panel-heading #closePanel{min-height:44px}
+  #agent .agent-head #close,.panel-heading #closePanel{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){#cards .task{transition:none}}
 </style>
@@ -1147,8 +1210,6 @@ body{color:var(--copy)}
 #snapshotNote:before{content:"";width:.83rem;height:.83rem;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='8'/%3E%3Cpath d='M10 5v5l3 2'/%3E%3C/svg%3E") center/contain no-repeat}
 #overview #ownProgress{font-size:1.04em;font-weight:700}
 #cards .task .latest .bar-line>b{color:var(--ink)}
-#cards .task .matched-result dt{font-size:.875rem}
-#cards .task .matched-result .excerpt{color:var(--copy)}
 #cards .task .identity{align-items:center}
 @media(min-width:33rem){.panel-heading .panel-title{gap:.6rem}}
 @media(max-width:32.99rem){
@@ -1166,11 +1227,119 @@ body{color:var(--copy)}
   #resultCount{font-size:.8125rem;padding-inline:.28rem}
 }
 </style>
+<style id="recommendation-card">
+#cards .task .reason-text{
+  margin-top:var(--space,.7rem);padding:0;background:#fffef9;
+  border:1px dashed #c6d1e1;border-radius:.44rem;color:#273a55;line-height:1.55;overflow-wrap:anywhere
+}
+#cards .task .reason-labels{display:flex;align-items:center;gap:.38rem}
+#cards .reason-labels{flex:none;white-space:nowrap}
+#cards .reason-labels b{font-size:.86rem;line-height:1.52;font-weight:600;color:#385ca7;padding:.06rem .4rem;background:#ecf1fc;border-radius:.23rem}
+#cards .reason-ai{font:600 .75rem/1.3 "Segoe UI",sans-serif;letter-spacing:.015em;display:inline-flex;align-items:center;gap:.09rem;color:#4766b6;border:1px solid #89a0db;background:white;border-radius:.2rem;padding:.01rem .24rem}
+#cards .reason-ai svg{width:.77rem;height:.77rem;fill:currentColor}
+#cards .reason-text p{margin:0}
+#cards .reason-text .use{margin-top:.18rem;color:#52657e;font-size:.88rem;line-height:1.63}
+#cards .task .reason-trigger{display:flex;align-items:center;gap:.66rem;width:100%;border:0;white-space:normal;text-align:left;line-height:1.5;color:var(--ink);padding:.5rem .75rem;border-radius:.4rem;font-size:.92rem}
+#cards .reason-trigger:hover{background:#f1f5ff}
+#cards .reason-trigger::after{content:"";margin:0 .25rem .18rem auto;flex:none;width:.41rem;height:.41rem;border:solid #5171ae;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#cards .reason-trigger[aria-expanded=true]::after{transform:translateY(.18rem) rotate(-135deg)}
+
+#cards .task .use{margin:0 .75rem;padding:.48rem 0 .53rem;border-top:1px dashed #e8edf5}
+@container(max-width:26rem){
+  #cards .task .reason-trigger{gap:.42rem;align-items:baseline}
+  #cards .task .reason-trigger::after{align-self:center;margin-right:0}
+}
+@container(max-width:22rem){
+  #cards .task .reason-trigger{display:grid;grid-template-columns:1fr auto;gap:.2rem .45rem;padding:.46rem .65rem}
+  #cards .reason-trigger::after{grid-column:2;grid-row:1}
+}
+#cards .task .reason-trigger:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+</style>
+<style id="progress-focus">
+#cards .task .latest{
+  grid-template-columns:max-content minmax(0,1fr) max-content max-content;
+  grid-template-areas:"value label date time" "value track track track" "title title title title" "text text text text";
+  align-items:center;padding:.78rem .94rem .84rem;background:#f1f6ff;
+  border:1px solid #deE9FC;overflow-wrap:anywhere
+}
+#cards .task .latest .bar-line>b{
+  min-width:3.5rem;color:#1859d6;font:700 2.1rem/1.12 "Segoe UI",Arial,sans-serif;
+  font-variant-numeric:tabular-nums;letter-spacing:-.035em;margin:0 .94rem 0 0
+}
+#cards .task .latest .bar-line small{font-size:.56em;font-weight:650;margin-left:.08em}
+#cards .task .latest .bar-line .mute{font-size:.94rem;margin:0 .85rem 0 0;white-space:nowrap}
+#cards .task .latest dt:nth-of-type(2){font-size:.96rem;color:#183c70;font-weight:650;line-height:1.45}
+#cards .task .latest dt:nth-of-type(2)::before{display:none}
+#cards .task .latest dt:first-child,#cards .task .latest .last-date time{
+  font-size:.875rem;color:#536883;font-weight:400;line-height:1.45;white-space:nowrap
+}
+#cards .task .latest .last-date{margin:0 0 0 .38rem;line-height:1.3}
+#cards .task .latest progress{height:.48rem;background:#d4e1f9;margin:.42rem 0 .12rem}
+#cards .task .latest progress::-webkit-progress-bar{background:#d4e1f9}
+#cards .task .latest progress::-webkit-progress-value{background:linear-gradient(90deg,#205dda,#4188f4)}
+#cards .task .latest progress::-moz-progress-bar{background:#2167df}
+#cards .task .latest dt:last-of-type{margin-top:.75rem;font-size:.9rem;font-weight:600;color:#31486b}
+#cards .task .latest .text-block{margin-top:.2rem}
+#cards .task .latest:not(:has(progress)){
+  grid-template-areas:"label value date time" "title title title title" "text text text text"
+}
+#cards .task .latest:not(:has(progress)) .bar-line .mute{margin-left:.52rem}
+@container (max-width:28.5rem){
+  #cards .task .latest,#cards .task .latest:not(:has(progress)){
+    grid-template-columns:max-content minmax(0,1fr);
+    grid-template-areas:"label value" "track track" "date time" "title title" "text text";
+    padding:.62rem .72rem .7rem
+  }
+  #cards .task .latest .bar-line>b{justify-self:end;font-size:1.72rem;min-width:0;margin:0}
+  #cards .task .latest:not(:has(progress)) .bar-line .mute{margin:0;justify-self:end}
+  #cards .task .latest dt:first-child,#cards .task .latest .last-date{margin:.42rem 0 0}
+  #cards .task .latest .last-date{justify-self:end}
+  #cards .task .latest dt:last-of-type{margin-top:.5rem}
+}
+</style>
+<style id="relation-labels">
+#cards .task .relation{font-size:.875rem;font-weight:500;line-height:1.52;border-radius:.4rem;padding:.2em .58em;max-width:100%}
+#cards .relation[data-match="同义"]{color:#2159b3;background:#eaf2ff}
+#cards .relation[data-match="不同阶段"]{color:#5a50aa;background:#f0effe}
+#cards .relation[data-match="包含"]{color:#106889;background:#e4f5fc}
+#cards .relation[data-match="其他"]{color:#53647c;background:#eef2f7}
+#cards .relation[data-match="其他"]::before{mask:none;height:.23em;width:.23em;border-radius:50%;margin-inline:.39em;box-shadow:.35em 0 currentColor,-.35em 0 currentColor}
+@container(max-width:24rem){#cards .task .relation{font-size:.8rem;white-space:normal}}
+#cards button.relation{cursor:help;white-space:normal}
+#cards button.relation.explaining{box-shadow:0 0 0 1px currentColor}
+.relation-tip{
+  position:fixed;z-index:10;width:max-content;max-width:min(16.5rem,100vw - 24px);
+  padding:9px 13px;border-radius:7px;background:#243451;color:white;
+  font-size:.875rem;line-height:1.6;overflow-wrap:anywhere;box-shadow:0 3px 12px #142d5026
+}
+.relation-tip::before{content:"";position:absolute;left:var(--arrow);bottom:-5px;width:10px;height:10px;background:inherit;transform:rotate(45deg)}
+.relation-tip.below::before{top:-5px;bottom:auto}
+.relation-tip::after{content:"";position:absolute;inset:auto 0 -11px;height:12px}
+.relation-tip.below::after{top:-11px;bottom:auto}
+</style>
+<style id="similarity-highlights">
+#cards mark,.mark-label span{color:inherit;background:#ffedac;box-shadow:inset 0 -1px #efcc67;border-radius:.15em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#cards.plain-text mark{background:transparent;box-shadow:none}
+.panel-heading .mark-label{margin-left:auto;display:flex;align-items:center;gap:.36rem;font-size:.84rem;color:#485775;cursor:pointer;white-space:nowrap;line-height:1.52}
+.mark-label input{accent-color:#195cca;cursor:pointer;margin:0;width:1rem;height:1rem}
+.mark-label span{padding-inline:.3rem}
+.mark-label:has(input:not(:checked)) span{background:transparent;box-shadow:none}
+.panel-heading .panel-title #closePanel{margin-left:0}
+.panel-heading .mark-label[hidden]+#closePanel{margin-left:auto}
+.mark-label input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:27rem){.panel-heading .mark-label{font-size:.77rem;gap:.15rem}.mark-label span{padding-inline:.1rem}.panel-heading .agent-symbol{display:none}}
+</style>
+<style id="shared-card">
+#cards .task .identity .badge{font-size:.875rem;line-height:1.52;font-weight:500;border-radius:.4rem;padding:.2em .58em}
+#cards .task .task-body .excerpt{line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+@container(max-width:24rem){#cards .task .identity .badge{font-size:.8rem;white-space:normal}}
+</style>
 <header class="panel-heading">
   <div class="panel-title">
     <span class="agent-symbol" aria-hidden="true"><svg fill="currentColor" viewBox="0 0 28 28"><path d="M11.6 3.1c1.5 7 3.1 8.9 10.1 10.4.8.2.8 1.1 0 1.3-7 1.4-8.6 3.4-10.1 10.4-.2.8-1.1.8-1.3 0C8.9 18.2 7 16.2.7 14.8c-.8-.2-.8-1.1 0-1.3 6.3-1.5 8.2-3.4 9.6-10.4.2-.8 1.1-.8 1.3 0Z"/><path d="M22.2.7c.8 3.6 1.6 4.4 5 5.2-3.4.8-4.2 1.7-5 5.3-.8-3.6-1.6-4.5-5.1-5.3C20.6 5.1 21.4 4.3 22.2.7Zm.2 17.4c.65 2.9 1.35 3.6 4.2 4.3-2.85.6-3.55 1.3-4.2 4.2-.7-2.9-1.4-3.6-4.25-4.2 2.85-.7 3.55-1.4 4.25-4.3Z"/></svg></span><h2 id="panelTitle">相似成果参考</h2>
     <span id="resultCount" role="status" aria-atomic="true" hidden><span id="count"></span> 项</span>
 
+    <label id="similarityToggle" hidden class="mark-label" title="切换相似内容标注"><input id="showHighlights" type="checkbox" aria-controls="cards" checked><span>相似内容</span></label>
     <button id="closePanel" class="icon-btn" title="关闭相似成果参考（Esc）" aria-label="关闭相似成果参考"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m5.6 5.6 12.8 12.8M18.4 5.6 5.6 18.4"/></svg></button>
   </div>
   <div id="overview" aria-live="polite" aria-atomic="true" hidden>
@@ -1211,59 +1380,212 @@ window.connectReference=function(actions){
   const cards=$('cards'), closeButton=$('closePanel');
   const pad=n=>String(n).padStart(2,'0');
   let state,visible=false;
-  // 一张卡片只保存一个展开状态。兼容旧版按段落记忆的阅读记录。
-  function expandedCards(model){
-    const keys=new Set(model.expanded);
-    return model.items.filter(({id})=>keys.has(id)||
-      ['fields','task','output','detail','result'].some(key=>keys.has('ref-'+key+'-'+id))
-    ).map(({id})=>'ref-fields-'+id);
-  }
-  function toggleCard(card){
-    const id=card.querySelector('.detail').id;
-    const wasOpen=state.expanded.includes(id);
-    state.expanded=wasOpen?state.expanded.filter(k=>k!==id):[...state.expanded,id];
-    updateCard(card);
-    fillViewport();
-
-    // 直接在原卡片内切换，不重绘列表。空间不足时只滚动必要距离。
-    const box=cards.getBoundingClientRect(),rect=card.getBoundingClientRect();
-    const top=box.top+8,bottom=box.bottom-8;
-    if(wasOpen){
-      const control=card.querySelector('[data-a=toggle]').getBoundingClientRect();
-      if(control.top<top)cards.scrollTop+=Math.max(rect.top-top,control.bottom-bottom);
-    }else if(rect.bottom>bottom){
-      cards.scrollTop+=Math.min(rect.bottom-bottom,Math.max(0,rect.top-top));
+  // 仅用于本单据的模拟推荐理由，按事项编号关联。
+  const reasons={
+    "XP2026-086": "参考事项已汇总各部门对主要指标和重点工程的首轮意见。本事项上期已完成规划主要章节初稿，本期可说明专项内容的补充进展。如已征求意见，可进一步说明采纳情况和后续修改安排。",
+    "XP2026-075": "参考事项已根据研讨意见修订重点工程安排，其成果要求是提交规划送审稿。本事项还需履行审议和印发程序。若本期也调整了重大工程安排，可说明调整内容及相关数据的核对情况。",
+    "XP2026-071": "两项规划都涉及发展目标。参考事项最近一次反馈仅填报了总体进度，无法据此判断目标测算的进展。本期可结合本事项的实际情况，说明哪些目标已明确、哪些指标仍需论证。",
+    "XP2026-059": "参考事项最近一次反馈虽未填写进度比例，但已说明主要章节编写完成，重点工程清单仍在补充。本事项上期已完成主要章节初稿，本期可重点说明新增的专项内容和仍待核实的数据。",
+    "XP2026-048": "参考事项的不同专项规划对部分项目的投产年份和投资规模记载不一致，已请相关部门复核。本事项如已开展总体规划与专项规划的核对，可说明核对范围、结果及后续安排。",
+    "XP2025-138": "两项任务都涉及规划编制和重大工程。参考事项还包括中长期战略研究，最近反馈中的“尚未启动”仅指参考事项本阶段的工作。本期可结合本事项实际，说明重大工程的梳理情况和实施路径的研究进展。"
+  };
+  function toggleSection(card,button){
+    const id=button.getAttribute('aria-controls');
+    const opened=state.expanded.includes(id);
+    state.expanded=opened?state.expanded.filter(k=>k!==id):[...state.expanded,id];
+    updateCard(card);fillViewport();
+    const content=document.getElementById(id);
+    const box=cards.getBoundingClientRect(),rect=content.getBoundingClientRect();
+    if(opened)button.scrollIntoView({block:'nearest'});
+    else if(rect.bottom>box.bottom-6){
+      const start=Math.min(rect.top,button.getBoundingClientRect().top);
+      cards.scrollTop+=Math.min(rect.bottom-box.bottom+10,Math.max(0,start-box.top-10));
     }
     rememberPosition();
   }
-  function updateCard(card){
-    const detail=card.querySelector('.detail'),button=card.querySelector('[data-a=toggle]');
-    const open=state.expanded.includes(detail.id);
-    const hasFields=detail.hasChildNodes();
-    detail.hidden=!open||!hasFields;
-    const text=card.querySelectorAll('.excerpt');
-    for(const copy of text)copy.classList.toggle('folded',!open);
-    // 没有附加字段时，仅在摘要确实被截断的情况下保留入口。
-    const canExpand=hasFields||[...text].some(copy=>{
-      const style=getComputedStyle(copy);
-      const max=Number(style.getPropertyValue('--lines'))*parseFloat(style.lineHeight);
-      return copy.scrollHeight>Math.ceil(max);
-    });
-    button.parentElement.hidden=!canExpand;
-    if(button.getAttribute('aria-expanded')!==String(open)){
-      button.setAttribute('aria-expanded',String(open));
-      button.textContent=open?'收起详情':'展开详情';
+  function addReason(card,t){
+    if(!Object.hasOwn(reasons,t.id))return;
+    const panel=document.createElement('section');
+    panel.className='reason-text';
+    panel.innerHTML='<button type="button" class="reason-trigger" aria-expanded="true"><span class="reason-labels"><b>推荐理由</b><span class="reason-ai">AI</span></span></button><p class="use"></p>';
+    const get=q=>panel.querySelector(q),trigger=get('button'),tip=get('.use');
+    const icon=document.querySelector('.agent-symbol svg').cloneNode(true);
+    icon.setAttribute('aria-hidden','true');get('.reason-ai').prepend(icon);
+    tip.textContent=reasons[t.id];tip.id='ref-reason-'+t.id;
+    trigger.setAttribute('aria-controls',tip.id);
+    trigger.setAttribute('aria-describedby','ref-number-'+t.id);
+    trigger.onclick=()=>toggleSection(card,trigger);
+    card.append(panel);
+  }
+  function expandedCards(model){
+    const saved=new Set(model.expanded);
+    return model.items.flatMap(t=>['ref-reason-'+t.id,'ref-output-'+t.id]).filter(id=>saved.has(id));
+  }
+  // 根据当前段落的可用宽度测量，给行尾的展开入口留出位置。
+  const fragments=new WeakMap();
+  function updateExcerpt(copy){
+    if(!copy.clientWidth)return;
+    const layout=fragments.get(copy);
+    const {value,chars,text,button,lines,label}=layout;
+    const max=lines*parseFloat(getComputedStyle(copy).lineHeight)+1;
+    const open=state.expanded.includes(text.id);
+    const key=[copy.clientWidth,max,open].join('/');
+    if(layout.last===key)return;
+    layout.last=key;
+    text.textContent=value;button.hidden=true;
+    if(copy.getBoundingClientRect().height<=max)return;
+    button.hidden=false;
+    button.textContent=open?'收起':'展开全文';
+    button.setAttribute('aria-label',(open?'收起':'展开全文')+'，'+label);
+    button.setAttribute('aria-expanded',String(open));
+    if(open)return;
+    let lo=0,hi=chars.length;
+    while(lo<hi){
+      const mid=Math.ceil((lo+hi)/2);
+      text.textContent=chars.slice(0,mid).join('')+'…';
+      if(copy.getBoundingClientRect().height<=max)lo=mid;
+      else hi=mid-1;
     }
+    text.textContent=chars.slice(0,lo).join('').replace(/[，、。：；“《「（\s]+$/,'')+'…';
   }
   function excerpt(parent,t,key,label,lines){
-    const copy=document.createElement('p');
-    copy.id='ref-'+key+'-'+t.id;
+    const copy=document.createElement('p'),text=document.createElement('span'),button=document.createElement('button');
+    const value=t[key]||'暂未填写';
+    copy.className='excerpt'+(t[key]?'':' mute');
     copy.setAttribute('aria-label',label);
-    copy.style.setProperty('--lines',lines);
-    copy.className='excerpt'+(key==='task'?' task-copy':'')+(t[key]?'':' mute');
-    copy.textContent=t[key]||'暂未填写';
+    text.id='ref-'+key+'-'+t.id;
+    text.textContent=value;
+    button.type='button';button.hidden=true;button.className='read-more';
+    button.setAttribute('aria-controls',text.id);
+    button.onclick=()=>toggleSection(copy.closest('.task'),button);
+    copy.append(text,button);parent.append(copy);
+    fragments.set(copy,{value,chars:Array.from(value),text,button,lines,label});
+  }
+  // 离线演示只匹配具体任务和成果形式，按各字段中的出现顺序标记。
+  const matchedPhrases={
+    'XP2026-086':{task:['“十五五”发展规划编制','未来五年发展目标','重大工程及实施路径','总体规划与各专项规划的有效衔接'],output:['“十五五”发展规划','审议程序','正式印发实施']},
+    'XP2026-075':{task:['“十五五”发展规划编制','发展目标及重点工作'],output:['“十五五”发展规划']},
+    'XP2026-071':{task:['中长期发展目标','第十五个五年发展规划'],output:['第十五个五年发展规划']},
+    'XP2026-059':{task:['“十五五”发展规划','重点任务'],output:['“十五五”发展规划']},
+    'XP2026-048':{task:['“十五五”发展规划编制','总体规划、专项规划'],output:['“十五五”总体发展规划','集团公司审议']},
+    'XP2025-138':{task:['“十五五”发展规划编制','重大工程'],output:['“十五五”发展规划']}
+  };
+  const showHighlights=$('showHighlights');
+  showHighlights.onchange=()=>cards.classList.toggle('plain-text',!showHighlights.checked);
+
+  // 只标记完整短语。成果展开、收起或换行后按当前可见文本重新标记。
+  function markPhrases(el,phrases){
+    if(!el||!phrases?.length||el.querySelector('mark'))return;
+    const text=el.textContent,parts=document.createDocumentFragment();
+    let cursor=0;
+    for(const phrase of phrases){
+      const at=text.indexOf(phrase,cursor);
+      if(at<0)continue;
+      const mark=document.createElement('mark');
+      mark.textContent=phrase;
+      parts.append(text.slice(cursor,at),mark);
+      cursor=at+phrase.length;
+    }
+    if(cursor){
+      parts.append(text.slice(cursor));
+      el.replaceChildren(parts);
+    }
+  }
+  function updateCard(card){
+    card.querySelectorAll('.reference .excerpt').forEach(updateExcerpt);
+    const phrases=matchedPhrases[card.dataset.id];
+    markPhrases(card.querySelector('.task-body .excerpt'),phrases?.task);
+    markPhrases(card.querySelector('.reference .excerpt>span'),phrases?.output);
+    const tip=card.querySelector('.use'),trigger=card.querySelector('.reason-trigger');
+    if(!tip)return;
+    const expanded=state.expanded.includes(tip.id);
+    tip.hidden=!expanded;
+    trigger.title=expanded?'收起推荐理由':'展开推荐理由';
+    trigger.setAttribute('aria-expanded',String(expanded));
+  }
+  function renderText(parent,value,label){
+    const copy=document.createElement('p');
+    copy.setAttribute('aria-label',label);
+    copy.className='excerpt'+(value?'':' mute');
+    copy.textContent=value||'暂未填写';
     parent.append(copy);
   }
+  const relationLabels=Object.freeze({
+    '相同':'成果形式一致','同义':'成果内容相近','不同阶段':'同一成果不同阶段','包含':'参考事项包含当前成果','其他':'其他'
+  });
+  // 每类共用一条释义，在列表外显示，避免气泡被滚动区域截断。
+  const relationHints={
+    '相同':'两项任务的“成果形式”填写内容完全相同。',
+    '同义':'两项任务的表述不同，但要求交付的是同一成果。',
+    '不同阶段':'两项任务对应同一成果的不同交付阶段，例如规划送审稿和正式稿。',
+    '包含':'本事项要求的成果，是参考事项需要交付的多项成果之一。',
+    '其他':'尚未明确两项成果的关系，可查看下方推荐理由。'
+  };
+  const tips=new Map();
+  for(const [key,text] of Object.entries(relationHints)){
+    const tip=document.createElement('div');
+    tip.id='relation-tip-'+key;
+    tip.className='relation-tip';
+    tip.setAttribute('role','tooltip');
+    tip.hidden=true;
+    tip.textContent=text;
+    document.body.append(tip);
+    tips.set(key,tip);
+  }
+  let activeBadge=null,tipTimer;
+  function dismissRelation(){
+    clearTimeout(tipTimer);
+    if(!activeBadge)return;
+    tips.get(activeBadge.dataset.match).hidden=true;
+    activeBadge.classList.remove('explaining');
+    activeBadge=null;
+  }
+  function explainRelation(badge){
+    dismissRelation();
+    if(!visible||!badge.isConnected||cards.hidden)return;
+    activeBadge=badge;
+    badge.classList.add('explaining');
+    const tip=tips.get(badge.dataset.match),r=badge.getBoundingClientRect();
+    tip.hidden=false;
+    const w=tip.offsetWidth,h=tip.offsetHeight;
+    const left=Math.max(12,Math.min(innerWidth-w-12,r.right-w));
+    const below=r.top<h+16;
+    tip.classList.toggle('below',below);
+    tip.style.left=left+'px';
+    tip.style.top=(below?r.bottom+10:r.top-h-10)+'px';
+    tip.style.setProperty('--arrow',Math.max(12,Math.min(w-22,r.left+r.width/2-left-5))+'px');
+  }
+  function leaveRelation(){
+    clearTimeout(tipTimer);
+    tipTimer=setTimeout(dismissRelation,160);
+  }
+  for(const tip of tips.values()){
+    tip.onpointerenter=()=>clearTimeout(tipTimer);
+    tip.onpointerleave=leaveRelation;
+  }
+  function bindRelation(badge,relation){
+    badge.textContent=relationLabels[relation];
+    badge.dataset.match=relation;
+    badge.setAttribute('aria-describedby',tips.get(relation).id);
+    badge.onpointerenter=e=>{
+      if(e.pointerType!=='mouse')return;
+      clearTimeout(tipTimer);
+      tipTimer=setTimeout(()=>explainRelation(badge),320);
+    };
+    badge.onpointerleave=e=>{if(e.pointerType==='mouse')leaveRelation()};
+    badge.onfocus=()=>{if(badge.matches(':focus-visible'))explainRelation(badge)};
+    badge.onblur=()=>{if(activeBadge===badge)dismissRelation()};
+    badge.onclick=e=>{
+      if(e.pointerType==='touch'&&activeBadge===badge)dismissRelation();
+      else explainRelation(badge);
+    };
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(!e.target.closest('.relation,.relation-tip'))dismissRelation();
+  });
+  cards.addEventListener('scroll',dismissRelation,{passive:true});
+  window.addEventListener('resize',dismissRelation);
+  window.addEventListener('blur',dismissRelation);
   function cardFor(t,index){
     const card=document.createElement('article');
     card.className='task';card.dataset.id=t.id;card.setAttribute('role','listitem');
@@ -1272,31 +1594,34 @@ window.connectReference=function(actions){
     const get=q=>card.querySelector(q);
     card.innerHTML=`<div class="topline identity">
       <span class="id seq" aria-hidden="true"></span>
-      <span class="tt number" aria-label="督办事项编号"></span>
-      <span class="badge relation"></span>
+      <a class="tt number" target="_blank" rel="noopener noreferrer"></a>
+      <button type="button" class="badge relation"></button>
     </div>
     <div class="source"><b>具体任务</b><div class="task-body text-block"></div></div>
-    <dl class="matched-result"><dt>成果形式</dt><dd class="ref-value text-block"></dd></dl>
+    <dl class="pair-line reference highlight">
+      <dt>成果形式</dt><dd class="ref-value text-block"></dd>
+      <dt>办理时限</dt><dd class="ref-value due"><time></time></dd>
+    </dl>
     <dl class="pair-line latest highlight">
       <dt>最近反馈</dt><dd class="last-date"><time aria-label="参考事项最近反馈时间"></time></dd>
       <dt>参考事项进度</dt><dd class="bar-line"></dd>
       <dt>总体进展情况</dt><dd class="text-block"></dd>
-    </dl>
-    <div class="fields detail reference" hidden>
-      <dl class="field"><dt>办理时限</dt><dd class="ref-value"><time></time></dd></dl>
-    </div>
-    <div class="actions">
-      <button type="button" class="btn fold" data-a="toggle" aria-expanded="false">展开详情</button>
-    </div>`;
+    </dl>`;
     get('.seq').textContent=pad(index+1);
-    get('.number').textContent=t.id;get('.number').id='ref-number-'+t.id;
-    excerpt(get('.task-body'),t,'task','具体任务',3);
-    const reasons={'相同':'成果形式相同','同义':'成果含义相近','不同阶段':'同一成果的不同阶段','包含':'包含本项成果'};
-    get('.relation').textContent=reasons[t.relation]||'相似成果';
-    get('.relation').dataset.match=t.relation||'';
-    get('.reference time').textContent=t.due||'反馈记录未填写';
-    if(t.due)get('.reference time').dateTime=t.due;
-    else get('.reference time').classList.add('mute');
+    const number=get('.number');
+    number.textContent=t.id||'未填写编号';
+    number.id='ref-number-'+(t.id||index);
+    if(t.id){
+      number.href=new URL('?detail='+encodeURIComponent(t.id),document.baseURI).href;
+      number.title='查看督办事项详情';
+      number.setAttribute('aria-label','督办事项编号 '+t.id+'，在新标签页查看督办事项详情');
+    }
+    renderText(get('.task-body'),t.task,'具体任务');
+    const relation=Object.hasOwn(relationLabels,t.relation)?t.relation:'其他';
+    bindRelation(get('.relation'),relation);
+    get('.due time').textContent=t.due||'反馈记录未填写';
+    if(t.due)get('.due time').dateTime=t.due;
+    else get('.due time').classList.add('mute');
     get('.last-date time').textContent=t.time;get('.last-date time').dateTime=t.time;
     const line=get('.bar-line');
     if(t.progress!==null){
@@ -1307,14 +1632,9 @@ window.connectReference=function(actions){
     }else{
       const empty=document.createElement('span');empty.className='mute';empty.textContent='暂未填写';line.append(empty);
     }
-    excerpt(get('.latest .text-block'),t,'detail','总体进展情况',4);
-    excerpt(get('.matched-result .text-block'),t,'result','成果形式',1);
-    const detail=get('.detail'),button=get('[data-a=toggle]');
-    detail.id='ref-fields-'+t.id;
-    const targets=[...card.querySelectorAll('.source .excerpt,.matched-result .excerpt,.highlight .excerpt,.detail')];
-    button.setAttribute('aria-controls',targets.map(node=>node.id).join(' '));
-    button.setAttribute('aria-describedby',get('.number').id);
-    button.onclick=()=>toggleCard(card);
+    renderText(get('.latest .text-block'),t.detail,'总体进展情况');
+    excerpt(get('.reference .text-block'),{id:t.id,output:t.result},'output','成果形式',3);
+    addReason(card,t);
     return card;
   }
 
@@ -1348,11 +1668,13 @@ window.connectReference=function(actions){
   }
 
   function show(model){
+    dismissRelation();
     const opening=!visible;
     state={...model,expanded:expandedCards(model)};
     visible=true;
     const s=state.scene,success=s==='success',count=state.items.length;
     $('count').textContent=count;
+    $('similarityToggle').hidden=!success||!count;
     $('resultCount').hidden=!success;
     $('overview').hidden=!success;
     cards.hidden=!success;$('statusView').hidden=success;
@@ -1374,10 +1696,12 @@ window.connectReference=function(actions){
     if(opening)closeButton.focus({preventScroll:true});
   }
   function hide(){
+    dismissRelation();
     rememberPosition();visible=false;
     window.getSelection()?.removeAllRanges();
   }
   function clear(){
+    dismissRelation();
     visible=false;cards.replaceChildren();state=null;
   }
   closeButton.onclick=actions.close;
@@ -1389,10 +1713,13 @@ window.connectReference=function(actions){
   };
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'){
-      e.preventDefault();actions.close();return;
+      e.preventDefault();
+      if(activeBadge)dismissRelation();
+      else actions.close();
+      return;
     }
     if(e.key!=='Tab')return;
-    const focusable=[...document.querySelectorAll('button:enabled,[tabindex="0"]')].filter(el=>el.getClientRects().length);
+    const focusable=[...document.querySelectorAll('a[href],button:enabled,[tabindex="0"]')].filter(el=>el.getClientRects().length);
     const first=focusable[0],last=focusable.at(-1);
     if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
     else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
@@ -1452,11 +1779,11 @@ const FeedbackMatch = (() => {
 
   // 02 和 03 的模拟分值相同，按最新反馈时间排序。05、06 是包含当前成果的综合事项。
   const candidates = [
-    sample('XP2026-086', '按集团审议安排完成“十五五”发展规划编制，汇总各部门意见并履行报审及印发程序。',
+    sample('XP2026-086', '加快推进集团公司“十五五”发展规划编制工作，进一步明确未来五年发展目标、重点任务、重大工程及实施路径，加强集团总体规划与各专项规划的有效衔接，确保高质量完成集团公司“十五五”发展规划编制工作。',
       currentResult, '2027-03-31', 100, '相同',
       submitted('2026-12-23', 80, '已完成规划初稿，收集各部门对主要指标和重点工程的意见，完成第一轮汇总。正在核对指标口径，准备提交专题会审议。')),
-    sample('XP2026-075', '梳理集团未来五年发展目标、重点任务和重大工程，按时提交规划送审材料。',
-      '编制完成集团公司“十五五”发展规划送审稿。', '2027-01-31', 95, '不同阶段',
+    sample('XP2026-075', '高质量完成集团公司“十五五”发展规划编制，科学谋划未来五年集团公司战略定位、发展目标及重点工作安排。',
+      '编制完成集团公司“十五五”发展规划（送审稿）。', '2027-01-31', 95, '不同阶段',
       submitted('2026-12-22', 75, '已完成送审稿主要章节，并根据专题研讨意见修订重点工程安排。正在核对投资测算和指标附表，拟于下周提交审阅。')),
     sample('XP2026-071', '完成集团中长期发展目标测算和主要章节编写，形成第十五个五年发展规划报告。',
       '形成集团公司第十五个五年发展规划报告。', '2027-04-30', 95, '同义',
@@ -1464,10 +1791,10 @@ const FeedbackMatch = (() => {
     sample('XP2026-059', '完成集团“十五五”发展规划初稿编制，组织各部门核对重点任务及年度安排。',
       '完成集团公司“十五五”发展规划初稿。', '2026-12-31', 88, '不同阶段',
       submitted('2026-12-18', null, '已完成主要章节编写，正在补充重点工程清单。待各部门反馈后，统一调整正文和附表中的相关数据。')),
-    sample('XP2026-048', '统筹推进集团“十五五”发展规划和各业务领域专项规划编制，组织相关部门逐项核对主要指标、重大项目、投资计划与年度工作安排，形成总体规划与各专项规划的衔接意见并提交集团审议。',
-      '完成集团“十五五”发展规划及各业务领域专项规划编制，形成总体规划报告、各专项规划文本、主要指标衔接对照表及重点工程清单，按审议意见修订后提交定稿。', '2027-06-30', 82, '包含',
+    sample('XP2026-048', '统筹推进集团公司“十五五”发展规划编制、各业务领域专项规划研究及年度经营计划制定工作，建立总体规划、专项规划、年度计划相互衔接的工作机制，确保各项战略目标有效分解、重点任务落实到位。',
+      '形成集团公司“十五五”总体发展规划、各业务领域专项规划及年度重点工作任务分解清单，完成相关规划衔接性审查并提交集团公司审议。', '2027-06-30', 82, '包含',
       submitted('2026-12-15', 45, '总体规划已完成主要章节初稿，专项规划正在同步编制。规划工作组已对照总体发展目标，汇总各业务领域提出的重点工程和年度建设安排。部分项目在不同专项规划中的投产年份和投资规模仍有差异，已请相关部门复核。下一步将组织专题会，逐项确认主要指标、年度安排及责任分工，根据会议意见修订规划文本并形成衔接对照表。')),
-    sample('XP2025-138', '结合集团中长期战略研究成果，推进“十五五”发展规划编制和重大项目储备工作。',
+    sample('XP2025-138', '深入开展集团公司中长期战略研究，推进“十五五”发展规划编制及重大工程项目储备工作。',
       '集团公司中长期战略研究报告及“十五五”发展规划编制成果。', '2027-04-30', 75, '包含',
       submitted('2026-12-10', 0, '本阶段工作尚未启动，计划在基础资料交接后组织专题研究。'))
   ];
@@ -1484,7 +1811,8 @@ const FeedbackMatch = (() => {
     if (item.result.trim() === result.trim()) return true;
     if (!/十五五|第十五个五年/.test(result) || !/发展规划/.test(result) || /宣贯|培训/.test(result)) return false;
     if (item.relation === '包含') return true;
-    return item.score >= threshold && ['相同','同义','不同阶段'].includes(item.relation);
+    // 已达到相似度阈值的候选项即使关系未归类，也可以在卡片上显示为“其他”。
+    return item.score >= threshold;
   }
 
   function collect(form, items) {
@@ -1517,7 +1845,15 @@ const FeedbackMatch = (() => {
     return snapshots.get(key);
   }
 
-  return Object.freeze({getSnapshot, reset: () => snapshots.clear()});
+  // 只迁移旧演示中四条同编号事项的文案，不重新匹配，也不改动当期反馈。
+  function alignLegacyText(card) {
+    if (!['XP2026-086','XP2026-075','XP2026-048','XP2025-138'].includes(card.id)) return;
+    const ref = candidates.find(t => t.id === card.id);
+    if (!ref) return;
+    card.task = ref.task;
+    if (card.id === 'XP2026-075' || card.id === 'XP2026-048') card.result = ref.result;
+  }
+  return Object.freeze({getSnapshot, alignLegacyText, reset: () => snapshots.clear()});
 })();
 
 const fieldProgress=$('progress'), detail=$('detail'), remark=$('remark');
@@ -1525,12 +1861,42 @@ const current=Object.freeze({
   billId:$('billId').textContent, itemId:$('itemId').textContent,
   department:$('dept').textContent, result:$('result').textContent
 });
+
+function showTaskDetail(id){
+  // 仅展示反馈单推荐列表中的已授权事项，不读取或保存当前表单草稿。
+  const task=FeedbackMatch.getSnapshot(current).find(t=>t.id===id);
+  document.title=(task?task.id+' · ':'')+'督办事项详情｜模拟 OA';
+  document.body.className='task-detail';
+  document.body.replaceChildren($('taskDetailTemplate').content.cloneNode(true));
+  if(!task){
+    document.querySelector('.sheet').remove();
+    document.querySelector('.unavailable').hidden=false;
+    return;
+  }
+  const values={...task,department:current.department,progress:task.progress===null?'':task.progress+'%'};
+  for(const cell of document.querySelectorAll('[data-value]')){
+    const value=values[cell.dataset.value];
+    cell.textContent=value||'未填写';
+    cell.classList.toggle('missing',!value);
+  }
+}
+
+const detailId=new URLSearchParams(location.search).get('detail');
+if(detailId!==null)showTaskDetail(detailId);
+else startFeedback();
+
+function startFeedback(){
 const sessionKey='oa.feedback.v2:'+location.pathname+':'+current.billId+':handler';
 
 // 首次打开模拟已到达承办人的单据。当前反馈单的快照与输入均按标签页隔离。
+// 首次展示或升级旧会话时展开推荐理由，保留成果全文的独立展开记录。
+function defaultSections(snapshot,saved=[]){
+  return [...new Set([...saved,...snapshot.map(t=>'ref-reason-'+t.id)])];
+}
 function fresh(){
-  return {scene:'success',snapshot:FeedbackMatch.getSnapshot(current),seen:false,due:0,
-    progress:'',detail:'',remark:'',readTop:0,loaded:0,expanded:[]};
+  const snapshot=FeedbackMatch.getSnapshot(current);
+  return {sampleRevision:2,scene:'success',snapshot,seen:false,due:0,
+    progress:'',detail:'',remark:'',readTop:0,loaded:0,expanded:defaultSections(snapshot)};
 }
 function restore(){
   try{
@@ -1538,6 +1904,9 @@ function restore(){
     if(v && validScenes.includes(v.scene) && Array.isArray(v.snapshot) && Array.isArray(v.expanded)
         && v.snapshot.every(t=>t && typeof t.id==='string' && typeof t.time==='string'
           && (t.progress===null || Number.isFinite(t.progress)))){
+      if(v.sampleRevision==null)v.snapshot.forEach(FeedbackMatch.alignLegacyText);
+      if((v.sampleRevision??0)<2)v.expanded=defaultSections(v.snapshot,v.expanded);
+      v.sampleRevision=2;
       v.snapshot=Object.freeze(v.snapshot.map(t=>Object.freeze(t)));
       return v;
     }
@@ -2036,6 +2405,7 @@ initHost();
 loadDraft();
 paintState();
 connectPanel();
+}
 </script>
 </body>
 </html>
