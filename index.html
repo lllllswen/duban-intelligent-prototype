@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>督办智能化原型 | v0.6.1</title>
+  <title>督办智能化原型 | v0.6.2</title>
   <style>
     :root{font-family:Inter,"Microsoft YaHei",sans-serif;color:#10233f;background:#f5f8fc}body{margin:0}.hero{padding:56px max(24px,calc((100% - 1080px)/2));background:linear-gradient(135deg,#0b4da2,#1e7bd4);color:#fff}.hero h1{margin:0 0 12px;font-size:36px}.hero p{margin:0;opacity:.9}.wrap{max-width:1080px;margin:30px auto;padding:0 24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}.card{background:#fff;border:1px solid #dbe5f2;border-radius:14px;padding:22px;box-shadow:0 8px 24px #1d4f8612}.card h2{margin:0 0 10px;font-size:20px}.card p{color:#5c6b7f;line-height:1.6}.btn{display:inline-block;padding:10px 16px;border-radius:8px;background:#1769c2;color:#fff;text-decoration:none}.meta{margin-top:20px;color:#60748e;font-size:14px}.footer{max-width:1080px;margin:0 auto;padding:0 24px 40px;color:#60748e;font-size:14px}
   </style>
@@ -153,7 +153,7 @@ a:focus-visible{outline:3px solid #1957c9;outline-offset:4px}
 </style>
 </head>
 <body>
-  <header class="hero"><h1>国家管网督办智能化三场景原型</h1><p>OA 嵌入式智能体演示入口 · 业务原型 V3 · 当前版本 v0.6.1</p>
+  <header class="hero"><h1>国家管网督办智能化三场景原型</h1><p>OA 嵌入式智能体演示入口 · 业务原型 V3 · 当前版本 v0.6.2</p>
     <button type="button" id="resetAll" title="仅重置当前标签页的三个演示场景"><svg class="demo-icon" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11a8.5 8.5 0 1 1 2 6.5M3.5 4.5V11H10"/></svg>重置全部演示</button>
   </header>
   <main class="wrap">
@@ -238,8 +238,18 @@ const minutesPath=new URL(document.getElementById('minutes').href).pathname;
 const consultPath=new URL(document.getElementById('consult').href).pathname;
 const feedbackPath=new URL(document.getElementById('feedback').href).pathname;
 const receipt='minutes.demo.v2.14:'+minutesPath+':党组扩〔2026〕24号';
-const consult='oa.consult.v2:'+consultPath+':DBFK-202612-00586:handler';
-const progress='oa.feedback.v2:'+feedbackPath+':ZBDFK-202612-01602:handler';
+// 与两张单据的草稿键一致。只重置当前目录、单据、期次和演示经办人。
+const dept='战略与执行部（企管部）', period='2026-12', handler='handler';
+const consultBill='DBFK-202612-00586', feedbackBill='ZBDFK-202612-01602';
+const consultKeys=[
+  'oa.consult.v3:'+consultPath+':'+JSON.stringify([consultBill,period,dept,handler]),
+  'oa.consult.pending:'+consultPath+':'+JSON.stringify([consultBill,period,handler]),
+  'oa.consult.v2:'+consultPath+':'+consultBill+':'+handler
+];
+const progressKeys=[
+  'oa.feedback.v3:'+JSON.stringify([feedbackPath,feedbackBill,'item-092',dept,period,handler]),
+  'oa.feedback.v2:'+feedbackPath+':'+feedbackBill+':'+handler
+];
 function hasFormData(key,fields){
   const data=JSON.parse(sessionStorage.getItem(key));
   return !!data&&fields.some(k=>data[k]!=null&&data[k]!=='');
@@ -247,9 +257,11 @@ function hasFormData(key,fields){
 const allButton=document.getElementById('resetAll');
 setupRestart({
   button:allButton,focusTarget:allButton,
-  needsConfirm:()=>changedMinutes(receipt)||hasFormData(consult,['output','date'])||hasFormData(progress,['progress','detail','remark']),
+  needsConfirm:()=>changedMinutes(receipt)||
+    consultKeys.some(key=>hasFormData(key,['output','date']))||
+    progressKeys.some(key=>hasFormData(key,['progress','detail','remark'])),
   apply(){
-    for(const key of [receipt,receipt+':draft',consult,progress])sessionStorage.removeItem(key);
+    for(const key of [receipt,receipt+':draft',...consultKeys,...progressKeys])sessionStorage.removeItem(key);
     for(const path of [minutesPath,consultPath,feedbackPath])markRestart(path);
     window.scrollTo(0,0);
   },

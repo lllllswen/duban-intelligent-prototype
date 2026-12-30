@@ -564,7 +564,7 @@ h1{font-weight:650;text-wrap:pretty;overflow-wrap:anywhere}
           <div class="row"><div class="field">重要讲话及指示批示</div><div class="cell">关于高质量编制集团公司“十五五”发展规划的工作要求</div></div>
           <div class="row"><div class="field">具体任务</div><div class="cell" id="taskText">加快推进集团公司“十五五”发展规划编制工作，进一步明确未来五年发展目标、重点任务、重大工程及实施路径，加强集团总体规划与各专项规划的有效衔接，确保高质量完成集团公司“十五五”发展规划编制工作。</div></div>
           <div class="row"><div class="field">责任部门</div><div class="cell">战略与执行部（企管部）</div></div>
-          <div class="row"><div class="field">举措依据</div><div class="cell">2026年党组会议纪要第32期</div></div>
+          <div class="row"><div class="field">举措依据</div><div class="cell" id="basis">2026年党组会议纪要第32期</div></div>
           <div class="row editable"><label for="result" class="field">成果形式</label><div class="cell"><textarea id="result" rows="2" placeholder="请输入成果形式"></textarea><div class="print-value" id="printedResult"></div></div></div>
           <div class="row editable">
             <label for="deadline" class="field">办理时限</label>
@@ -636,7 +636,7 @@ h1{font-weight:650;text-wrap:pretty;overflow-wrap:anywhere}
       <h1 id="detailTitle">督办事项详情</h1>
       <dl class="sheet">
         <div class="row contact">
-          <dt class="field">督办事项编号</dt><dd class="cell record-id" data-value="id"></dd>
+          <dt class="field">督办事项编号</dt><dd class="cell record-id" data-value="itemNo"></dd>
           <dt class="field">办理状态</dt><dd class="cell"><span class="status">在办</span></dd>
         </div>
         <div class="row contact">
@@ -1063,7 +1063,7 @@ body{color:var(--copy)}
   </div>
   <div id="overview" aria-live="polite" aria-atomic="true" hidden>
     <svg class="hint-icon ico" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4"/><path d="M10 9v5M10 6h.01"/></svg>
-    <p id="coverageSummary"><strong class="hint-label">本部门在办事项</strong><span class="hint-detail"><span><b id="outputCount"></b> 项有成果形式，<b id="limitCount"></b> 项有办理时限</span></span></p>
+    <p id="coverageSummary"><strong class="hint-label">本部门在办事项</strong><span class="hint-detail"><span><span id="outputStat"><b id="outputCount"></b> 项有成果形式</span><span id="statSeparator">，</span><span id="limitStat"><b id="limitCount"></b> 项有办理时限</span></span></span></p>
     <span id="snapshotNote" title="保留本期首次匹配结果，下达时间指参考事项的下达日期。">本期首次匹配结果</span>
   </div>
 </header>
@@ -1096,19 +1096,10 @@ window.connectReference=function(actions){
   const cards=$('cards'), closeButton=$('closePanel');
   const pad=n=>String(n).padStart(2,'0');
   let state,visible=false;
-  // 该征询单的六条模拟推荐理由，按事项编号关联，排序变化不影响对应关系。
-  const reasons={
-    "XP2026-086": "两项任务的表述相同，但所依据的党组会议纪要期次不同。参考事项要求规划经审议后正式印发。本次可查阅第32期会议纪要，核实是否需要将审议和印发环节计入办理时限。",
-    "XP2026-075": "两项任务都涉及未来五年的发展目标和重点工作。参考事项将规划送审稿列为成果，征询记录未填写办理时限。若本次也以送审稿为成果，可根据编制、征求意见和修改所需的时间估算送审日期。",
-    "XP2026-067": "参考事项涉及重大项目和战略实施路径，征询记录未填写成果形式。卡片中的办理时限仅适用于参考事项。本次还需衔接总体规划与各专项规划，估算完成日期时可考虑汇总和核对各部门材料所需的时间。",
-    "XP2026-062": "参考事项的征询记录未填写成果形式和办理时限，可供对照的是发展目标和重点任务。本次还涉及重大工程、实施路径及总体规划与专项规划的衔接，填报时可写明拟提交的规划文本及其覆盖范围。",
-    "XP2026-048": "两项任务都涉及总体规划与专项规划的衔接。参考事项还将各业务领域专项规划和年度重点工作任务分解清单列为成果。本次任务原文未明确要求单独提交这些材料，可核实交付范围后再填写成果形式。",
-    "XP2025-138": "参考事项将中长期战略研究报告与“十五五”发展规划一并列为成果。本次任务原文提到重大工程及实施路径，未明确要求另行提交研究报告。可先核实需提交的成果，再按相应工作量估算完成日期。"
-  };
   function expandedCards(model){
     // 旧版整卡展开记录只恢复成果全文，推荐理由单独记忆。
     const keys=new Set(model.expanded);
-    return model.items.flatMap(({id})=>{
+    return model.items.flatMap(({itemId:id})=>{
       const output='ref-output-'+id,reason='ref-reason-'+id;
       const full=keys.has(output)||keys.has('ref-result-'+id)||keys.has(id)||keys.has('ref-fields-'+id);
       return [full&&output,keys.has(reason)&&reason].filter(Boolean);
@@ -1129,16 +1120,17 @@ window.connectReference=function(actions){
     rememberPosition();
   }
   function addReason(card,t){
-    if(!Object.hasOwn(reasons,t.id))return;
+    const reason=t.reason;
+    if(!reason)return;
     const panel=document.createElement('section');
     panel.className='reason-text';
     panel.innerHTML='<button type="button" class="reason-trigger" aria-expanded="true"><span class="reason-labels"><b>推荐理由</b><span class="reason-ai">AI</span></span></button><p class="use"></p>';
     const get=q=>panel.querySelector(q),trigger=get('button'),tip=get('.use');
     const icon=document.querySelector('.agent-symbol svg').cloneNode(true);
     icon.setAttribute('aria-hidden','true');get('.reason-ai').prepend(icon);
-    tip.textContent=reasons[t.id];tip.id='ref-reason-'+t.id;
+    tip.textContent=reason;tip.id='ref-reason-'+t.itemId;
     trigger.setAttribute('aria-controls',tip.id);
-    trigger.setAttribute('aria-describedby','ref-number-'+t.id);
+    trigger.setAttribute('aria-describedby','ref-number-'+t.itemId);
     trigger.onclick=()=>toggleSection(card,trigger);
     card.querySelector('.reference').after(panel);
   }
@@ -1169,15 +1161,6 @@ window.connectReference=function(actions){
     }
     text.textContent=chars.slice(0,lo).join('').replace(/[，、。：；“《「（\s]+$/,'')+'…';
   }
-  // 当前征询单的模拟匹配片段，按参考事项和字段关联，顺序与正文一致。
-  const matchedPhrases={
-    'XP2026-086':{task:["“十五五”发展规划编制","总体规划与各专项规划的有效衔接"],output:["“十五五”发展规划"]},
-    'XP2026-075':{task:["“十五五”发展规划编制","发展目标及重点工作"],output:["“十五五”发展规划"]},
-    'XP2026-067':{task:["“十五五”规划研究与编制","重大项目及战略实施路径"],output:[]},
-    'XP2026-062':{task:["“十五五”总体发展规划编制","未来五年发展目标及重点任务"],output:[]},
-    'XP2026-048':{task:["“十五五”发展规划编制","总体规划、专项规划"],output:["“十五五”总体发展规划","各业务领域专项规划"]},
-    'XP2025-138':{task:["“十五五”发展规划编制","重大工程"],output:["“十五五”发展规划"]}
-  };
   const showHighlights=$('showHighlights');
   showHighlights.onchange=()=>cards.classList.toggle('plain-text',!showHighlights.checked);
 
@@ -1201,7 +1184,7 @@ window.connectReference=function(actions){
   }
   function updateCard(card){
     card.querySelectorAll('.reference .excerpt').forEach(updateExcerpt);
-    const phrases=matchedPhrases[card.dataset.id];
+    const phrases=state.items.find(t=>t.itemId===card.dataset.itemId)?.phrases;
     markPhrases(card.querySelector('.task-copy'),phrases?.task);
     markPhrases(card.querySelector('.reference .excerpt>span'),phrases?.output);
     const tip=card.querySelector('.use'),trigger=card.querySelector('.reason-trigger');
@@ -1213,10 +1196,10 @@ window.connectReference=function(actions){
   }
   function excerpt(parent,t,key,label,lines){
     const copy=document.createElement('p'),text=document.createElement('span'),button=document.createElement('button');
-    const value=t[key]||'暂未填写';
+    const value=t.outputRestricted?'无查看权限':t[key]||(t.hasFeedback?'暂未填写':'暂无有效征询反馈');
     copy.className='excerpt'+(t[key]?'':' mute');
     copy.setAttribute('aria-label',label);
-    text.id='ref-'+key+'-'+t.id;
+    text.id='ref-'+key+'-'+t.itemId;
     text.textContent=value;
     button.type='button';button.hidden=true;button.className='read-more';
     button.setAttribute('aria-controls',text.id);
@@ -1226,9 +1209,9 @@ window.connectReference=function(actions){
   }
   function cardFor(t,index){
     const card=document.createElement('article');
-    card.className='task';card.dataset.id=t.id;card.setAttribute('role','listitem');
+    card.className='task';card.dataset.itemId=t.itemId;card.setAttribute('role','listitem');
     card.setAttribute('aria-posinset',index+1);card.setAttribute('aria-setsize',state.items.length);
-    card.setAttribute('aria-label','参考事项 '+t.id);
+    card.setAttribute('aria-label','参考事项 '+(t.itemNo||'未填写编号'));
     const get=q=>card.querySelector(q);
     card.innerHTML=`<div class="topline identity">
       <span class="id seq" aria-hidden="true"></span>
@@ -1242,22 +1225,23 @@ window.connectReference=function(actions){
     </dl>`;
     get('.seq').textContent=pad(index+1);
     const number=get('.number');
-    number.textContent=t.id||'未填写编号';
-    number.id='ref-number-'+(t.id||index);
-    if(t.id){
-      // srcdoc 的基准地址指向宿主文件。演示只传事项编号，不携带当前表单或查询参数。
-      number.href=new URL('?detail='+encodeURIComponent(t.id),document.baseURI).href;
+    number.textContent=t.itemNo||'未填写编号';
+    number.id='ref-number-'+t.itemId;
+    if(t.itemNo){
+      // srcdoc 的基准地址指向宿主文件。仅传事项内部标识，不携带当前表单或查询参数。
+      number.href=new URL('?detail='+encodeURIComponent(t.itemId),document.baseURI).href;
       number.title='查看督办事项详情';
-      number.setAttribute('aria-label','督办事项编号 '+t.id+'，在新标签页查看督办事项详情');
+      number.setAttribute('aria-label','督办事项编号 '+t.itemNo+'，在新标签页查看督办事项详情');
     }
     const taskCopy=document.createElement('p');
     taskCopy.className='excerpt task-copy';
-    taskCopy.id='ref-task-'+t.id;
+    taskCopy.id='ref-task-'+t.itemId;
     taskCopy.textContent=t.task||'暂未填写';
     get('.task-body').append(taskCopy);
-    get('.issued time').textContent=t.date;get('.issued time').dateTime=t.date;
+    get('.issued time').textContent=t.date||'未填写';
+    if(t.date)get('.issued time').dateTime=t.date;
     addReason(card,t);
-    get('.reference time').textContent=t.limit||'征询记录未填写';
+    get('.reference time').textContent=t.limitRestricted?'无查看权限':t.limit||(t.hasFeedback?'征询记录未填写':'暂无有效征询反馈');
     if(t.limit)get('.reference time').dateTime=t.limit;
     else get('.reference time').classList.add('mute');
     excerpt(get('.reference .text-block'),t,'output','成果形式',3);
@@ -1295,6 +1279,7 @@ window.connectReference=function(actions){
 
   function show(model){
     const opening=!visible;
+    if(state&&state.readVersion!==model.readVersion)cards.replaceChildren();
     state={...model,expanded:expandedCards(model)};
     visible=true;
     const s=state.scene,success=s==='success',count=state.items.length;
@@ -1305,9 +1290,14 @@ window.connectReference=function(actions){
     cards.hidden=!success;$('statusView').hidden=success;
     $('retry').hidden=s!=='error';$('retry').disabled=s!=='error';
     if(success){
-      // 统计整组匹配结果，保留缺失参考字段的任务及排序。
-      $('outputCount').textContent=state.items.filter(t=>t.output?.trim()).length;
-      $('limitCount').textContent=state.items.filter(t=>t.limit?.trim()).length;
+      // 若存在受限字段，不用部分合计暗示该字段的真实分布。
+      for(const key of ['output','limit']){
+        const hidden=state.items.some(t=>t[key+'Restricted']);
+        $(key+'Stat').hidden=hidden;
+        $(key+'Count').textContent=hidden?'':state.items.filter(t=>t[key]).length;
+      }
+      $('statSeparator').hidden=$('outputStat').hidden||$('limitStat').hidden;
+      $('coverageSummary').hidden=$('outputStat').hidden&&$('limitStat').hidden;
       displayList();
     }else{
       cards.replaceChildren();
@@ -1385,22 +1375,55 @@ const result=$('result'), deadline=$('deadline');
 const icon=(name,cls='')=>'<svg class="'+(name==='spark'?'spark':'ico')+(cls?' '+cls:'')+'" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
 const pad=n=>String(n).padStart(2,'0');
 const validScenes=['success','loading','empty','missing','error'];
-const current={id:'DBFK-202612-00586',dept:$('dept').textContent,task:$('taskText').textContent};
-
+const clean=value=>typeof value==='string'?value.trim():'';
+const current={
+  billId:'DBFK-202612-00586',itemId:'item-092',period:'2026-12',handler:'handler',
+  dept:clean($('dept')?.textContent),task:clean($('taskText')?.textContent),basis:clean($('basis')?.textContent)
+};
 
 // 附录 B 代表 OA 同部门在办事项。语义初筛、业务判断和最终分值均为离线模拟，页面不展示分数。
 const samples=[
-  {"id":"XP2026-086","date":"2026-11-20","basis":"2026年党组会议纪要第30期","task":"加快推进集团公司“十五五”发展规划编制工作，进一步明确未来五年发展目标、重点任务、重大工程及实施路径，加强集团总体规划与各专项规划的有效衔接，确保高质量完成集团公司“十五五”发展规划编制工作。","output":"编制完成《集团公司“十五五”发展规划》，履行相关审议程序后正式印发实施。","limit":"2027-03-31","score":100,"judgment":"equivalent"},
-  {"id":"XP2026-075","date":"2026-10-16","basis":"2026年党组（扩大）会议纪要第26期","task":"高质量完成集团公司“十五五”发展规划编制，科学谋划未来五年集团公司战略定位、发展目标及重点工作安排。","output":"编制完成集团公司“十五五”发展规划（送审稿）。","limit":null,"score":95,"judgment":"equivalent"},
-  {"id":"XP2026-067","date":"2026-09-18","basis":"2026年党组会议纪要第23期","task":"加快集团公司“十五五”规划研究与编制，研究提出未来五年重点发展任务、重大项目及战略实施路径。","output":null,"limit":"2027-01-31","score":89,"judgment":"equivalent"},
-  {"id":"XP2026-062","date":"2026-08-25","basis":"2026年党组会议纪要第21期","task":"进一步完善集团公司“十五五”总体发展规划编制工作，细化集团未来五年发展目标及重点任务。","output":null,"limit":null,"score":86,"judgment":"equivalent"},
-  {"id":"XP2026-048","date":"2026-07-10","basis":"2026年党组（扩大）会议纪要第17期","task":"统筹推进集团公司“十五五”发展规划编制、各业务领域专项规划研究及年度经营计划制定工作，建立总体规划、专项规划、年度计划相互衔接的工作机制，确保各项战略目标有效分解、重点任务落实到位。","output":"形成集团公司“十五五”总体发展规划、各业务领域专项规划及年度重点工作任务分解清单，完成相关规划衔接性审查并提交集团公司审议。","limit":"2027-06-30","score":79,"judgment":"contains"},
-  {"id":"XP2025-138","date":"2025-12-19","basis":"2025年党组会议纪要第36期","task":"深入开展集团公司中长期战略研究，推进“十五五”发展规划编制及重大工程项目储备工作。","output":"集团公司中长期战略研究报告及“十五五”发展规划编制成果。","limit":"2027-04-30","score":73,"judgment":"equivalent"}
-].map(item=>({...item,dept:current.dept,allowed:true,active:true,initial:item.score}));
+  {"itemId":"item-086","itemNo":"XP2026-086","date":"2026-11-20","basis":"2026年党组会议纪要第30期","task":"加快推进集团公司“十五五”发展规划编制工作，进一步明确未来五年发展目标、重点任务、重大工程及实施路径，加强集团总体规划与各专项规划的有效衔接，确保高质量完成集团公司“十五五”发展规划编制工作。","hasFeedback":true,"output":"编制完成《集团公司“十五五”发展规划》，履行相关审议程序后正式印发实施。","limit":"2027-03-31","score":100,"judgment":"equivalent"},
+  {"itemId":"item-075","itemNo":"XP2026-075","date":"2026-10-16","basis":"2026年党组（扩大）会议纪要第26期","task":"高质量完成集团公司“十五五”发展规划编制，科学谋划未来五年集团公司战略定位、发展目标及重点工作安排。","hasFeedback":true,"output":"编制完成集团公司“十五五”发展规划（送审稿）。","limit":null,"score":95,"judgment":"equivalent"},
+  {"itemId":"item-067","itemNo":"XP2026-067","date":"2026-09-18","basis":"2026年党组会议纪要第23期","task":"加快集团公司“十五五”规划研究与编制，研究提出未来五年重点发展任务、重大项目及战略实施路径。","hasFeedback":true,"output":null,"limit":"2027-01-31","score":89,"judgment":"equivalent"},
+  {"itemId":"item-062","itemNo":"XP2026-062","date":"2026-08-25","basis":"2026年党组会议纪要第21期","task":"进一步完善集团公司“十五五”总体发展规划编制工作，细化集团未来五年发展目标及重点任务。","hasFeedback":true,"output":null,"limit":null,"score":86,"judgment":"equivalent"},
+  {"itemId":"item-048","itemNo":"XP2026-048","date":"2026-07-10","basis":"2026年党组（扩大）会议纪要第17期","task":"统筹推进集团公司“十五五”发展规划编制、各业务领域专项规划研究及年度经营计划制定工作，建立总体规划、专项规划、年度计划相互衔接的工作机制，确保各项战略目标有效分解、重点任务落实到位。","hasFeedback":true,"output":"形成集团公司“十五五”总体发展规划、各业务领域专项规划及年度重点工作任务分解清单，完成相关规划衔接性审查并提交集团公司审议。","limit":"2027-06-30","score":79,"judgment":"contains"},
+  {"itemId":"item-138","itemNo":"XP2025-138","date":"2025-12-19","basis":"2025年党组会议纪要第36期","task":"深入开展集团公司中长期战略研究，推进“十五五”发展规划编制及重大工程项目储备工作。","hasFeedback":true,"output":"集团公司中长期战略研究报告及“十五五”发展规划编制成果。","limit":"2027-04-30","score":73,"judgment":"equivalent"}
+].map(item=>({dept:current.dept,allowed:true,active:true,initial:item.score,...item}));
+
+// 离线样例按内部标识关联。标题和展示编号均不作关联键。
+const reasons={
+  "item-086": "两项任务的表述相同，但所依据的党组会议纪要期次不同。参考事项要求规划经审议后正式印发。本次可查阅第32期会议纪要，核实是否需要将审议和印发环节计入办理时限。",
+  "item-075": "两项任务都涉及未来五年的发展目标和重点工作。参考事项将规划送审稿列为成果，征询记录未填写办理时限。若本次也以送审稿为成果，可根据编制、征求意见和修改所需的时间估算送审日期。",
+  "item-067": "参考事项涉及重大项目和战略实施路径，征询记录未填写成果形式。卡片中的办理时限仅适用于参考事项。本次还需衔接总体规划与各专项规划，估算完成日期时可考虑汇总和核对各部门材料所需的时间。",
+  "item-062": "参考事项的征询记录未填写成果形式和办理时限，可供对照的是发展目标和重点任务。本次还涉及重大工程、实施路径及总体规划与专项规划的衔接，填报时可写明拟提交的规划文本及其覆盖范围。",
+  "item-048": "两项任务都涉及总体规划与专项规划的衔接。参考事项还将各业务领域专项规划和年度重点工作任务分解清单列为成果。本次任务原文未明确要求单独提交这些材料，可核实交付范围后再填写成果形式。",
+  "item-138": "参考事项将中长期战略研究报告与“十五五”发展规划一并列为成果。本次任务原文提到重大工程及实施路径，未明确要求另行提交研究报告。可先核实需提交的成果，再按相应工作量估算完成日期。"
+};
+const matchedPhrases={
+  'item-086':{task:["“十五五”发展规划编制","总体规划与各专项规划的有效衔接"],output:["“十五五”发展规划"]},
+  'item-075':{task:["“十五五”发展规划编制","发展目标及重点工作"],output:["“十五五”发展规划"]},
+  'item-067':{task:["“十五五”规划研究与编制","重大项目及战略实施路径"],output:[]},
+  'item-062':{task:["“十五五”总体发展规划编制","未来五年发展目标及重点任务"],output:[]},
+  'item-048':{task:["“十五五”发展规划编制","总体规划、专项规划"],output:["“十五五”总体发展规划","各业务领域专项规划"]},
+  'item-138':{task:["“十五五”发展规划编制","重大工程"],output:["“十五五”发展规划"]}
+};
+
+// 取模拟 OA 的当前来源，用于重新核验可见字段和详情，已办结仍可看详情。
+function sampleSource(itemId){
+  let source=null;
+  for(const t of samples){
+    if(!t||t.itemId!==itemId||t.dept!==current.dept||t.currentVersion===false)continue;
+    if(!source||Number(t.sourceVersion??0)>Number(source.sourceVersion??0))source=t;
+  }
+  return source;
+}
 // 详情独立展示，不初始化征询表单、读取草稿或重置阅读进度。
-function showTaskDetail(id){
-  const task=samples.find(t=>t.id===id&&t.allowed&&t.active&&t.dept===current.dept);
-  document.title=(task?task.id+' · ':'')+'督办事项详情｜模拟 OA';
+function showTaskDetail(itemId){
+  const row=clean(itemId)&&sampleSource(itemId);
+  const task=row?.allowed&&row.detailAuthorized!==false&&row.exists!==false&&
+    row.itemId!==current.itemId&&row.taskAuthorized!==false?row:null;
+  document.title=(task?.itemNo?task.itemNo+' · ':'')+'督办事项详情｜模拟 OA';
   document.body.className='task-detail';
   document.body.replaceChildren($('taskDetailTemplate').content.cloneNode(true));
   if(!task){
@@ -1408,8 +1431,11 @@ function showTaskDetail(id){
     document.querySelector('.unavailable').hidden=false;
     return;
   }
+  if(!task.active)document.querySelector('.status').textContent='已办结';
   for(const cell of document.querySelectorAll('[data-value]')){
-    const value=task[cell.dataset.value];
+    const key=cell.dataset.value;
+    const value=task[key+'Authorized']===false?'无查看权限':
+      ['limit','output'].includes(key)&&!task.hasFeedback?'暂无有效征询反馈':task[key];
     cell.textContent=value||'未填写';
     cell.classList.toggle('missing',!value);
   }
@@ -1420,66 +1446,173 @@ if(detailId!==null)showTaskDetail(detailId);
 else startConsultation();
 
 function startConsultation(){
+// 先识别同一项的有效版本，再参与任务匹配。重复行不按展示号合并。
 function rankTasks(tasks){
-  return [...tasks].sort((a,b)=>b.score-a.score || b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+  return [...tasks].sort((a,b)=>b.initial-a.initial ||
+    clean(b.date).localeCompare(clean(a.date)) || a.itemId.localeCompare(b.itemId));
+}
+function missingConditions(form){
+  const missing=[];
+  if(!clean(form.itemId))missing.push('本项标识');
+  if(!clean(form.dept))missing.push('反馈部门');
+  if(!clean(form.task))missing.push('具体任务');
+  return missing;
 }
 function simulateMatches(form,records,threshold=70){
-  if(!form.dept?.trim() || !form.task?.trim())return null;
-  const candidates=records.filter(t=>t.id!==form.id && t.allowed && t.active && t.dept===form.dept);
-  return rankTasks(candidates.filter(t=>{
-    const included=t.judgment==='contains';
-    return (t.initial>=threshold || included) && (included || t.judgment==='equivalent');
-  })).map(item=>item.id);
+  const byItem=new Map();
+  for(const t of records){
+    const key=clean(t?.itemId);
+    if(!key||key===clean(form.itemId)||!t.allowed||t.taskAuthorized===false||!t.active||t.dept!==form.dept||
+       t.exists===false||t.currentVersion===false||!clean(t.task))continue;
+    const prior=byItem.get(key);
+    if(!prior||Number(t.sourceVersion??0)>Number(prior.sourceVersion??0))byItem.set(key,t);
+  }
+  const matched=[];
+  for(const t of byItem.values()){
+    const contains=t.judgment==='contains';
+    if(!contains&&!t.containsCandidate&&t.initial<threshold)continue;
+    // 技术异常表示复判重试已耗尽，不得将部分卡片发布为成功快照。
+    if(t.judgmentError||!t.judgment||['error','timeout','failed'].includes(t.judgment))throw Error('复判失败');
+    if(contains||t.judgment==='equivalent'&&t.initial>=threshold)matched.push(t);
+  }
+  return rankTasks(matched);
 }
-// 在首次到达承办节点时取得排序快照。保存、切换页签、打开面板和追加卡片只读该快照。
-const sessionKey='oa.consult.v2:'+location.pathname+':'+current.id+':handler';
 
-
-// 只固化首次命中的展示字段及顺序。旧草稿由原来的 ID 清单一次性迁移。
-function snapshotFrom(records){
-  return Object.freeze(records.map(({id,date,task,basis,output,limit})=>
-    Object.freeze({id,date,task,basis,output,limit})));
+// 仅校验本演示预置理由所依赖的依据。真实模型的依赖与复杂情形由服务端核实。
+const reasonFields={
+  'item-086':['basis','output'],'item-075':['output','limit'],'item-067':['output','limit'],
+  'item-062':['output','limit'],'item-048':['output'],'item-138':['output']
+};
+function sampleReason(t){
+  const fields=reasonFields[t.itemId];
+  if(!Array.isArray(fields)||!t.hasFeedback||t.reasonFailed||t.reasonReliable===false||
+     fields.some(key=>t[key+'Authorized']===false))return null;
+  if(!current.task.includes('“十五五”发展规划编制')||
+     !matchedPhrases[t.itemId].task.every(phrase=>t.task.includes(phrase)))return null;
+  if(fields.includes('basis')&&(current.basisAuthorized===false||current.basis!=='2026年党组会议纪要第32期'||
+    clean(t.basis)!=='2026年党组会议纪要第30期'||current.task!==t.task))return null;
+  // 未填、无权与无记录是三种不同状态。样例字段改变后不再采用原有断言。
+  const output=clean(t.output),limit=fields.includes('limit')?clean(t.limit):'';
+  const supported={
+    'item-086':output.includes('正式印发实施'),
+    'item-075':output.includes('送审稿')&&!limit,
+    'item-067':!output&&!!limit,
+    'item-062':!output&&!limit,
+    'item-048':output.includes('各业务领域专项规划')&&output.includes('年度重点工作任务分解清单'),
+    'item-138':output.includes('中长期战略研究报告')
+  };
+  if(!supported[t.itemId])return null;
+  const text=clean(Object.hasOwn(t,'reason')?t.reason:reasons[t.itemId]);
+  const length=Array.from(text).length;
+  if(length<60||length>(t.reasonComplex===true?120:100)||/[\r\n\u2028\u2029]/.test(text))return null;
+  return text;
 }
-function snapshotForIds(ids){
-  const byId=new Map(samples.map(item=>[item.id,item]));
-  return snapshotFrom(ids.map(id=>byId.get(id)).filter(Boolean));
+// 仅保留该用户可见的投影。原始样例另存于模拟 OA，面板和草稿不接收受限值。
+function projectCard(card,source){
+  const fields=reasonFields[card.itemId];
+  const safe={...card};
+  for(const field of ['output','limit']){
+    if(card[field+'Restricted']||source[field+'Authorized']===false){
+      safe[field]=null;safe[field+'Restricted']=true;
+      if(field==='output')safe.phrases={...safe.phrases,output:[]};
+      if(!Array.isArray(fields)||fields.includes(field))safe.reason=null;
+    }
+  }
+  if((source.basisAuthorized===false||current.basisAuthorized===false||!current.basis||!clean(source.basis))&&
+      (!Array.isArray(fields)||fields.includes('basis')))safe.reason=null;
+  return Object.freeze(safe);
 }
-// 首次展示或升级旧会话时展开推荐理由，保留成果全文的独立展开记录。
-function defaultSections(snapshot,saved=[]){
-  return [...new Set([...saved,...snapshot.map(t=>'ref-reason-'+t.id)])];
+function snapshotCard(t,source=t){
+  // 直到入选后才查询征询反馈。无有效记录保留，超时或有效版本冲突整次失败。
+  if(t.feedbackError||t.feedbackConflict||typeof t.hasFeedback!=='boolean')throw Error('征询反馈取数失败');
+  const {itemId,task,hasFeedback}=t;
+  const card={itemId,itemNo:clean(t.itemNo),date:clean(t.date),task,hasFeedback,
+    sourceVersion:t.sourceVersion??null,
+    output:hasFeedback&&source.outputAuthorized!==false&&clean(t.output)?t.output:null,
+    limit:hasFeedback&&source.limitAuthorized!==false&&clean(t.limit)?t.limit:null,reason:sampleReason(t),
+    phrases:Object.hasOwn(matchedPhrases,itemId)?matchedPhrases[itemId]:{}};
+  return projectCard(card,source);
 }
+function defaultSections(snapshot){
+  return snapshot.map(t=>'ref-reason-'+t.itemId);
+}
+function matchResult(){
+  // null 表示尚无成功快照，[] 才表示成功匹配零项。
+  if(missingConditions(current).length)return {scene:'missing',snapshot:null,expanded:[]};
+  try{
+    const snapshot=Object.freeze(simulateMatches(current,samples).map(t=>snapshotCard(t)));
+    return {scene:snapshot.length?'success':'empty',snapshot,expanded:defaultSections(snapshot)};
+  }catch{
+    return {scene:'error',snapshot:null,expanded:[]};
+  }
+}
+const legacyKey='oa.consult.v2:'+location.pathname+':'+current.billId+':'+current.handler;
+const sessionKey='oa.consult.v3:'+location.pathname+':'+JSON.stringify([current.billId,current.period,current.dept,current.handler]);
+// 部门尚未提供时只存当前单的手填内容，不暂存任何参考记录。
+const pendingKey='oa.consult.pending:'+location.pathname+':'+JSON.stringify([current.billId,current.period,current.handler]);
+const oldIds={'XP2026-086':'item-086','XP2026-075':'item-075','XP2026-067':'item-067',
+  'XP2026-062':'item-062','XP2026-048':'item-048','XP2025-138':'item-138'};
 function fresh(){
-  const ids=simulateMatches(current,samples);
-  const snapshot=snapshotForIds(ids||[]);
-  return {sampleRevision:2,scene:ids?'success':'missing',snapshot,seen:false,due:0,
-    output:'',date:'',readTop:0,loaded:0,expanded:defaultSections(snapshot)};
+  return {sampleRevision:3,...matchResult(),seen:false,due:0,output:'',date:'',readTop:0,loaded:0};
+}
+// 旧演示按已知样例表一次性迁移编号、阅读进度和草稿。新快照永远不按编号定位。
+function restoreCards(v){
+  const legacy=v.sampleRevision!==3;
+  const records=v.snapshot??(legacy?v.ids:null);
+  if(!Array.isArray(records))return null;
+  const result=[],seen=new Set();
+  for(const row of records){
+    const oldId=typeof row==='string'?row:row?.id;
+    const id=legacy?oldIds[oldId]:row?.itemId;
+    if(!clean(id)||id===current.itemId||seen.has(id))continue;
+    seen.add(id);
+    const source=sampleSource(id);
+    if(!source?.allowed||source.taskAuthorized===false)continue;
+    if(!legacy){
+      result.push(projectCard(row,source));continue;
+    }
+    const t=typeof row==='string'?{...source}:{...source,...row,itemId:id,itemNo:row.id};
+    if(v.sampleRevision==null&&id==='item-086')t.output=source.output;
+    result.push(snapshotCard(t,source));
+  }
+  return Object.freeze(result);
 }
 function restore(){
+  let v;
   try{
-    const v=JSON.parse(sessionStorage.getItem(sessionKey));
-    if(v&&validScenes.includes(v.scene)&&Array.isArray(v.expanded)){
-      if(Array.isArray(v.snapshot)&&v.snapshot.every(t=>t&&typeof t.id==='string'&&typeof t.task==='string')){
-        // 旧演示只校正 086 的成果文案，保留首次匹配顺序、征询时限和用户草稿。
-        if(v.sampleRevision==null){
-          const ref=samples.find(t=>t.id==='XP2026-086');
-          if(ref)for(const t of v.snapshot)if(t.id===ref.id)t.output=ref.output;
-        }
-        v.snapshot=snapshotFrom(v.snapshot);
-      }else if(Array.isArray(v.ids)){
-        v.snapshot=snapshotForIds(v.ids);
-      }else{return fresh()}
-      if((v.sampleRevision??0)<2)v.expanded=defaultSections(v.snapshot,v.expanded);
-      v.sampleRevision=2;
-      delete v.ids;
-      return v;
-    }
+    const saved=current.dept&&sessionStorage.getItem(sessionKey);
+    const pending=!saved&&sessionStorage.getItem(pendingKey);
+    const old=!saved&&!pending&&current.period==='2026-12'&&current.dept==='战略与执行部（企管部）'&&sessionStorage.getItem(legacyKey);
+    v=JSON.parse(saved||pending||old||'null');
+    if(old&&v&&typeof v==='object')migrating=true;
   }catch{}
-  return fresh();
+  if(!v||typeof v!=='object')return fresh();
+  const draft={output:typeof v.output==='string'?v.output:'',date:typeof v.date==='string'?v.date:''};
+  if(missingConditions(current).length||!validScenes.includes(v.scene)||
+    (v.scene==='missing'&&(!v.snapshot?.length||v.incomplete))||v.feedbackError)return {...fresh(),...draft};
+  try{
+    const snapshot=restoreCards(v);
+    if(!snapshot&&v.scene!=='error'&&v.scene!=='loading')return {...fresh(),...draft};
+    let expanded=Array.isArray(v.expanded)?v.expanded.filter(k=>typeof k==='string'):[];
+    if(v.sampleRevision!==3)expanded=expanded.map(k=>k.replace(/XP202[56]-\d{3}$/,id=>oldIds[id]||id));
+    if((v.sampleRevision??0)<2)expanded=[...new Set([...expanded,...defaultSections(snapshot||[])])];
+    return {sampleRevision:3,...draft,scene:v.scene,snapshot,expanded,seen:!!v.seen,due:Number(v.due)||0,
+      loaded:Math.min(snapshot?.length||0,Number(v.loaded)||0),readTop:Number(v.readTop)||0};
+  }catch{return {...fresh(),...draft}}
 }
-let state=restore();
+let migrating=false,state={output:'',date:''};
 function persist(){
   if(initialStamp!==readStamp())return false;
-  try{sessionStorage.setItem(sessionKey,JSON.stringify(state));return true}catch{return false}
+  try{
+    if(!current.dept){
+      sessionStorage.setItem(pendingKey,JSON.stringify({output:state.output,date:state.date}));
+    }else{
+      sessionStorage.setItem(sessionKey,JSON.stringify(state));
+      sessionStorage.removeItem(pendingKey);
+    }
+    if(migrating){sessionStorage.removeItem(legacyKey);migrating=false}
+    return true;
+  }catch{return false}
 }
 function syncDraft(){
   state.output=result.value;state.date=deadline.value;
@@ -1539,6 +1672,14 @@ function connectPanel(){
 }
 function refreshReference(){
   if(!agent.open||!reference)return;
+  if(state.scene==='success'){
+    // 重开时只裁剪当前用户已失权的字段，不重新匹配或生成理由。
+    const projected=restoreCards(state);
+    if(JSON.stringify(projected)!==JSON.stringify(state.snapshot)){
+      state.snapshot=projected;readVersion++;
+      paintState();return;
+    }
+  }
   const items=state.scene==='success'?state.snapshot:[];
   frame.getBoundingClientRect();
   reference.show({scene:state.scene,items,message:states[state.scene],
@@ -1546,7 +1687,7 @@ function refreshReference(){
 }
 // 只在当前页面记住编辑位置。选区和正文不发送到参考面板，也不触发附件或日历操作。
 const formInputs=[result,deadline];
-let lastEdit=null;
+let lastEdit=null,originTop=0,originLeft=0;
 for(const field of formInputs){
   const remember=()=>{
     lastEdit={field,start:field.selectionStart,end:field.selectionEnd,direction:field.selectionDirection,
@@ -1561,10 +1702,6 @@ function restoreInput(){
     entry.focus({preventScroll:true});
     return;
   }
-  const bounds=page.getBoundingClientRect(),rect=field.getBoundingClientRect();
-  if(rect.top<bounds.top+8||rect.bottom>bounds.bottom-8){
-    field.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'});
-  }
   field.focus({preventScroll:true});
   field.setSelectionRange(saved.start,saved.end,saved.direction);
   field.scrollTop=saved.top;field.scrollLeft=saved.left;
@@ -1572,6 +1709,7 @@ function restoreInput(){
 function setPanel(show){
   if(show===agent.open)return;
   if(show){
+    originTop=page.scrollTop;originLeft=page.scrollLeft;
     dismissTip();closeCalendar();hideMore();$('toast').hidden=true;
     entry.setAttribute('aria-expanded','true');
     agent.showModal();
@@ -1581,6 +1719,7 @@ function setPanel(show){
     entry.setAttribute('aria-expanded','false');
     agent.close();
     restoreInput();
+    page.scrollTop=originTop;page.scrollLeft=originLeft;
   }
 }
 entry.onclick=()=>setPanel(true);
@@ -1590,21 +1729,29 @@ window.addEventListener('pagehide',syncDraft);
 window.addEventListener('pageshow',e=>{if(e.persisted)dismissTip()});
 
 // 演示场景模拟不同的 OA 返回值。切换场景不会改写手动输入。
+// 原有“无法匹配”演示只模拟缺少反馈部门。存在真实缺项时，逐项提示。
+const missing=missingConditions(current);
+const missingFields=missing.length?missing:['反馈部门'];
 const states={
   loading:['正在匹配…','正在查找本部门在办事项中的相似任务。'],
   empty:['暂无相似任务','未找到可参考的任务，您可以继续填报。'],
   error:['匹配失败','您可以重试，也可以关闭面板继续填报。'],
-  missing:['无法匹配','当前单据缺少反馈部门信息，请联系发起人核实。您仍可继续填报。']
+  missing:['无法匹配','当前单据缺少'+missingFields.join('、')+'信息，请联系发起人核实。您仍可继续填报。']
 };
 let loadingTimer;
 function paintState(){
   clearTimeout(loadingTimer);dismissTip();
+  if(missing.length)state.scene='missing';
+  else if(state.scene==='success'&&state.snapshot===null)Object.assign(state,matchResult());
   if(state.scene==='success'&&!state.snapshot.length)state.scene='empty';
   const s=state.scene,success=s==='success';
   const count=success?state.snapshot.length:0;
   $('scene').value=s;
-  $('dept').textContent=s==='missing'?'暂未填写':current.dept;
-  $('dept').style.color=s==='missing'?'#718198':'';
+  const missingDept=s==='missing'&&missingFields.includes('反馈部门');
+  if($('dept')){
+    $('dept').textContent=missingDept?'暂未填写':current.dept;
+    $('dept').style.color=missingDept?'#718198':'';
+  }
   const label=s==='error'?'匹配失败':s==='missing'?'查看缺失信息':s==='loading'?'正在匹配…':'查看相似任务'+(success||s==='empty'?'（'+count+'）':'');
   const mark=s==='loading'?icon('loading','spin'):icon('spark');
   const flag=s==='error'?icon('warn','alert-mark'):s==='missing'?icon('info','alert-mark'):'';
@@ -1925,7 +2072,9 @@ setupRestart({
   apply:restartFeedback,success:'征询反馈已恢复至初始场景'
 });
 
+// 原表单的保存、日期校验、提交等先完成绑定，智能功能的异常只影响查重入口。
 initHost();
+state=restore();
 result.value=state.output;deadline.value=state.date;validateDate();syncDraft();
 paintState();
 connectPanel();
